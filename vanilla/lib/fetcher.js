@@ -89,7 +89,7 @@ function sleep(ms, signal) {
         clearTimeout(id);
         reject(new FetchError('ABORTED', 'Đã hủy'));
       },
-      { once: true }
+      { once: true },
     );
   });
 }
@@ -106,7 +106,7 @@ export async function fetchJSON(url, options = {}) {
     cacheKey,
     ttl = 0,
     persist = true,
-    fetchImpl = globalThis.fetch
+    fetchImpl = globalThis.fetch,
   } = options;
   const cached = readCache(cacheKey, ttl);
   if (cached !== undefined) return cached;
@@ -125,7 +125,10 @@ export async function fetchJSON(url, options = {}) {
     let retryable = false;
     let error;
     try {
-      const res = await fetchImpl(url, { signal: ctrl.signal, headers: { Accept: 'application/json' } });
+      const res = await fetchImpl(url, {
+        signal: ctrl.signal,
+        headers: { Accept: 'application/json' },
+      });
       if (!res.ok) {
         retryable = res.status >= 500;
         throw new FetchError(`HTTP_${res.status}`, `Máy chủ trả về ${res.status}`, res.status);

@@ -22,7 +22,7 @@ const el = {
   q: $('#nq'),
   topics: $('[data-topics]'),
   list: $('[data-list]'),
-  note: $('[data-source-note]')
+  note: $('[data-source-note]'),
 };
 
 const readerHTML = el.reader.innerHTML;
@@ -43,7 +43,8 @@ function thumbBg(g) {
 
 function renderTopics() {
   el.topics.innerHTML = TOPICS.map(
-    (t) => `<button type="button" class="chip" data-topic-btn="${esc(t)}" aria-pressed="${t === topic}">${esc(t)}</button>`
+    (t) =>
+      `<button type="button" class="chip" data-topic-btn="${esc(t)}" aria-pressed="${t === topic}">${esc(t)}</button>`,
   ).join('');
 }
 
@@ -54,9 +55,11 @@ function renderList() {
   }
   el.list.innerHTML = view
     .map(
-      (a) => `<button type="button" class="it" data-id="${esc(a.id)}" aria-current="${current && a.id === current.id}">
+      (
+        a,
+      ) => `<button type="button" class="it" data-id="${esc(a.id)}" aria-current="${current && a.id === current.id}">
 <span class="it__thumb" style="background:${thumbBg(a.gradient)}" aria-hidden="true">${a.image ? `<img src="${esc(a.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</span>
-<span class="it__body"><span class="it__meta">${esc(a.topic)} · ${esc(newsTime(a))}</span><span class="it__title">${esc(a.title)}</span><span class="it__src">${esc(a.source)}</span></span></button>`
+<span class="it__body"><span class="it__meta">${esc(a.topic)} · ${esc(newsTime(a))}</span><span class="it__title">${esc(a.title)}</span><span class="it__src">${esc(a.source)}</span></span></button>`,
     )
     .join('');
 }
@@ -89,7 +92,8 @@ function renderReader() {
     el.link.setAttribute('aria-label', `Đọc bài gốc: ${a.title} (mở thẻ mới)`);
   } else {
     el.link.href = '#';
-    el.link.dataset.demo = 'Đây là bài mẫu, chưa có trang gốc. Khi kết nối được API tin tức, nút này mở bài trên tòa soạn.';
+    el.link.dataset.demo =
+      'Đây là bài mẫu, chưa có trang gốc. Khi kết nối được API tin tức, nút này mở bài trên tòa soạn.';
     el.link.removeAttribute('aria-label');
   }
   const i = view.indexOf(a);
@@ -100,7 +104,9 @@ function renderReader() {
 function select(a, { push = true } = {}) {
   current = a;
   renderReader();
-  el.list.querySelectorAll('[data-id]').forEach((b) => b.setAttribute('aria-current', String(b.dataset.id === a.id)));
+  el.list
+    .querySelectorAll('[data-id]')
+    .forEach((b) => b.setAttribute('aria-current', String(b.dataset.id === a.id)));
   if (push) {
     const url = new URL(location.href);
     url.searchParams.set('bai', a.id);
@@ -136,7 +142,8 @@ el.list.addEventListener('click', (e) => {
   const b = e.target.closest('[data-id]');
   if (!b) return;
   select(all.find((a) => a.id === b.dataset.id));
-  if (matchMedia('(max-width: 760px)').matches) el.reader.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (matchMedia('(max-width: 760px)').matches)
+    el.reader.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 el.topics.addEventListener('click', (e) => {
   const b = e.target.closest('[data-topic-btn]');
@@ -149,7 +156,9 @@ el.q.addEventListener('input', debounce(applyFilter, 250));
 
 function skeletonList() {
   el.list.innerHTML =
-    '<div class="it" aria-hidden="true"><span class="it__thumb sk"></span><span class="it__body"><span class="sk" style="height:11px;width:50%"></span><span class="sk" style="height:15px"></span><span class="sk" style="height:15px;width:70%"></span></span></div>'.repeat(5);
+    '<div class="it" aria-hidden="true"><span class="it__thumb sk"></span><span class="it__body"><span class="sk" style="height:11px;width:50%"></span><span class="sk" style="height:15px"></span><span class="sk" style="height:15px;width:70%"></span></span></div>'.repeat(
+      5,
+    );
 }
 
 async function load() {
@@ -166,7 +175,7 @@ async function load() {
       link: $('[data-link]'),
       pos: $('[data-pos]'),
       prev: $('[data-prev]'),
-      next: $('[data-next]')
+      next: $('[data-next]'),
     });
     el.prev.addEventListener('click', () => step(-1));
     el.next.addEventListener('click', () => step(1));

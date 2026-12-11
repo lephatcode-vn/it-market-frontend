@@ -10,19 +10,19 @@ export const CHIPS = [
   { id: 'junior', label: 'Junior', group: 'level', test: (j) => j.level === 'Junior' },
   { id: 'senior', label: 'Senior', group: 'level', test: (j) => j.level === 'Senior' },
   { id: 'remote', label: 'Remote', group: 'mode', test: (j) => j.workMode === 'Remote' },
-  { id: 'luong-25', label: 'Lương ≥ 25tr', group: 'salary', test: (j) => j.salaryMin >= 25 }
+  { id: 'luong-25', label: 'Lương ≥ 25tr', group: 'salary', test: (j) => j.salaryMin >= 25 },
 ];
 
 export const SORTS = [
   { id: 'moi-nhat', label: 'Mới nhất' },
   { id: 'luong-cao', label: 'Lương cao nhất' },
-  { id: 'phu-hop', label: 'Phù hợp nhất' }
+  { id: 'phu-hop', label: 'Phù hợp nhất' },
 ];
 
 const CITY_ALIASES = {
   'TP.HCM': 'tp hcm ho chi minh sai gon',
   'Hà Nội': 'ha noi hn',
-  'Đà Nẵng': 'da nang dn'
+  'Đà Nẵng': 'da nang dn',
 };
 
 export function buildIndex(jobs, companies = []) {
@@ -31,9 +31,24 @@ export function buildIndex(jobs, companies = []) {
     const c = byId.get(j.companyId);
     const company = c ? c.name : '';
     const hay = normalizeVi(
-      [j.title, company, j.field, j.level, j.workMode, j.city, CITY_ALIASES[j.city] || '', ...(j.skills || [])].join(' ')
+      [
+        j.title,
+        company,
+        j.field,
+        j.level,
+        j.workMode,
+        j.city,
+        CITY_ALIASES[j.city] || '',
+        ...(j.skills || []),
+      ].join(' '),
     );
-    return { ...j, company, _h: ` ${hay} `, _t: ` ${normalizeVi(j.title)} `, _time: new Date(j.postedAt).getTime() };
+    return {
+      ...j,
+      company,
+      _h: ` ${hay} `,
+      _t: ` ${normalizeVi(j.title)} `,
+      _time: new Date(j.postedAt).getTime(),
+    };
   });
 }
 
@@ -65,7 +80,7 @@ export function filterJobs(index, { q = '', city = '', chips = [], sort = 'moi-n
     (j) =>
       (!city || j.city === city) &&
       groups.every((g) => g.some((c) => c.test(j))) &&
-      qTokens.every((t) => j._h.includes(t))
+      qTokens.every((t) => j._h.includes(t)),
   );
   const newest = (a, b) => b._time - a._time || (a.slug < b.slug ? -1 : 1);
   if (sort === 'luong-cao') {

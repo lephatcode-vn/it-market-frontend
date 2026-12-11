@@ -5,7 +5,10 @@ export function formatNumber(n) {
 }
 
 export function formatDecimal(n, digits = 1) {
-  return new Intl.NumberFormat('vi-VN', { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(n);
+  return new Intl.NumberFormat('vi-VN', {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  }).format(n);
 }
 
 export function formatSalary(min, max) {
@@ -38,5 +41,7 @@ export function timeAgoLong(iso, now) {
 }
 
 export function companyLogoText(name) {
-  return String(name || '?').trim()[0].toUpperCase();
+  return String(name || '?')
+    .trim()[0]
+    .toUpperCase();
 }

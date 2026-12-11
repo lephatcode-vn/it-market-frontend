@@ -19,9 +19,19 @@ const types = {
   '.woff2': 'font/woff2',
   '.webmanifest': 'application/manifest+json',
   '.txt': 'text/plain; charset=utf-8',
-  '.xml': 'application/xml; charset=utf-8'
+  '.xml': 'application/xml; charset=utf-8',
 };
-const compressible = new Set(['.html', '.js', '.mjs', '.css', '.json', '.svg', '.webmanifest', '.txt', '.xml']);
+const compressible = new Set([
+  '.html',
+  '.js',
+  '.mjs',
+  '.css',
+  '.json',
+  '.svg',
+  '.webmanifest',
+  '.txt',
+  '.xml',
+]);
 
 function resolveFile(pathname) {
   const clean = normalize(decodeURIComponent(pathname)).replace(/^([/\\])+/, '');
@@ -35,12 +45,17 @@ function resolveFile(pathname) {
 async function send(req, res, file, status = 200) {
   const ext = extname(file);
   const headers = { 'Content-Type': types[ext] || 'application/octet-stream' };
-  if (file.includes(`${'assets'}`) || ext === '.woff2') headers['Cache-Control'] = 'public, max-age=31536000, immutable';
+  if (file.includes(`${'assets'}`) || ext === '.woff2')
+    headers['Cache-Control'] = 'public, max-age=31536000, immutable';
   else if (file.includes('data')) headers['Cache-Control'] = 'public, max-age=300';
   else headers['Cache-Control'] = 'no-cache';
   if (compressible.has(ext) && /gzip/.test(req.headers['accept-encoding'] || '')) {
     const body = gzipSync(await readFile(file));
-    res.writeHead(status, { ...headers, 'Content-Encoding': 'gzip', 'Content-Length': body.length });
+    res.writeHead(status, {
+      ...headers,
+      'Content-Encoding': 'gzip',
+      'Content-Length': body.length,
+    });
     res.end(body);
     return;
   }

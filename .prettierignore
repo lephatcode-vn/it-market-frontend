@@ -3,3 +3,14 @@ data/
 node_modules/
 KE_HOACH_ITMarket.md
 PROGRESS.md
+vanilla/*.html
+vanilla/data/
+vanilla/lib/
+vanilla/map/
+vanilla/api/
+vanilla/assets/css/shared/
+vue/public/
+vue/src/shared/
+shared/map/leaflet/
+lighthouse/
+test-results/

@@ -10,7 +10,7 @@ import {
   bubbleRadius,
   linePoints,
   pathFrom,
-  areaFrom
+  areaFrom,
 } from '../../shared/lib/chart-math.js';
 
 const salary = JSON.parse(readFileSync(new URL('../../data/salary.json', import.meta.url)));
@@ -26,7 +26,13 @@ describe('biểu đồ lương', () => {
   it('tọa độ cột và dải với bộ số mẫu', () => {
     const { max, bars } = salaryBars([{ bucket: '0', p25: 7, p50: 14, p75: 21 }], { height: 260 });
     expect(max).toBe(70);
-    expect(bars[0]).toEqual({ bucket: '0', median: 14, bandBottom: 26, bandHeight: 52, coreHeight: 52 });
+    expect(bars[0]).toEqual({
+      bucket: '0',
+      median: 14,
+      bandBottom: 26,
+      bandHeight: 52,
+      coreHeight: 52,
+    });
   });
 
   it('dải luôn bao trung vị và nằm trong khung', () => {
@@ -45,7 +51,7 @@ describe('biểu đồ lương', () => {
     expect(r.start).toBe(10);
     expect(r.five).toBe(30);
     expect(r.text).toBe(
-      'Data: lương trung vị tăng khoảng 3,0 lần sau 5 năm kinh nghiệm (từ 10 lên 30 triệu). Khoảng lương rộng dần theo thâm niên.'
+      'Data: lương trung vị tăng khoảng 3,0 lần sau 5 năm kinh nghiệm (từ 10 lên 30 triệu). Khoảng lương rộng dần theo thâm niên.',
     );
   });
 });
@@ -54,7 +60,11 @@ describe('kỹ năng và bản đồ', () => {
   it('thanh kỹ năng theo tỉ lệ với kỹ năng đứng đầu', () => {
     const rows = skillBars(skills.top8);
     expect(rows[0]).toMatchObject({ name: 'SQL', width: 100, trendText: '+6%', tone: 'up' });
-    expect(rows.find((r) => r.name === 'LLM')).toMatchObject({ width: 49, trendText: '+61%', tone: 'rising' });
+    expect(rows.find((r) => r.name === 'LLM')).toMatchObject({
+      width: 49,
+      trendText: '+61%',
+      tone: 'rising',
+    });
     expect(rows.find((r) => r.name === 'Java')).toMatchObject({ trendText: '−4%', tone: 'down' });
     expect(trendLabel(0)).toBe('+0%');
   });
@@ -71,7 +81,7 @@ describe('kỹ năng và bản đồ', () => {
     expect(pts).toEqual([
       { x: 0, y: 100 },
       { x: 100, y: 50 },
-      { x: 200, y: 0 }
+      { x: 200, y: 0 },
     ]);
     expect(pathFrom(pts)).toBe('M0 100 L100 50 L200 0');
     expect(areaFrom(pts, 100)).toBe('M0 100 L100 50 L200 0 L200 100 L0 100 Z');

@@ -14,7 +14,7 @@ Trạng thái: ⬜ Chưa làm · 🟨 Đang làm · ✅ Xong · ⛔ Bị chặn
 | 3b | Trang Phân tích + map/ | Sonnet | ✅ | 11/12/2026 | 11/12/2026 | Biểu đồ lương 6 lĩnh vực, top 8 kỹ năng, bản đồ Leaflet, 7 test chart-math |
 | 3c | Trang chủ + Tin AI + api/news.js | Sonnet | ✅ | 11/12/2026 | 11/12/2026 | GNews → Hacker News → bài mẫu, 8 test tin tức |
 | 4 | E2E 3 trình duyệt + Lighthouse bản thuần | Sonnet | ✅ | 11/12/2026 | 11/12/2026 | 26/26 E2E (Chromium, WebKit); Firefox không khởi chạy được trên máy này |
-| 4.5 | Rà soát bản thuần | Opus | ⬜ | | | |
+| 4.5 | Rà soát bản thuần | Opus | ✅ | 11/12/2026 | 11/12/2026 | Xem REVIEW.md |
 | 5 | Bản Vue | Opus | ⬜ | | | |
 | 6 | README, dọn code, tag v1.0, push | Sonnet | ⬜ | | | |
 | 7 | Deploy 2 project Vercel + Lighthouse | Sonnet | ⬜ | | | |

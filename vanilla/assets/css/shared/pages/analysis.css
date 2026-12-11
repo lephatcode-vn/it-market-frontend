@@ -16,7 +16,9 @@
 
 .an-title {
   margin: 0;
-  font: 900 clamp(48px, 13vw, 88px) / 0.95 'Be Vietnam Pro', sans-serif;
+  font:
+    900 clamp(48px, 13vw, 88px) / 0.95 'Be Vietnam Pro',
+    sans-serif;
   letter-spacing: -3px;
 }
 
@@ -69,7 +71,9 @@
 }
 
 .an-eyebrow {
-  font: 700 13px 'JetBrains Mono', monospace;
+  font:
+    700 13px 'JetBrains Mono',
+    monospace;
   letter-spacing: 2px;
   color: var(--pr2);
 }
@@ -81,7 +85,9 @@
   height: 17px;
   border: 1.5px solid currentColor;
   border-radius: 50%;
-  font: 700 10px 'JetBrains Mono', monospace;
+  font:
+    700 10px 'JetBrains Mono',
+    monospace;
   letter-spacing: 0;
   margin-right: 6px;
   vertical-align: 1px;
@@ -89,7 +95,9 @@
 
 .an-sec h2 {
   margin: 6px 0 0;
-  font: 700 34px/1.15 'Lexend', sans-serif;
+  font:
+    700 34px/1.15 'Lexend',
+    sans-serif;
   letter-spacing: -0.5px;
 }
 
@@ -105,7 +113,9 @@
   border-radius: 999px;
   border: 1px solid var(--line);
   cursor: pointer;
-  font: 600 15px 'Be Vietnam Pro', sans-serif;
+  font:
+    600 15px 'Be Vietnam Pro',
+    sans-serif;
   background: var(--s2);
   color: var(--tx);
 }
@@ -169,7 +179,9 @@
 }
 
 .an-col b {
-  font: 700 15px 'JetBrains Mono', monospace;
+  font:
+    700 15px 'JetBrains Mono',
+    monospace;
 }
 
 .an-col__area {
@@ -233,13 +245,17 @@
 }
 
 .an-stat__k {
-  font: 700 12px 'JetBrains Mono', monospace;
+  font:
+    700 12px 'JetBrains Mono',
+    monospace;
   letter-spacing: 2px;
   color: var(--pr2);
 }
 
 .an-stat__v {
-  font: 700 40px 'Lexend', sans-serif;
+  font:
+    700 40px 'Lexend',
+    sans-serif;
   margin-top: 6px;
 }
 
@@ -288,7 +304,9 @@
 
 .an-box h3 {
   margin: 0;
-  font: 700 19px 'Lexend', sans-serif;
+  font:
+    700 19px 'Lexend',
+    sans-serif;
 }
 
 .an-top {
@@ -338,7 +356,9 @@
 .an-row__t {
   width: 52px;
   text-align: right;
-  font: 700 13px 'JetBrains Mono', monospace;
+  font:
+    700 13px 'JetBrains Mono',
+    monospace;
   color: var(--ac);
 }
 
@@ -387,7 +407,9 @@
 }
 
 .an-badge {
-  font: 600 13px 'JetBrains Mono', monospace;
+  font:
+    600 13px 'JetBrains Mono',
+    monospace;
   color: var(--ac);
   background: var(--acbg);
   padding: 7px 12px;
@@ -442,7 +464,9 @@
 }
 
 .an-region > b {
-  font: 700 26px 'JetBrains Mono', monospace;
+  font:
+    700 26px 'JetBrains Mono',
+    monospace;
 }
 
 .an .state {

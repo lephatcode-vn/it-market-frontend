@@ -17,8 +17,8 @@ export function salaryBars(cells, { height = 260, minMax = 70 } = {}) {
       median: c.p50,
       bandBottom: px(c.p25),
       bandHeight: px(c.p75) - px(c.p25),
-      coreHeight: px(c.p50)
-    }))
+      coreHeight: px(c.p50),
+    })),
   };
 }
 
@@ -36,7 +36,7 @@ export function salaryInsight(label, cells) {
   return {
     start,
     five,
-    text: `${label}: lương trung vị tăng khoảng ${formatRatio(five / start)} lần sau 5 năm kinh nghiệm (từ ${formatVi(start)} lên ${formatVi(five)} triệu). Khoảng lương rộng dần theo thâm niên.`
+    text: `${label}: lương trung vị tăng khoảng ${formatRatio(five / start)} lần sau 5 năm kinh nghiệm (từ ${formatVi(start)} lên ${formatVi(five)} triệu). Khoảng lương rộng dần theo thâm niên.`,
   };
 }
 
@@ -50,7 +50,7 @@ export function skillBars(top, { rising = 30 } = {}) {
     ...s,
     width: Math.round((s.n / max) * 100),
     trendText: trendLabel(s.trend),
-    tone: s.trend < 0 ? 'down' : s.trend >= rising ? 'rising' : 'up'
+    tone: s.trend < 0 ? 'down' : s.trend >= rising ? 'rising' : 'up',
   }));
 }
 
@@ -64,7 +64,7 @@ export function linePoints(values, { width, height, min, max, padX = 0 }) {
   const step = n > 1 ? (width - padX * 2) / (n - 1) : 0;
   return values.map((v, i) => ({
     x: Math.round((padX + i * step) * 10) / 10,
-    y: Math.round((height - ((v - min) / (max - min)) * height) * 10) / 10
+    y: Math.round((height - ((v - min) / (max - min)) * height) * 10) / 10,
   }));
 }
 

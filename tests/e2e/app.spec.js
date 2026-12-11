@@ -34,15 +34,22 @@ test.describe('Việc làm', () => {
     await card.click();
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
-    await expect(dialog.getByRole('heading', { level: 2 })).toHaveText('Senior Data Engineer (Spark/Airflow)');
+    await expect(dialog.getByRole('heading', { level: 2 })).toHaveText(
+      'Senior Data Engineer (Spark/Airflow)',
+    );
     await expect(page).toHaveURL(/job=senior-data-engineer/);
     await expect(dialog.getByRole('tabpanel')).toContainText('Bạn sẽ làm');
     await dialog.getByRole('tab', { name: 'Tổng quan' }).focus();
     await page.keyboard.press('ArrowRight');
-    await expect(dialog.getByRole('tab', { name: 'Yêu cầu' })).toHaveAttribute('aria-selected', 'true');
+    await expect(dialog.getByRole('tab', { name: 'Yêu cầu' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
     await expect(dialog.getByRole('tabpanel')).toContainText('Kinh nghiệm yêu cầu');
     await page.keyboard.press('ArrowRight');
-    await expect(dialog.getByRole('tabpanel')).toContainText('Cao hơn trung vị cùng vị trí khoảng 8%');
+    await expect(dialog.getByRole('tabpanel')).toContainText(
+      'Cao hơn trung vị cùng vị trí khoảng 8%',
+    );
     await page.keyboard.press('ArrowRight');
     await expect(dialog.getByRole('tabpanel')).toContainText('Mekong Data Lab');
     await page.keyboard.press('Escape');
@@ -61,7 +68,9 @@ test.describe('Việc làm', () => {
 
   test('lỗi tải dữ liệu có nút thử lại', async ({ page }) => {
     let fail = true;
-    await page.route('**/data/jobs-index.json', (route) => (fail ? route.abort() : route.continue()));
+    await page.route('**/data/jobs-index.json', (route) =>
+      fail ? route.abort() : route.continue(),
+    );
     await page.goto('/viec-lam');
     const alert = page.getByRole('alert');
     await expect(alert).toContainText('Không tải được dữ liệu thị trường', { timeout: 15000 });
@@ -71,7 +80,9 @@ test.describe('Việc làm', () => {
   });
 
   test('ngoại tuyến thì hiện hộp ngoại tuyến', async ({ page }) => {
-    await page.addInitScript(() => Object.defineProperty(navigator, 'onLine', { get: () => false }));
+    await page.addInitScript(() =>
+      Object.defineProperty(navigator, 'onLine', { get: () => false }),
+    );
     await page.route('**/data/jobs-index.json', (route) => route.abort());
     await page.goto('/viec-lam');
     await expect(page.getByRole('alert')).toContainText('Bạn đang ngoại tuyến', { timeout: 15000 });
@@ -93,7 +104,9 @@ test.describe('Giao diện chung', () => {
   test('đường dẫn sai trả về trang 404', async ({ page }) => {
     const res = await page.goto('/khong-ton-tai');
     expect(res.status()).toBe(404);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Trang này đã chìm xuống đáy biển');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+      'Trang này đã chìm xuống đáy biển',
+    );
   });
 
   test('ô tìm kiếm trang chủ dẫn sang Việc làm', async ({ page }) => {
@@ -109,7 +122,9 @@ test.describe('Giao diện chung', () => {
 test.describe('Phân tích', () => {
   test('đổi lĩnh vực cập nhật biểu đồ và nhận xét', async ({ page }) => {
     await page.goto('/phan-tich');
-    await expect(page.locator('[data-insight]')).toContainText('Data: lương trung vị tăng khoảng 3,0 lần');
+    await expect(page.locator('[data-insight]')).toContainText(
+      'Data: lương trung vị tăng khoảng 3,0 lần',
+    );
     await page.getByRole('button', { name: 'AI / ML' }).click();
     await expect(page.locator('#luong-h')).toContainText('AI / ML');
     await expect(page.locator('[data-insight]')).toContainText('AI / ML: lương trung vị');

@@ -17,7 +17,12 @@ body {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  font-family: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family:
+    'Be Vietnam Pro',
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
   color: var(--tx);
   background: var(--bg);
   line-height: 1.5;
@@ -110,7 +115,10 @@ select:focus-visible,
 }
 
 .eyebrow {
-  font: 700 13px 'JetBrains Mono', ui-monospace, monospace;
+  font:
+    700 13px 'JetBrains Mono',
+    ui-monospace,
+    monospace;
   letter-spacing: 2px;
   color: var(--pr2);
   text-transform: uppercase;
@@ -163,7 +171,9 @@ select:focus-visible,
   background: var(--pr);
   display: grid;
   place-items: center;
-  font: 800 16px 'Lexend', sans-serif;
+  font:
+    800 16px 'Lexend',
+    sans-serif;
   color: var(--onpr);
 }
 
@@ -172,7 +182,9 @@ select:focus-visible,
 }
 
 .brand__name {
-  font: 700 22px 'Lexend', sans-serif;
+  font:
+    700 22px 'Lexend',
+    sans-serif;
   letter-spacing: -0.3px;
 }
 
@@ -217,7 +229,9 @@ select:focus-visible,
 
 .header-mark {
   margin-left: auto;
-  font: 900 40px/1 'Be Vietnam Pro', sans-serif;
+  font:
+    900 40px/1 'Be Vietnam Pro',
+    sans-serif;
   letter-spacing: -1px;
   --dsz: 5px;
 }
@@ -283,7 +297,9 @@ html[data-theme='light'] .theme-toggle .icon-moon {
 }
 
 .btn {
-  font: 700 15px 'Be Vietnam Pro', sans-serif;
+  font:
+    700 15px 'Be Vietnam Pro',
+    sans-serif;
   padding: 12px 20px;
   min-height: 44px;
   border-radius: 999px;
@@ -374,7 +390,9 @@ html[data-theme='light'] .theme-toggle .icon-moon {
   min-height: 44px;
   padding: 0 14px;
   border-radius: 999px;
-  font: 600 14px 'Be Vietnam Pro', sans-serif;
+  font:
+    600 14px 'Be Vietnam Pro',
+    sans-serif;
   background: transparent;
   color: var(--tx);
   border: 1px solid var(--line);
@@ -434,7 +452,9 @@ html[data-theme='light'] .theme-toggle .icon-moon {
 
 .section-head h2 {
   margin: 6px 0 0;
-  font: 700 40px/1.1 'Lexend', sans-serif;
+  font:
+    700 40px/1.1 'Lexend',
+    sans-serif;
   letter-spacing: -1px;
 }
 
@@ -487,7 +507,9 @@ html[data-theme='light'] .theme-toggle .icon-moon {
 .state h3,
 .state h2 {
   margin: 0;
-  font: 700 26px 'Lexend', sans-serif;
+  font:
+    700 26px 'Lexend',
+    sans-serif;
 }
 
 .state p {
@@ -505,7 +527,9 @@ html[data-theme='light'] .theme-toggle .icon-moon {
 }
 
 .state__code {
-  font: 500 12px 'JetBrains Mono', monospace;
+  font:
+    500 12px 'JetBrains Mono',
+    monospace;
   color: var(--mu);
 }
 
@@ -518,7 +542,9 @@ html[data-theme='light'] .theme-toggle .icon-moon {
   position: absolute;
   left: 18px;
   top: 14px;
-  font: 700 11px 'JetBrains Mono', monospace;
+  font:
+    700 11px 'JetBrains Mono',
+    monospace;
   letter-spacing: 1px;
   color: var(--mu);
 }
@@ -551,7 +577,9 @@ html[data-theme='light'] .theme-toggle .icon-moon {
 
 .empty__body h3 {
   margin: 6px 0;
-  font: 700 24px 'Lexend', sans-serif;
+  font:
+    700 24px 'Lexend',
+    sans-serif;
 }
 
 .empty__body p {
@@ -659,7 +687,9 @@ html[data-theme='light'] .theme-toggle .icon-moon {
 }
 
 .site-footer__about b {
-  font: 700 20px 'Lexend', sans-serif;
+  font:
+    700 20px 'Lexend',
+    sans-serif;
 }
 
 .site-footer__about span {
@@ -727,7 +757,9 @@ html[data-theme='light'] .theme-toggle .icon-moon {
   border-radius: 14px;
   text-decoration: none;
   color: var(--mu);
-  font: 600 11px 'Be Vietnam Pro', sans-serif;
+  font:
+    600 11px 'Be Vietnam Pro',
+    sans-serif;
 }
 
 .mtab a[aria-current='page'] {

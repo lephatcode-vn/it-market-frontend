@@ -11,17 +11,17 @@ export default defineConfig({
   reporter: [['list']],
   use: {
     baseURL: `http://localhost:${port}`,
-    trace: 'off'
+    trace: 'off',
   },
   webServer: {
     command: `node scripts/serve.mjs ${dir} ${port}`,
     url: `http://localhost:${port}/`,
     reuseExistingServer: true,
-    timeout: 30000
+    timeout: 30000,
   },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
     { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
-    { name: 'webkit', use: { ...devices['Desktop Safari'] } }
-  ]
+    { name: 'webkit', use: { ...devices['Desktop Safari'] } },
+  ],
 });

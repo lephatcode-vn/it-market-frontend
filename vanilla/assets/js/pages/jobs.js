@@ -4,7 +4,15 @@ import { failState, bindRetry } from '../core/states.js';
 import { toast } from '../core/toast.js';
 import { fetchJSON, isAbort } from '/lib/fetcher.js';
 import { formatNumber, formatSalary, timeAgo } from '/lib/format.js';
-import { CHIPS, buildIndex, filterJobs, paginate, pageList, filterLabel, PAGE_SIZE } from '/lib/filter.js';
+import {
+  CHIPS,
+  buildIndex,
+  filterJobs,
+  paginate,
+  pageList,
+  filterLabel,
+  PAGE_SIZE,
+} from '/lib/filter.js';
 import { readState, writeState } from '/lib/url-state.js';
 
 initShell();
@@ -15,7 +23,7 @@ const TABS = [
   ['tong', 'Tổng quan'],
   ['kn', 'Yêu cầu'],
   ['luong', 'Lương & phúc lợi'],
-  ['cty', 'Công ty']
+  ['cty', 'Công ty'],
 ];
 const SAVED_KEY = 'itm-saved';
 
@@ -32,7 +40,7 @@ const el = {
   grid: $('[data-grid]'),
   pager: $('[data-pager]'),
   drawer: $('[data-drawer]'),
-  scrim: $('[data-scrim]')
+  scrim: $('[data-scrim]'),
 };
 
 let state = readState(location.search);
@@ -100,7 +108,7 @@ function renderPager(pg) {
     .map((n) =>
       n === '…'
         ? '<span class="pager__gap" aria-hidden="true">…</span>'
-        : pagerLink(n, n, '', n === pg.page ? ' aria-current="page"' : ` aria-label="Trang ${n}"`)
+        : pagerLink(n, n, '', n === pg.page ? ' aria-current="page"' : ` aria-label="Trang ${n}"`),
     )
     .join('');
   el.pager.innerHTML = prev + nums + next;
@@ -125,7 +133,9 @@ function render() {
     ? `Tìm thấy <b>${formatNumber(results.length)} việc làm</b>${label ? ` cho bộ lọc ${esc(label)}` : ''} · đang hiển thị ${pg.from}–${pg.to}`
     : `Tìm thấy <b>0 việc làm</b>${label ? ` cho bộ lọc ${esc(label)}` : ''}`;
   el.grid.removeAttribute('aria-busy');
-  el.grid.innerHTML = results.length ? results.slice(pg.start, pg.end).map(card).join('') : emptyState();
+  el.grid.innerHTML = results.length
+    ? results.slice(pg.start, pg.end).map(card).join('')
+    : emptyState();
   renderPager(pg);
 }
 
@@ -140,7 +150,11 @@ function update(patch, { replace = true, scroll = false } = {}) {
   if (!('page' in patch)) state.page = 1;
   render();
   pushUrl(replace);
-  if (scroll) el.count.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  if (scroll)
+    el.count.scrollIntoView({
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      block: 'start',
+    });
 }
 
 function savedSet() {
@@ -182,9 +196,11 @@ function panel(d, c) {
     return `${d.skillReqs
       .map(
         (r) =>
-          `<div class="req"><span class="req__name">${esc(r.name)}</span><span class="req__track"><span class="req__bar${r.score >= 85 ? ' req__bar--must' : ''}" style="width:${r.score}%"></span></span><span class="req__lvl">${esc(r.level)}</span></div>`
+          `<div class="req"><span class="req__name">${esc(r.name)}</span><span class="req__track"><span class="req__bar${r.score >= 85 ? ' req__bar--must' : ''}" style="width:${r.score}%"></span></span><span class="req__lvl">${esc(r.level)}</span></div>`,
       )
-      .join('')}<p class="muted" style="margin-top:4px;font-size:14px">Kinh nghiệm yêu cầu: <b>${esc(d.expText)}</b></p>`;
+      .join(
+        '',
+      )}<p class="muted" style="margin-top:4px;font-size:14px">Kinh nghiệm yêu cầu: <b>${esc(d.expText)}</b></p>`;
   }
   if (tab === 'luong') return salaryPanel(d);
   if (tab === 'cty') {
@@ -209,7 +225,7 @@ function drawerHead(j, c) {
 function tabsHtml() {
   return `<div class="drawer__tabs" role="tablist" aria-label="Thông tin việc làm">${TABS.map(
     ([id, label]) =>
-      `<button type="button" role="tab" id="tab-${id}" aria-controls="drawer-panel" aria-selected="${id === tab}" tabindex="${id === tab ? 0 : -1}" data-tab="${id}">${label}</button>`
+      `<button type="button" role="tab" id="tab-${id}" aria-controls="drawer-panel" aria-selected="${id === tab}" tabindex="${id === tab ? 0 : -1}" data-tab="${id}">${label}</button>`,
   ).join('')}</div>`;
 }
 
@@ -238,7 +254,12 @@ async function loadDetail() {
   detailCtrl = new AbortController();
   const file = `/data/jobs/detail-${String(j.file).padStart(2, '0')}.json`;
   try {
-    const list = await fetchJSON(file, { signal: detailCtrl.signal, cacheKey: file, ttl: TTL, persist: false });
+    const list = await fetchJSON(file, {
+      signal: detailCtrl.signal,
+      cacheKey: file,
+      ttl: TTL,
+      persist: false,
+    });
     if (current?.j !== j) return;
     const d = list.find((x) => x.slug === j.slug);
     if (!d) throw Object.assign(new Error('missing'), { code: 'NOT_FOUND' });
@@ -260,7 +281,9 @@ async function loadDetail() {
 }
 
 function markCards() {
-  el.grid.querySelectorAll('[data-job]').forEach((a) => a.setAttribute('aria-current', a.dataset.job === state.job ? 'true' : 'false'));
+  el.grid
+    .querySelectorAll('[data-job]')
+    .forEach((a) => a.setAttribute('aria-current', a.dataset.job === state.job ? 'true' : 'false'));
 }
 
 function openDrawer(slug, { focus = true } = {}) {
@@ -296,7 +319,8 @@ function closeDrawer({ push = true } = {}) {
     pushUrl(false);
   }
   markCards();
-  const target = lastFocus && document.contains(lastFocus) ? lastFocus : el.grid.querySelector('.jc');
+  const target =
+    lastFocus && document.contains(lastFocus) ? lastFocus : el.grid.querySelector('.jc');
   target?.focus();
 }
 
@@ -307,7 +331,9 @@ function selectTab(id, focus) {
 }
 
 function focusables() {
-  return [...el.drawer.querySelectorAll('a[href], button:not([disabled]), [tabindex="0"]')].filter((n) => n.offsetParent !== null);
+  return [...el.drawer.querySelectorAll('a[href], button:not([disabled]), [tabindex="0"]')].filter(
+    (n) => n.offsetParent !== null,
+  );
 }
 
 el.drawer.addEventListener('click', (e) => {
@@ -331,7 +357,7 @@ el.drawer.addEventListener('click', (e) => {
     toast(
       on
         ? { kind: 'ok', title: 'Đã lưu tin', text: `${current.j.title} · ${current.c.name}` }
-        : { kind: 'info', title: 'Đã bỏ lưu tin', text: current.j.title }
+        : { kind: 'info', title: 'Đã bỏ lưu tin', text: current.j.title },
     );
   }
 });
@@ -401,7 +427,9 @@ el.chips.addEventListener('click', (e) => {
   const b = e.target.closest('[data-chip]');
   if (!b) return;
   const id = b.dataset.chip;
-  const chips = state.chips.includes(id) ? state.chips.filter((x) => x !== id) : [...state.chips, id];
+  const chips = state.chips.includes(id)
+    ? state.chips.filter((x) => x !== id)
+    : [...state.chips, id];
   update({ chips });
   renderChips();
   el.chips.querySelector(`[data-chip="${id}"]`).focus();
@@ -423,7 +451,9 @@ el.form.addEventListener('submit', (e) => {
   update({ q: el.q.value, city: el.city.value }, { scroll: mq.matches });
 });
 
-mq.addEventListener('change', () => document.body.classList.toggle('sheet-open', mq.matches && !el.drawer.hidden));
+mq.addEventListener('change', () =>
+  document.body.classList.toggle('sheet-open', mq.matches && !el.drawer.hidden),
+);
 
 window.addEventListener('popstate', () => {
   const prevJob = state.job;
@@ -440,7 +470,7 @@ async function load() {
     const [meta, comps, jobs] = await Promise.all([
       fetchJSON('/data/meta.json', { cacheKey: 'meta', ttl: TTL }),
       fetchJSON('/data/companies.json', { cacheKey: 'companies', ttl: TTL }),
-      fetchJSON('/data/jobs-index.json', { cacheKey: 'jobs-index', ttl: TTL })
+      fetchJSON('/data/jobs-index.json', { cacheKey: 'jobs-index', ttl: TTL }),
     ]);
     now = new Date(meta.updatedAt).getTime();
     el.open.textContent = formatNumber(meta.openJobs);

@@ -1,9 +1,18 @@
 import { describe, it, expect, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { classifyTopic, fromFallback, searchArticles, loadNews, safeUrl, decorate } from '../../shared/lib/news.js';
+import {
+  classifyTopic,
+  fromFallback,
+  searchArticles,
+  loadNews,
+  safeUrl,
+  decorate,
+} from '../../shared/lib/news.js';
 import { getNews } from '../../shared/api/news.js';
 
-const fallback = JSON.parse(readFileSync(new URL('../../data/news-fallback.json', import.meta.url)));
+const fallback = JSON.parse(
+  readFileSync(new URL('../../data/news-fallback.json', import.meta.url)),
+);
 
 function res(body, status = 200) {
   return { ok: status < 400, status, json: async () => body };
@@ -37,7 +46,14 @@ describe('phân loại và lọc tin', () => {
 
 describe('nguồn tin', () => {
   const hn = {
-    hits: [1, 2, 3, 4].map((i) => ({ objectID: String(i), title: `AI story ${i}`, url: `https://example.com/${i}`, created_at: '2026-11-25T00:00:00Z', points: i, num_comments: 0 }))
+    hits: [1, 2, 3, 4].map((i) => ({
+      objectID: String(i),
+      title: `AI story ${i}`,
+      url: `https://example.com/${i}`,
+      created_at: '2026-11-25T00:00:00Z',
+      points: i,
+      num_comments: 0,
+    })),
   };
 
   it('không có key thì dùng Hacker News', async () => {
@@ -70,7 +86,11 @@ describe('nguồn tin', () => {
   });
 
   it('trình duyệt dùng tin thật khi API có bài', async () => {
-    const live = { source: 'hn', label: 'HACKER NEWS', articles: [1, 2, 3].map((i) => ({ id: i, title: `LLM ${i}`, url: 'https://e.com' })) };
+    const live = {
+      source: 'hn',
+      label: 'HACKER NEWS',
+      articles: [1, 2, 3].map((i) => ({ id: i, title: `LLM ${i}`, url: 'https://e.com' })),
+    };
     const r = await loadNews(async (url) => (url === '/api/news' ? live : fallback));
     expect(r.sample).toBe(false);
     expect(r.articles[0].topic).toBe('LLM');

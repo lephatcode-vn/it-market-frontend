@@ -2,13 +2,17 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { fetchJSON, clearCache, isAbort } from '../../shared/lib/fetcher.js';
 
 const ok = (data) => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(data) });
-const status = (code) => Promise.resolve({ ok: false, status: code, json: () => Promise.resolve({}) });
+const status = (code) =>
+  Promise.resolve({ ok: false, status: code, json: () => Promise.resolve({}) });
 
 function hanging() {
-  return vi.fn((url, { signal }) =>
-    new Promise((resolve, reject) => {
-      signal.addEventListener('abort', () => reject(Object.assign(new Error('aborted'), { name: 'AbortError' })));
-    })
+  return vi.fn(
+    (url, { signal }) =>
+      new Promise((resolve, reject) => {
+        signal.addEventListener('abort', () =>
+          reject(Object.assign(new Error('aborted'), { name: 'AbortError' })),
+        );
+      }),
   );
 }
 
@@ -47,7 +51,10 @@ describe('fetchJSON', () => {
   });
 
   it('lỗi mạng thử lại với backoff 400 → 1200ms', async () => {
-    const f = vi.fn().mockRejectedValueOnce(new TypeError('Failed to fetch')).mockImplementation(() => ok({ b: 2 }));
+    const f = vi
+      .fn()
+      .mockRejectedValueOnce(new TypeError('Failed to fetch'))
+      .mockImplementation(() => ok({ b: 2 }));
     const p = fetchJSON('/x', { fetchImpl: f });
     await vi.advanceTimersByTimeAsync(399);
     expect(f).toHaveBeenCalledTimes(1);
@@ -66,7 +73,9 @@ describe('fetchJSON', () => {
     const f = vi.fn(() => ok({ c: 3 }));
     await fetchJSON('/x', { fetchImpl: f, cacheKey: 'k', ttl: 60000 });
     await vi.advanceTimersByTimeAsync(30000);
-    await expect(fetchJSON('/x', { fetchImpl: f, cacheKey: 'k', ttl: 60000 })).resolves.toEqual({ c: 3 });
+    await expect(fetchJSON('/x', { fetchImpl: f, cacheKey: 'k', ttl: 60000 })).resolves.toEqual({
+      c: 3,
+    });
     expect(f).toHaveBeenCalledTimes(1);
   });
 

@@ -17,7 +17,7 @@ async function audit(url) {
     port,
     output: 'html',
     logLevel: 'error',
-    onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo']
+    onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'],
   });
   await browser.close();
   return result;
@@ -33,9 +33,22 @@ for (const p of pages) {
   const c = result.lhr.categories;
   const s = (k) => Math.round(c[k].score * 100);
   const failed = Object.values(result.lhr.audits)
-    .filter((a) => a.score !== null && a.score < 0.9 && a.scoreDisplayMode !== 'informative' && a.scoreDisplayMode !== 'manual')
+    .filter(
+      (a) =>
+        a.score !== null &&
+        a.score < 0.9 &&
+        a.scoreDisplayMode !== 'informative' &&
+        a.scoreDisplayMode !== 'manual',
+    )
     .map((a) => `${a.id}:${a.displayValue || a.score}`);
-  rows.push({ page: p, perf: s('performance'), a11y: s('accessibility'), bp: s('best-practices'), seo: s('seo'), failed: failed.join(', ') });
+  rows.push({
+    page: p,
+    perf: s('performance'),
+    a11y: s('accessibility'),
+    bp: s('best-practices'),
+    seo: s('seo'),
+    failed: failed.join(', '),
+  });
 }
 console.table(rows.map(({ failed, ...r }) => r));
 for (const r of rows) console.log(r.page, '→', r.failed);

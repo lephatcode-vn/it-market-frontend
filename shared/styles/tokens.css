@@ -28,10 +28,20 @@ html[data-theme='dark'] {
   --dotf: drop-shadow(0 0 14px rgba(76, 141, 255, 0.55));
   --scrim: rgba(3, 10, 25, 0.55);
   --drawer-top: linear-gradient(160deg, #12284a, #0c1d38);
-  --sonar: radial-gradient(circle at 78% 46%, rgba(76, 141, 255, 0.26), transparent 42%),
-    repeating-radial-gradient(circle at 78% 46%, rgba(141, 184, 255, 0.12) 0 1px, transparent 1px 64px);
-  --sonar-c: radial-gradient(circle at 50% 50%, rgba(76, 141, 255, 0.22), transparent 45%),
-    repeating-radial-gradient(circle at 50% 50%, rgba(141, 184, 255, 0.1) 0 1px, transparent 1px 48px);
+  --sonar:
+    radial-gradient(circle at 78% 46%, rgba(76, 141, 255, 0.26), transparent 42%),
+    repeating-radial-gradient(
+      circle at 78% 46%,
+      rgba(141, 184, 255, 0.12) 0 1px,
+      transparent 1px 64px
+    );
+  --sonar-c:
+    radial-gradient(circle at 50% 50%, rgba(76, 141, 255, 0.22), transparent 45%),
+    repeating-radial-gradient(
+      circle at 50% 50%,
+      rgba(141, 184, 255, 0.1) 0 1px,
+      transparent 1px 48px
+    );
   --cta: linear-gradient(135deg, #12284a, #0c1d38);
   --map-dot: rgba(127, 178, 255, 0.22);
 }
@@ -65,12 +75,18 @@ html[data-theme='light'] {
   --dotf: none;
   --scrim: rgba(10, 37, 64, 0.45);
   --drawer-top: linear-gradient(160deg, #e7f1fa, #f8fbfe 70%, #ffede5);
-  --sonar: radial-gradient(circle at 80% 40%, rgba(255, 170, 140, 0.55), transparent 30%),
+  --sonar:
+    radial-gradient(circle at 80% 40%, rgba(255, 170, 140, 0.55), transparent 30%),
     radial-gradient(circle at 78% 46%, rgba(255, 255, 255, 0.75), transparent 46%),
     repeating-radial-gradient(circle at 78% 46%, rgba(11, 87, 201, 0.1) 0 1px, transparent 1px 64px);
-  --sonar-c: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.8), transparent 40%),
+  --sonar-c:
+    radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.8), transparent 40%),
     radial-gradient(circle at 60% 60%, rgba(255, 170, 140, 0.4), transparent 35%),
-    repeating-radial-gradient(circle at 50% 50%, rgba(11, 87, 201, 0.09) 0 1px, transparent 1px 48px);
+    repeating-radial-gradient(
+      circle at 50% 50%,
+      rgba(11, 87, 201, 0.09) 0 1px,
+      transparent 1px 48px
+    );
   --cta: linear-gradient(135deg, #f8fbfe 0%, #e7f1fa 55%, #ffe4d8 100%);
   --map-dot: rgba(11, 87, 201, 0.16);
 }

@@ -48,7 +48,9 @@
 .reader__badge {
   border-radius: 999px;
   padding: 6px 12px;
-  font: 700 12px 'JetBrains Mono', monospace;
+  font:
+    700 12px 'JetBrains Mono',
+    monospace;
   letter-spacing: 1px;
 }
 
@@ -95,7 +97,9 @@
 
 .reader__title {
   margin: 0;
-  font: 700 36px/1.2 'Lexend', sans-serif;
+  font:
+    700 36px/1.2 'Lexend',
+    sans-serif;
   letter-spacing: -0.6px;
 }
 
@@ -149,7 +153,9 @@
 }
 
 .reader__pos {
-  font: 600 13px 'JetBrains Mono', monospace;
+  font:
+    600 13px 'JetBrains Mono',
+    monospace;
   color: var(--mu);
 }
 
@@ -226,7 +232,9 @@
   background: transparent;
   border: 0;
   color: var(--tx);
-  font: 500 15px 'Be Vietnam Pro', sans-serif;
+  font:
+    500 15px 'Be Vietnam Pro',
+    sans-serif;
   padding: 11px 10px;
   outline: none;
 }
@@ -309,13 +317,17 @@
 }
 
 .it__meta {
-  font: 700 11px 'JetBrains Mono', monospace;
+  font:
+    700 11px 'JetBrains Mono',
+    monospace;
   letter-spacing: 1px;
   color: var(--pr2);
 }
 
 .it__title {
-  font: 600 15px/1.35 'Lexend', sans-serif;
+  font:
+    600 15px/1.35 'Lexend',
+    sans-serif;
   overflow-wrap: anywhere;
 }
 

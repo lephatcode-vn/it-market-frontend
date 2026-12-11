@@ -9,7 +9,11 @@ export function isOffline() {
   return typeof navigator !== 'undefined' && navigator.onLine === false;
 }
 
-export function errorState({ title = 'Không tải được dữ liệu thị trường', file, code = 'FETCH_FAILED' } = {}) {
+export function errorState({
+  title = 'Không tải được dữ liệu thị trường',
+  file,
+  code = 'FETCH_FAILED',
+} = {}) {
   return `<div class="state state--block" role="alert">
 <span class="state__icon state__icon--err">${icons.warn}</span>
 <h3>${esc(title)}</h3>
@@ -31,5 +35,7 @@ export function failState(err, opts) {
 }
 
 export function bindRetry(container, fn) {
-  container.querySelectorAll('[data-retry]').forEach((b) => b.addEventListener('click', fn, { once: true }));
+  container
+    .querySelectorAll('[data-retry]')
+    .forEach((b) => b.addEventListener('click', fn, { once: true }));
 }

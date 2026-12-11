@@ -48,13 +48,22 @@ async function shot(html, w, h, file, transparent = true) {
   await page.setViewportSize({ width: w, height: h });
   await page.setContent(`<style>${css}</style>${html}`);
   await page.evaluate(() => document.fonts.ready);
-  const buf = await page.screenshot({ omitBackground: transparent, clip: { x: 0, y: 0, width: w, height: h } });
+  const buf = await page.screenshot({
+    omitBackground: transparent,
+    clip: { x: 0, y: 0, width: w, height: h },
+  });
   if (file) writeFileSync(join(OUT, file), buf);
   return buf;
 }
 const p32 = await shot(logo(32), 32, 32, null);
 writeFileSync(join(OUT, 'favicon.ico'), ico(p32));
-await shot(logo(180).replace('background:transparent', 'background:#061226'), 180, 180, 'apple-touch-icon.png', false);
+await shot(
+  logo(180).replace('background:transparent', 'background:#061226'),
+  180,
+  180,
+  'apple-touch-icon.png',
+  false,
+);
 await shot(logo(192), 192, 192, 'icons/192.png');
 await shot(logo(512), 512, 512, 'icons/512.png');
 await shot(logo(512, { pad: 72, radius: 0.3 }), 512, 512, 'icons/512-maskable.png', false);

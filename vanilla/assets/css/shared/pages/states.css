@@ -10,7 +10,9 @@
 
 .st-header h1 {
   margin: 4px 0 0;
-  font: 700 34px 'Lexend', sans-serif;
+  font:
+    700 34px 'Lexend',
+    sans-serif;
   letter-spacing: -0.6px;
 }
 
@@ -36,7 +38,9 @@
 
 .st-sec h2 {
   margin: 6px 0 0;
-  font: 700 30px 'Lexend', sans-serif;
+  font:
+    700 30px 'Lexend',
+    sans-serif;
 }
 
 .st-matrix-wrap {
@@ -62,11 +66,15 @@
 
 .st-matrix > .st-row {
   justify-content: flex-start;
-  font: 600 14px 'Lexend', sans-serif;
+  font:
+    600 14px 'Lexend',
+    sans-serif;
 }
 
 .st-col {
-  font: 700 12px 'JetBrains Mono', monospace;
+  font:
+    700 12px 'JetBrains Mono',
+    monospace;
   letter-spacing: 1px;
   color: var(--mu);
 }
@@ -226,13 +234,17 @@
   background: var(--pr);
   display: grid;
   place-items: center;
-  font: 800 34px 'Lexend', sans-serif;
+  font:
+    800 34px 'Lexend',
+    sans-serif;
   color: var(--onpr);
   box-shadow: 0 0 40px var(--glow);
 }
 
 .st-loading__text {
-  font: 900 44px/1 'Be Vietnam Pro', sans-serif;
+  font:
+    900 44px/1 'Be Vietnam Pro',
+    sans-serif;
   letter-spacing: -1px;
   --dsz: 8px;
 }
@@ -280,13 +292,17 @@
 }
 
 .nf__code {
-  font: 900 150px/0.9 'Be Vietnam Pro', sans-serif;
+  font:
+    900 150px/0.9 'Be Vietnam Pro',
+    sans-serif;
   letter-spacing: -6px;
   --dsz: 8px;
 }
 
 .state__tag-inline {
-  font: 700 11px 'JetBrains Mono', monospace;
+  font:
+    700 11px 'JetBrains Mono',
+    monospace;
   letter-spacing: 1px;
   color: var(--mu);
 }
@@ -319,7 +335,9 @@
 
 .nf__title {
   margin: 0;
-  font: 700 26px 'Lexend', sans-serif;
+  font:
+    700 26px 'Lexend',
+    sans-serif;
 }
 
 @media (max-width: 760px) {

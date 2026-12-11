@@ -28,7 +28,12 @@ function spark(values) {
   const min = Math.min(...values);
   const max = Math.max(...values);
   const r = max - min || 1;
-  const pts = linePoints(values, { width: 190, height: 70, min: min - (r * 12) / 48, max: max + (r * 10) / 48 });
+  const pts = linePoints(values, {
+    width: 190,
+    height: 70,
+    min: min - (r * 12) / 48,
+    max: max + (r * 10) / 48,
+  });
   $('[data-spark] polyline').setAttribute('points', pts.map((p) => `${p.x},${p.y}`).join(' '));
 }
 
@@ -56,7 +61,7 @@ function monthlyChart(svg, monthly) {
 <g class="axis axis--x"><text x="4" y="222">${esc(monthly[0].label)}</text><text x="${pts[mid].x - 10}" y="222">${esc(monthly[mid].label)}</text><text x="728" y="222">${esc(monthly[monthly.length - 1].label)}</text></g>`;
   svg.setAttribute(
     'aria-label',
-    `Số tin tuyển dụng theo tháng năm 2026: ${monthly.map((m) => `${m.label} ${formatNumber(m.count)}`).join(', ')}.`
+    `Số tin tuyển dụng theo tháng năm 2026: ${monthly.map((m) => `${m.label} ${formatNumber(m.count)}`).join(', ')}.`,
   );
 }
 
@@ -65,7 +70,7 @@ function cloud(items) {
   return items
     .map(
       (c) =>
-        `<span class="t-${esc(c.tone)}" style="font-size:${c.size}px;padding:${pad(c.size)}">${esc(c.name)}${c.rising ? ' ▲' : ''}</span>`
+        `<span class="t-${esc(c.tone)}" style="font-size:${c.size}px;padding:${pad(c.size)}">${esc(c.name)}${c.rising ? ' ▲' : ''}</span>`,
     )
     .join('');
 }
@@ -75,7 +80,7 @@ function levels(list) {
   return list
     .map(
       (l, i) =>
-        `<div class="level"><span>${esc(l.level)}</span><span class="level__bar" style="width:${Math.round((l.median / max) * 82)}%;background:var(${LEVEL_COLORS[i % 4]})"></span><b>${formatDecimal(l.median, l.median % 1 ? 1 : 0)}tr</b></div>`
+        `<div class="level"><span>${esc(l.level)}</span><span class="level__bar" style="width:${Math.round((l.median / max) * 82)}%;background:var(${LEVEL_COLORS[i % 4]})"></span><b>${formatDecimal(l.median, l.median % 1 ? 1 : 0)}tr</b></div>`,
     )
     .join('');
 }
@@ -93,7 +98,7 @@ function donut(regions) {
     .map((r, i) =>
       i === regions.length - 1
         ? `<span class="muted">● ${esc(r.label)} ${r.pct}% · ${formatNumber(r.count)} tin</span>`
-        : `<span><b style="color:var(${REGION_COLORS[i]})">●</b> ${esc(r.label)} <b>${r.pct}%</b> · ${formatNumber(r.count)} tin</span>`
+        : `<span><b style="color:var(${REGION_COLORS[i]})">●</b> ${esc(r.label)} <b>${r.pct}%</b> · ${formatNumber(r.count)} tin</span>`,
     )
     .join('');
 }
@@ -101,45 +106,63 @@ function donut(regions) {
 function featured(list, now) {
   return list
     .map(
-      (j) => `<a class="feat lift" href="/viec-lam?job=${encodeURIComponent(j.slug)}"><span class="feat__meta"><span>${esc(j.level)} · ${esc(j.workMode)}</span><span>${esc(timeAgoLong(j.postedAt, now))}</span></span>
+      (
+        j,
+      ) => `<a class="feat lift" href="/viec-lam?job=${encodeURIComponent(j.slug)}"><span class="feat__meta"><span>${esc(j.level)} · ${esc(j.workMode)}</span><span>${esc(timeAgoLong(j.postedAt, now))}</span></span>
 <b class="feat__title">${esc(j.title)}</b><span class="feat__co">${esc(j.company)} · ${esc(j.address)}</span>
-<span class="feat__foot"><span>${j.skills.map(esc).join(' · ')}</span><b>${formatSalary(j.salaryMin, j.salaryMax)}tr</b></span></a>`
+<span class="feat__foot"><span>${j.skills.map(esc).join(' · ')}</span><b>${formatSalary(j.salaryMin, j.salaryMax)}tr</b></span></a>`,
     )
     .join('');
 }
 
 function skeletons() {
-  $('[data-featured]').innerHTML = '<div class="feat" aria-hidden="true"><span class="sk" style="height:14px;width:50%"></span><span class="sk" style="height:22px;width:85%"></span><span class="sk" style="height:14px;width:60%"></span></div>'.repeat(3);
-  $('[data-news]').innerHTML = '<div class="news-card" aria-hidden="true"><span class="news-card__img sk" style="border-radius:0"></span><span class="news-card__body"><span class="sk" style="height:12px;width:40%"></span><span class="sk" style="height:18px;width:90%"></span></span></div>'.repeat(3);
+  $('[data-featured]').innerHTML =
+    '<div class="feat" aria-hidden="true"><span class="sk" style="height:14px;width:50%"></span><span class="sk" style="height:22px;width:85%"></span><span class="sk" style="height:14px;width:60%"></span></div>'.repeat(
+      3,
+    );
+  $('[data-news]').innerHTML =
+    '<div class="news-card" aria-hidden="true"><span class="news-card__img sk" style="border-radius:0"></span><span class="news-card__body"><span class="sk" style="height:12px;width:40%"></span><span class="sk" style="height:18px;width:90%"></span></span></div>'.repeat(
+      3,
+    );
 }
 
 async function loadHome() {
   try {
     const [home, monthly] = await Promise.all([
       fetchJSON('/data/home.json', { cacheKey: 'home', ttl: TTL }),
-      fetchJSON('/data/monthly.json', { cacheKey: 'monthly', ttl: TTL })
+      fetchJSON('/data/monthly.json', { cacheKey: 'monthly', ttl: TTL }),
     ]);
     const now = new Date(home.updatedAt).getTime();
     const d = new Date(now + 7 * 3600000);
     const hh = String(d.getUTCHours()).padStart(2, '0');
     const mm = String(d.getUTCMinutes()).padStart(2, '0');
-    setAll('[data-updated]', `${hh}:${mm} · ${String(d.getUTCDate()).padStart(2, '0')}/${String(d.getUTCMonth() + 1).padStart(2, '0')}/${d.getUTCFullYear()}`);
+    setAll(
+      '[data-updated]',
+      `${hh}:${mm} · ${String(d.getUTCDate()).padStart(2, '0')}/${String(d.getUTCMonth() + 1).padStart(2, '0')}/${d.getUTCFullYear()}`,
+    );
     setAll('[data-open]', formatNumber(home.openJobs));
     setAll('[data-month]', String(home.kpi.month));
     setAll('[data-kpi-month]', String(home.kpi.month));
     $('[data-kpi-count]').textContent = String(home.kpi.count);
     spark(home.kpi.spark);
-    $('[data-kpi-growth]').textContent = `▲ ${formatDecimal(home.kpi.growthPct)}% so với tháng ${home.kpi.month - 1} (${formatNumber(home.kpi.prevCount)} tin)`;
-    $('[data-median]').textContent = formatDecimal(home.salary.median, home.salary.median % 1 ? 1 : 0);
-    $('[data-median-note]').textContent = `${home.salary.delta >= 0 ? 'tăng' : 'giảm'} ${formatDecimal(Math.abs(home.salary.delta))} tr so với quý II`;
+    $('[data-kpi-growth]').textContent =
+      `▲ ${formatDecimal(home.kpi.growthPct)}% so với tháng ${home.kpi.month - 1} (${formatNumber(home.kpi.prevCount)} tin)`;
+    $('[data-median]').textContent = formatDecimal(
+      home.salary.median,
+      home.salary.median % 1 ? 1 : 0,
+    );
+    $('[data-median-note]').textContent =
+      `${home.salary.delta >= 0 ? 'tăng' : 'giảm'} ${formatDecimal(Math.abs(home.salary.delta))} tr so với quý II`;
     $('[data-fast]').textContent = home.fastest.label;
     $('[data-fast-note]').textContent = `+${home.fastest.pct}% so với đầu năm`;
     $('[data-streak]').textContent = String(streak(monthly.months));
-    $('[data-range]').textContent = `${home.monthly[0].label} → ${home.monthly[home.monthly.length - 1].label}/${d.getUTCFullYear()}`;
+    $('[data-range]').textContent =
+      `${home.monthly[0].label} → ${home.monthly[home.monthly.length - 1].label}/${d.getUTCFullYear()}`;
     monthlyChart($('[data-monthly]'), home.monthly);
     $('[data-cloud]').innerHTML = cloud(home.cloud);
     $('[data-levels]').innerHTML = levels(home.levels);
-    $('[data-ratio]').textContent = `Senior nhận gấp ~${formatDecimal(home.seniorJuniorRatio)} lần Junior.`;
+    $('[data-ratio]').textContent =
+      `Senior nhận gấp ~${formatDecimal(home.seniorJuniorRatio)} lần Junior.`;
     donut(home.regions);
     $('[data-featured]').innerHTML = featured(home.featured, now);
   } catch (err) {
@@ -154,7 +177,10 @@ async function loadNewsBlock() {
   const box = $('[data-news]');
   try {
     const news = await loadNews(fetchJSON);
-    box.innerHTML = news.articles.slice(0, 3).map((a, i) => newsCard(a, i, Date.now())).join('');
+    box.innerHTML = news.articles
+      .slice(0, 3)
+      .map((a, i) => newsCard(a, i, Date.now()))
+      .join('');
     $('[data-news-note]').textContent = news.sample
       ? 'Đang hiển thị bài mẫu vì chưa kết nối được API tin tức.'
       : `Nguồn: ${news.label === 'GNEWS' ? 'GNews' : 'Hacker News'} · làm mới mỗi 30 phút.`;

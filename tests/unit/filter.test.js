@@ -1,6 +1,12 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { buildIndex, filterJobs, paginate, pageList, filterLabel } from '../../shared/lib/filter.js';
+import {
+  buildIndex,
+  filterJobs,
+  paginate,
+  pageList,
+  filterLabel,
+} from '../../shared/lib/filter.js';
 import { readState, writeState } from '../../shared/lib/url-state.js';
 import { normalizeVi } from '../../shared/lib/normalize-vi.js';
 
@@ -33,19 +39,29 @@ describe('lọc việc làm', () => {
     expect(filterJobs(index, { chips: ['data', 'ai-ml'] })).toHaveLength(data + ai);
     const combo = filterJobs(index, { chips: ['data', 'senior', 'luong-25'] });
     expect(combo.length).toBeGreaterThan(0);
-    expect(combo.every((j) => j.field === 'Data' && j.level === 'Senior' && j.salaryMin >= 25)).toBe(true);
+    expect(
+      combo.every((j) => j.field === 'Data' && j.level === 'Senior' && j.salaryMin >= 25),
+    ).toBe(true);
     expect(combo.length).toBeLessThan(data);
   });
 
   it('lọc thành phố và tìm theo kỹ năng, công ty', () => {
     const dn = filterJobs(index, { city: 'Đà Nẵng' });
     expect(dn.every((j) => j.city === 'Đà Nẵng')).toBe(true);
-    expect(filterJobs(index, { q: 'mekong data' }).every((j) => j.company === 'Mekong Data Lab')).toBe(true);
-    expect(filterJobs(index, { q: 'kafka' }).every((j) => j.skills.includes('Kafka') || /kafka/i.test(j.title))).toBe(true);
+    expect(
+      filterJobs(index, { q: 'mekong data' }).every((j) => j.company === 'Mekong Data Lab'),
+    ).toBe(true);
+    expect(
+      filterJobs(index, { q: 'kafka' }).every(
+        (j) => j.skills.includes('Kafka') || /kafka/i.test(j.title),
+      ),
+    ).toBe(true);
   });
 
   it('mặc định sắp xếp mới nhất, 8 tin Data đầu khớp thiết kế', () => {
-    const top = filterJobs(index, { chips: ['data'] }).slice(0, 8).map((j) => j.title);
+    const top = filterJobs(index, { chips: ['data'] })
+      .slice(0, 8)
+      .map((j) => j.title);
     expect(top[0]).toBe('Senior Data Engineer (Spark/Airflow)');
     expect(top).toContain('Data Engineer Intern');
     expect(top).toHaveLength(8);
@@ -80,7 +96,14 @@ describe('phân trang', () => {
 
 describe('trạng thái trên URL', () => {
   it('đọc và ghi không mất bộ lọc', () => {
-    const s = { q: 'data engineer', city: 'Hà Nội', chips: ['senior', 'data'], sort: 'luong-cao', page: 3, job: 'abc' };
+    const s = {
+      q: 'data engineer',
+      city: 'Hà Nội',
+      chips: ['senior', 'data'],
+      sort: 'luong-cao',
+      page: 3,
+      job: 'abc',
+    };
     const back = readState(writeState(s));
     expect(back).toEqual({ ...s, chips: ['data', 'senior'] });
   });

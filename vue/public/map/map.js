@@ -8,7 +8,11 @@ const ATTR =
 const COLOR_VAR = { 'TP.HCM': '--pr', 'Hà Nội': '--pr2', 'Đà Nẵng': '--ac' };
 const msg = document.querySelector('[data-msg]');
 
-const map = L.map('map', { zoomControl: true, scrollWheelZoom: false, attributionControl: true }).setView([16.2, 106.3], 5);
+const map = L.map('map', {
+  zoomControl: true,
+  scrollWheelZoom: false,
+  attributionControl: true,
+}).setView([16.2, 106.3], 5);
 let tiles = null;
 let circles = [];
 
@@ -36,7 +40,10 @@ function applyTheme(theme) {
 }
 
 function esc(s) {
-  return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  return String(s).replace(
+    /[&<>"']/g,
+    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+  );
 }
 
 function draw(geo) {
@@ -50,17 +57,23 @@ function draw(geo) {
         radius: bubbleRadius(d.count, max, 26),
         weight: 1.5,
         opacity: 0.9,
-        fillOpacity: 0.35
+        fillOpacity: 0.35,
       })
         .bindPopup(
-          `<b>${esc(d.district)}, ${esc(d.city)}</b><br>${d.count.toLocaleString('vi-VN')} tin đang mở<br><small>Dẫn đầu: ${esc(d.topField)}</small>`
+          `<b>${esc(d.district)}, ${esc(d.city)}</b><br>${d.count.toLocaleString('vi-VN')} tin đang mở<br><small>Dẫn đầu: ${esc(d.topField)}</small>`,
         )
         .addTo(map);
       points.push([d.lat, d.lng]);
       return { layer, region: d.region };
     });
   for (const l of geo.labels) {
-    L.tooltip({ permanent: true, direction: 'right', offset: [30, 0], className: 'maplab', interactive: false })
+    L.tooltip({
+      permanent: true,
+      direction: 'right',
+      offset: [30, 0],
+      className: 'maplab',
+      interactive: false,
+    })
       .setLatLng([l.lat, l.lng])
       .setContent(`${esc(l.name)} · ${l.count.toLocaleString('vi-VN')}`)
       .addTo(map);

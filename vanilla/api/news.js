@@ -1,6 +1,6 @@
 const HEADERS = {
   'content-type': 'application/json; charset=utf-8',
-  'cache-control': 'public, s-maxage=1800, stale-while-revalidate=3600'
+  'cache-control': 'public, s-maxage=1800, stale-while-revalidate=3600',
 };
 
 function strip(html) {
@@ -24,7 +24,10 @@ function host(url) {
 }
 
 async function getJSON(url, fetchImpl, timeout = 6000) {
-  const res = await fetchImpl(url, { signal: AbortSignal.timeout(timeout), headers: { accept: 'application/json' } });
+  const res = await fetchImpl(url, {
+    signal: AbortSignal.timeout(timeout),
+    headers: { accept: 'application/json' },
+  });
   if (!res.ok) throw new Error(`HTTP_${res.status}`);
   return res.json();
 }
@@ -42,7 +45,7 @@ export async function fromGNews(key, fetchImpl = fetch) {
       description: strip(a.description),
       content: strip(a.content).replace(/\s*\[\d+ chars\]$/, ''),
       url: a.url,
-      image: a.image || null
+      image: a.image || null,
     }));
 }
 
@@ -60,7 +63,7 @@ export async function fromHackerNews(fetchImpl = fetch) {
       description: `${h.points || 0} điểm · ${h.num_comments || 0} bình luận trên Hacker News.`,
       content: strip(h.story_text).slice(0, 600),
       url: h.url,
-      image: null
+      image: null,
     }));
 }
 
@@ -85,6 +88,8 @@ export async function getNews({ key, fetchImpl = fetch } = {}) {
 export async function GET() {
   const key = typeof process !== 'undefined' && process.env ? process.env.GNEWS_API_KEY : '';
   const body = await getNews({ key });
-  const headers = body.articles.length ? HEADERS : { ...HEADERS, 'cache-control': 'public, s-maxage=300' };
+  const headers = body.articles.length
+    ? HEADERS
+    : { ...HEADERS, 'cache-control': 'public, s-maxage=300' };
   return new Response(JSON.stringify(body), { status: 200, headers });
 }
