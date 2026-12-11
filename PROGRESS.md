@@ -13,7 +13,7 @@ Trạng thái: ⬜ Chưa làm · 🟨 Đang làm · ✅ Xong · ⛔ Bị chặn
 | 3a | Trang Việc làm + ngăn chi tiết | Sonnet | ✅ | 11/12/2026 | 11/12/2026 | Lọc, tìm bỏ dấu, URL state, drawer 4 tab, 14 test mới |
 | 3b | Trang Phân tích + map/ | Sonnet | ✅ | 11/12/2026 | 11/12/2026 | Biểu đồ lương 6 lĩnh vực, top 8 kỹ năng, bản đồ Leaflet, 7 test chart-math |
 | 3c | Trang chủ + Tin AI + api/news.js | Sonnet | ✅ | 11/12/2026 | 11/12/2026 | GNews → Hacker News → bài mẫu, 8 test tin tức |
-| 4 | E2E 3 trình duyệt + Lighthouse bản thuần | Sonnet | ⬜ | | | |
+| 4 | E2E 3 trình duyệt + Lighthouse bản thuần | Sonnet | ✅ | 11/12/2026 | 11/12/2026 | 26/26 E2E (Chromium, WebKit); Firefox không khởi chạy được trên máy này |
 | 4.5 | Rà soát bản thuần | Opus | ⬜ | | | |
 | 5 | Bản Vue | Opus | ⬜ | | | |
 | 6 | README, dọn code, tag v1.0, push | Sonnet | ⬜ | | | |
@@ -134,3 +134,14 @@ Kết luận: đủ điều kiện chạy GĐ 0. Chỉ cần link repo GitHub (p
 - Trang chủ: 4 ô KPI ở mobile xếp 2 cột gọn trong khung (ảnh thiết kế mobile bị tràn ô "Lương trung vị" ra ngoài). Độ dài thanh lương theo cấp bậc tỉ lệ với trung vị, Senior = 82% như thiết kế.
 - Biểu đồ "tăng 11 tháng liên tiếp" đếm số tháng tăng liên tục tính đến T11 từ `monthly.json`; trục 1.200/1.500/1.800 giữ như thiết kế.
 - Thẻ tin ở trang chủ mở `/tin-ai?bai=<id>`, thẻ việc làm mở `/viec-lam?job=<slug>`.
+
+## Ghi chú GĐ 4
+- 13 ca E2E trong `tests/e2e/app.spec.js`: lọc chip và tìm kiếm bỏ dấu, phân trang, ngăn chi tiết (4 tab bằng phím mũi tên, Esc trả focus, Back đóng), lỗi tải có nút thử lại, ngoại tuyến, theme giữ sau tải lại, 404, ô tìm kiếm trang chủ, đổi lĩnh vực trang Phân tích, Tin AI rơi về bài mẫu, mobile 390 (thanh tab, bottom sheet). Mọi request ra ngoài localhost bị chặn trong test để kết quả ổn định.
+- `playwright.config.js` tự bật `scripts/serve.mjs`; `E2E_TARGET=vue` chạy cùng bộ test trên bản Vue (`vue/dist`, cổng 4174).
+- Kết quả: 26/26 xanh trên Chromium và WebKit. Firefox của Playwright (firefox-1586) không khởi chạy được trên Windows 11 bản 26300 của máy này: lỗi side-by-side "Dependent Assembly mozglue could not be found", cài lại vẫn vậy. Không phải lỗi của trang; cần chạy lại trên máy khác hoặc CI Linux.
+- Lighthouse chạy cục bộ bằng `npm run lighthouse` (server `npm run serve` phải đang chạy): mobile, throttling mô phỏng, lấy trung vị 3 lần, báo cáo HTML trong `lighthouse/` (không commit).
+- Kết quả (trung vị 3 lần): Trang chủ 90/100/100/100, Việc làm 89/100/100/100, Phân tích 94/100/100/100, Tin AI 94/95/100/100 (Perf/A11y/BP/SEO). Dao động ±3 điểm giữa các lần.
+- Đã tối ưu: CSS nhúng thẳng vào từng trang (không còn tài nguyên chặn hiển thị), `modulepreload` toàn bộ chuỗi module, preload dữ liệu nhỏ, preload font Be Vietnam Pro 400 (latin + tiếng Việt), 900 và Lexend; số tin và giờ cập nhật trên trang Việc làm điền sẵn từ `data/meta.json` khi dựng trang để LCP không chờ JS; tiêu đề VIỆC LÀM không xuống dòng để tránh dịch bố cục khi font về.
+- Việc làm còn 87–90 vì `jobs-index.json` 566 KB (60 KB gzip) và 14 file font. Chạy trên Vercel (HTTP/2, Brotli, CDN) thường cao hơn môi trường giả lập cục bộ; chưa kiểm được vì bỏ GĐ 7.
+- Tin AI A11y 95: axe báo chip "Tất cả" bị thanh tab dưới đáy che một phần ở khung 412×823 lúc vừa tải. Thanh tab cố định theo thiết kế nên giữ nguyên.
+- Badge "n tin" ở trang Phân tích (theme sáng) đổi màu chữ sang #0b5c56 để đạt tương phản 4.5:1.

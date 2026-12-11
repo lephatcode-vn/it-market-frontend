@@ -468,3 +468,7 @@
     width: 82px;
   }
 }
+
+html[data-theme='light'] .an-badge {
+  color: #0b5c56;
+}

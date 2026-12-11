@@ -11,7 +11,8 @@
     "format": "prettier --write .",
     "data:csv": "node data-gen/export-csv.mjs",
     "serve": "node scripts/serve.mjs vanilla 4173",
-    "icons": "node scripts/make-icons.mjs"
+    "icons": "node scripts/make-icons.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs http://localhost:4173 lighthouse 3"
   },
   "devDependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
@@ -19,6 +20,7 @@
     "@fontsource/be-vietnam-pro": "^5.3.1",
     "@playwright/test": "^1.66.0",
     "leaflet": "^1.9.4",
+    "lighthouse": "^12.8.2",
     "prettier": "^3.10.2",
     "vitest": "^5.1.2"
   }

@@ -18,6 +18,7 @@
   margin: 0;
   font: 900 clamp(48px, 14vw, 84px) / 0.95 'Be Vietnam Pro', sans-serif;
   letter-spacing: -3px;
+  white-space: nowrap;
 }
 
 .jobs-sub {

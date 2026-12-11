@@ -12,3 +12,4 @@ coverage/
 Thumbs.db
 *.log
 data-gen/out/
+lighthouse/
