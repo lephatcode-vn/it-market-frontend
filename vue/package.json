@@ -1,0 +1,22 @@
+{
+  "name": "itmarket-vue",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite-ssg build",
+    "preview": "node ../scripts/serve.mjs dist 4174"
+  },
+  "dependencies": {
+    "@unhead/vue": "^3.5.5",
+    "vue": "^3.5.47",
+    "vue-router": "^5.7.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.1",
+    "beasties": "^0.5.7",
+    "vite": "^8.4.2",
+    "vite-ssg": "^29.1.0"
+  }
+}

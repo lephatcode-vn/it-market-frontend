@@ -64,7 +64,8 @@ async function send(req, res, file, status = 200) {
 }
 
 async function handleApi(req, res, url) {
-  const file = join(root, 'api', 'news.js');
+  const own = join(root, 'api', 'news.js');
+  const file = existsSync(own) ? own : join(root, '..', 'api', 'news.js');
   if (!existsSync(file)) {
     res.writeHead(404, { 'Content-Type': 'application/json' });
     res.end('{"error":"NOT_FOUND"}');

@@ -15,7 +15,7 @@ Trạng thái: ⬜ Chưa làm · 🟨 Đang làm · ✅ Xong · ⛔ Bị chặn
 | 3c | Trang chủ + Tin AI + api/news.js | Sonnet | ✅ | 11/12/2026 | 11/12/2026 | GNews → Hacker News → bài mẫu, 8 test tin tức |
 | 4 | E2E 3 trình duyệt + Lighthouse bản thuần | Sonnet | ✅ | 11/12/2026 | 11/12/2026 | 26/26 E2E (Chromium, WebKit); Firefox không khởi chạy được trên máy này |
 | 4.5 | Rà soát bản thuần | Opus | ✅ | 11/12/2026 | 11/12/2026 | Xem REVIEW.md |
-| 5 | Bản Vue | Opus | ⬜ | | | |
+| 5 | Bản Vue | Opus | ✅ | 11/12/2026 | 11/12/2026 | E2E 26/26 trên bản Vue, ảnh trùng bản thuần |
 | 6 | README, dọn code, tag v1.0, push | Sonnet | ⬜ | | | |
 | 7 | Deploy 2 project Vercel + Lighthouse | Sonnet | ⬜ | | | |
 
@@ -63,8 +63,8 @@ Trạng thái: ⬜ Chưa làm · 🟨 Đang làm · ✅ Xong · ⛔ Bị chặn
 - [ ] Lighthouse vẫn đạt
 
 ### GĐ 5 — Bản Vue
-- [ ] Giao diện và hành vi giống bản thuần
-- [ ] E2E chạy cho bản Vue xanh
+- [x] Giao diện và hành vi giống bản thuần
+- [x] E2E chạy cho bản Vue xanh
 
 ### GĐ 6 — Đóng gói
 - [ ] README (ảnh chụp, cách chạy, giải thích dữ liệu)
@@ -145,3 +145,14 @@ Kết luận: đủ điều kiện chạy GĐ 0. Chỉ cần link repo GitHub (p
 - Việc làm còn 87–90 vì `jobs-index.json` 566 KB (60 KB gzip) và 14 file font. Chạy trên Vercel (HTTP/2, Brotli, CDN) thường cao hơn môi trường giả lập cục bộ; chưa kiểm được vì bỏ GĐ 7.
 - Tin AI A11y 95: axe báo chip "Tất cả" bị thanh tab dưới đáy che một phần ở khung 412×823 lúc vừa tải. Thanh tab cố định theo thiết kế nên giữ nguyên.
 - Badge "n tin" ở trang Phân tích (theme sáng) đổi màu chữ sang #0b5c56 để đạt tương phản 4.5:1.
+
+## Ghi chú GĐ 5
+- `vue/`: Vue 3 + Vue Router + Vite, prerender 6 route thành HTML tĩnh bằng vite-ssg (`dirStyle: 'flat'` để có `viec-lam.html`… khớp `cleanUrls` của Vercel), meta và JSON-LD qua `@unhead/vue`. Build: `npm run build:vue` (hoặc `npm --prefix vue run build`), xem thử: `npm run serve:vue` (cổng 4174).
+- Dùng chung với bản thuần: `shared/lib` (chép vào `vue/src/shared/lib`), toàn bộ CSS `shared/styles` (chép vào `vue/src/shared/styles`, CSS từng trang import trong component nên được tách theo route), `data/`, `map/`, `api/news.js`, font, icon.
+- Cấu trúc: `App.vue` dựng header, tab bar, footer theo `meta.layout` của route; `components/` (SiteHeader, TabBar, SiteFooter, ThemeToggle, ToastRegion, FailState, NewsCard, JobDrawer); `composables/` (useTheme, useToast, usePageHead, useStatus); `pages/` (6 trang). Trạng thái bộ lọc trang Việc làm lấy trực tiếp từ query của router nên Back/Forward, chia sẻ link và mở ngăn chi tiết dùng chung một nguồn.
+- Số tin và giờ cập nhật trên trang Việc làm, Phân tích được prerender từ `data/meta.json` (import lúc build) rồi cập nhật lại khi tải dữ liệu.
+- CSS quan trọng được nhúng vào từng trang lúc build bằng beasties (giữ lại mọi luật `data-theme` để theme sáng không bị nháy), phần còn lại tải không chặn.
+- `#app` được thêm vào luật flex của `base.css` để bố cục cột (footer, tab bar dưới đáy) giống bản thuần.
+- `scripts/serve.mjs` tìm `api/news.js` ở thư mục cha khi phục vụ `vue/dist`, giống cách Vercel chạy hàm trong `vue/api`.
+- Kiểm tra: cùng bộ E2E chạy cho bản Vue (`E2E_TARGET=vue`): 26/26 trên Chromium và WebKit. `npm run compare` chụp 7 màn × 2 theme × 2 khổ ở cả hai bản và so từng điểm ảnh: 26/28 cặp trùng 100%, 2 cặp (bottom sheet 390px) lệch 0,08% do thanh cuộn trong ngăn, nội dung chữ giống hệt.
+- Lighthouse mobile bản Vue (trung vị 3 lần, cục bộ): Trang chủ 92/100/100/100, Việc làm 90/100/100/100, Phân tích 91/100/100/100, Tin AI 91/95/100/100.

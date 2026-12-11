@@ -13,3 +13,4 @@ Thumbs.db
 *.log
 data-gen/out/
 lighthouse/
+.vite-ssg-temp/
