@@ -12,7 +12,7 @@ Trạng thái: ⬜ Chưa làm · 🟨 Đang làm · ✅ Xong · ⛔ Bị chặn
 | 2 | Nền móng bản thuần | Sonnet | ✅ | 11/12/2026 | 11/12/2026 | Token, font tự host, fetcher (8 test), theme, toast, trạng thái, 404, icon/OG |
 | 3a | Trang Việc làm + ngăn chi tiết | Sonnet | ✅ | 11/12/2026 | 11/12/2026 | Lọc, tìm bỏ dấu, URL state, drawer 4 tab, 14 test mới |
 | 3b | Trang Phân tích + map/ | Sonnet | ✅ | 11/12/2026 | 11/12/2026 | Biểu đồ lương 6 lĩnh vực, top 8 kỹ năng, bản đồ Leaflet, 7 test chart-math |
-| 3c | Trang chủ + Tin AI + api/news.js | Sonnet | ⬜ | | | |
+| 3c | Trang chủ + Tin AI + api/news.js | Sonnet | ✅ | 11/12/2026 | 11/12/2026 | GNews → Hacker News → bài mẫu, 8 test tin tức |
 | 4 | E2E 3 trình duyệt + Lighthouse bản thuần | Sonnet | ⬜ | | | |
 | 4.5 | Rà soát bản thuần | Opus | ⬜ | | | |
 | 5 | Bản Vue | Opus | ⬜ | | | |
@@ -125,3 +125,12 @@ Kết luận: đủ điều kiện chạy GĐ 0. Chỉ cần link repo GitHub (p
 - Thang trục lương là max(70, làm tròn lên bội 10 của p75 lớn nhất), nên AI / ML không tràn khung.
 - Ba nút ① ② ③ đổi trạng thái theo mục đang xem khi cuộn. Khung giữ chỗ và dòng chú thích "Khung nhúng bản đồ…" trong thiết kế được thay bằng bản đồ thật.
 - `sync` chép thêm `shared/lib` vào `vue/public/lib` để trang `map/` dùng chung fetcher và chart-math ở cả hai bản.
+
+## Ghi chú GĐ 3c
+- `api/news.js` theo chuẩn Web (`export async function GET()` trả `Response`), chạy được trên Vercel Functions và trong `scripts/serve.mjs`. Thứ tự nguồn: GNews (khi có `GNEWS_API_KEY`) → Hacker News Algolia → trả rỗng. Trình duyệt nhận rỗng hoặc lỗi thì đọc `/data/news-fallback.json` và gắn nhãn "BÀI MẪU".
+- Chưa có key GNews nên khi chạy cục bộ có mạng, tin lấy từ Hacker News (tiếng Anh); khi API lỗi hoặc mất mạng thì hiện 7 bài mẫu. Bài mẫu được tải song song và lưu localStorage để lần sau mất mạng vẫn có.
+- Chip chủ đề phân loại bằng từ khóa (tiếng Anh và tiếng Việt bỏ dấu). Nhãn "Ảnh đại diện bài viết (image từ API)" trong thiết kế là chú thích chỗ ảnh nên không hiển thị; bài có ảnh thì hiện ảnh, không thì dùng nền gradient.
+- Trang Tin AI có h1 ẩn "Tin AI hôm nay"; tiêu đề bài đang đọc là h2 vì đổi theo bài.
+- Trang chủ: 4 ô KPI ở mobile xếp 2 cột gọn trong khung (ảnh thiết kế mobile bị tràn ô "Lương trung vị" ra ngoài). Độ dài thanh lương theo cấp bậc tỉ lệ với trung vị, Senior = 82% như thiết kế.
+- Biểu đồ "tăng 11 tháng liên tiếp" đếm số tháng tăng liên tục tính đến T11 từ `monthly.json`; trục 1.200/1.500/1.800 giữ như thiết kế.
+- Thẻ tin ở trang chủ mở `/tin-ai?bai=<id>`, thẻ việc làm mở `/viec-lam?job=<slug>`.
