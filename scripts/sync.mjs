@@ -56,6 +56,7 @@ for (const t of targets) {
   rmSync(t.fonts, { recursive: true, force: true });
   mkdirSync(t.fonts, { recursive: true });
   for (const [pkg, file] of fontFiles) cpSync(r('node_modules', pkg, 'files', file), join(t.fonts, file));
+  if (t.name === 'vue') copyDir(r('shared', 'lib'), r('vue', 'public', 'lib'));
   const staticTarget = t.name === 'vanilla' ? r('vanilla') : r('vue', 'public');
   cpSync(r('shared', 'static'), staticTarget, { recursive: true });
   for (const dir of [t.lib, t.map, t.api]) {

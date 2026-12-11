@@ -1,0 +1,180 @@
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/assets/fonts/be-vietnam-pro-vietnamese-700-normal.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/assets/fonts/be-vietnam-pro-latin-700-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --bg: #061226;
+  --s1: #0c1d38;
+  --line: #1f3a66;
+  --tx: #e6eefb;
+  --mu: #a9bcdb;
+  --pr: #4c8dff;
+  --pr2: #8db8ff;
+  --ac: #5ce1e6;
+  --onpr: #04101f;
+  --halo: rgba(6, 18, 38, 0.85);
+}
+
+html[data-theme='light'] {
+  --bg: #d4e7f7;
+  --s1: #f8fbfe;
+  --line: #b7d1e9;
+  --tx: #0a2540;
+  --mu: #2f4a68;
+  --pr: #0b57c9;
+  --pr2: #3a78d6;
+  --ac: #0f766e;
+  --onpr: #ffffff;
+  --halo: rgba(248, 251, 254, 0.9);
+}
+
+html,
+body,
+#map {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+}
+
+body {
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  color: var(--tx);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.leaflet-container {
+  background: var(--bg);
+  font-family: inherit;
+}
+
+.leaflet-tile-pane {
+  filter: saturate(0.55) brightness(1.02);
+}
+
+html[data-theme='dark'] .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(185deg) brightness(0.78) contrast(0.92) saturate(0.7);
+}
+
+.leaflet-tooltip.maplab {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: var(--tx);
+  font: 700 14px 'Be Vietnam Pro', sans-serif;
+  text-shadow:
+    0 0 3px var(--halo),
+    0 0 8px var(--halo);
+  padding: 0;
+}
+
+.leaflet-tooltip.maplab::before {
+  display: none;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--s1);
+  color: var(--tx);
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.leaflet-popup-content b {
+  font-weight: 700;
+}
+
+.leaflet-popup-content small {
+  color: var(--mu);
+  font-size: 13px;
+}
+
+.leaflet-container a.leaflet-popup-close-button {
+  color: var(--mu);
+  width: 32px;
+  height: 32px;
+  font-size: 20px;
+  line-height: 30px;
+}
+
+.leaflet-bar a,
+.leaflet-bar a:hover {
+  background: var(--s1);
+  color: var(--tx);
+  border-color: var(--line);
+  width: 36px;
+  height: 36px;
+  line-height: 36px;
+}
+
+.leaflet-control-attribution {
+  background: var(--halo) !important;
+  color: var(--mu);
+  font-size: 11px;
+}
+
+.leaflet-control-attribution a {
+  color: var(--pr2);
+}
+
+.map-msg {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 12px;
+  text-align: center;
+  padding: 20px;
+  background: var(--bg);
+  z-index: 1000;
+  font-size: 15px;
+}
+
+.map-msg[hidden] {
+  display: none;
+}
+
+.map-msg button {
+  font: 700 15px 'Be Vietnam Pro', sans-serif;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--pr);
+  color: var(--onpr);
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .leaflet-tooltip.maplab {
+    display: none;
+  }
+}

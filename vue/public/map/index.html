@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bản đồ phân bố tin tuyển dụng IT – ITMarket</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Bản đồ phân bố tin tuyển dụng IT theo quận, huyện tại Việt Nam.">
+<script>(function(){var t=new URLSearchParams(location.search).get('theme');if(t!=='light'&&t!=='dark'){try{t=localStorage.getItem('itm-theme')}catch(e){}}document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')})()</script>
+<link rel="stylesheet" href="/map/leaflet/leaflet.css">
+<link rel="stylesheet" href="/map/map.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<h1 class="sr-only">Bản đồ phân bố tin tuyển dụng IT</h1>
+<div id="map" role="region" aria-label="Bản đồ, mỗi vòng tròn là một quận hoặc huyện, kích thước theo số tin"></div>
+<div class="map-msg" data-msg hidden></div>
+<script src="/map/leaflet/leaflet.js"></script>
+<script type="module" src="/map/map.js"></script>
+</body>
+</html>
