@@ -9,7 +9,7 @@ Trạng thái: ⬜ Chưa làm · 🟨 Đang làm · ✅ Xong · ⛔ Bị chặn
 |---|---|---|---|---|---|---|
 | 0 | Khởi tạo repo, design/, Vitest + Playwright, cấu hình Git | Sonnet | ✅ | 11/12/2026 | 11/12/2026 | Commit cục bộ, chưa push (chờ link repo) |
 | 1 | Dữ liệu tạo sinh + unit test dữ liệu | Opus | ✅ | 11/12/2026 | 11/12/2026 | validate 173/173, 13 unit test xanh |
-| 2 | Nền móng bản thuần | Sonnet | ⬜ | | | |
+| 2 | Nền móng bản thuần | Sonnet | ✅ | 11/12/2026 | 11/12/2026 | Token, font tự host, fetcher (8 test), theme, toast, trạng thái, 404, icon/OG |
 | 3a | Trang Việc làm + ngăn chi tiết | Sonnet | ⬜ | | | |
 | 3b | Trang Phân tích + map/ | Sonnet | ⬜ | | | |
 | 3c | Trang chủ + Tin AI + api/news.js | Sonnet | ⬜ | | | |
@@ -99,3 +99,10 @@ Kết luận: đủ điều kiện chạy GĐ 0. Chỉ cần link repo GitHub (p
 ## Vướng mắc đang mở
 
 - [ ] Tạo repo GitHub public và gửi link
+
+## Ghi chú GĐ 2
+- Khung nội dung rộng 1280px cộng lề 32px (thiết kế dùng max-width 1280 không tính lề), bản rộng 1360px cho Việc làm, Phân tích, Tin AI.
+- Trang trạng thái `/trang-thai` là trang minh họa theo ảnh thiết kế số 5, gắn noindex và chặn trong robots.txt.
+- Theme đặt bằng script nội tuyến trong `<head>` trước CSS để không nháy; lưu ở localStorage `itm-theme`, mặc định dark.
+- Tên miền canonical tạm là `itmarket-nhom9.vercel.app`, cần đổi khi deploy thật.
+- Bản chép của `data/` và `shared/` được commit để thư mục `vanilla/` và `vue/` tự đứng được khi deploy.
