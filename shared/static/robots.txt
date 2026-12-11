@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /trang-thai
+
+Sitemap: https://itmarket-nhom9.vercel.app/sitemap.xml

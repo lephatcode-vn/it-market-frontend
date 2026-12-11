@@ -5,14 +5,20 @@
   "type": "module",
   "scripts": {
     "data": "node data-gen/generate.mjs && node data-gen/aggregate.mjs && node data-gen/validate.mjs",
-    "sync": "echo \"sync: chưa cấu hình\"",
+    "sync": "node scripts/sync.mjs",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "format": "prettier --write .",
-    "data:csv": "node data-gen/export-csv.mjs"
+    "data:csv": "node data-gen/export-csv.mjs",
+    "serve": "node scripts/serve.mjs vanilla 4173",
+    "icons": "node scripts/make-icons.mjs"
   },
   "devDependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/lexend": "^5.3.1",
+    "@fontsource/be-vietnam-pro": "^5.3.1",
     "@playwright/test": "^1.66.0",
+    "leaflet": "^1.9.4",
     "prettier": "^3.10.2",
     "vitest": "^5.1.2"
   }
