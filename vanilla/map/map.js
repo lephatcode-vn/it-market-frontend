@@ -15,6 +15,10 @@ const map = L.map('map', {
 }).setView([16.2, 106.3], 5);
 let tiles = null;
 let circles = [];
+const ISLANDS = [
+  { name: 'Quần đảo Hoàng Sa (Việt Nam)', lat: 16.5, lng: 112.0 },
+  { name: 'Quần đảo Trường Sa (Việt Nam)', lat: 9.8, lng: 114.2 },
+];
 
 function css(name) {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -76,6 +80,27 @@ function draw(geo) {
     })
       .setLatLng([l.lat, l.lng])
       .setContent(`${esc(l.name)} · ${l.count.toLocaleString('vi-VN')}`)
+      .addTo(map);
+  }
+  for (const i of ISLANDS) {
+    points.push([i.lat, i.lng]);
+    L.circleMarker([i.lat, i.lng], {
+      radius: 4,
+      weight: 1.5,
+      color: css('--ac'),
+      fillColor: css('--ac'),
+      fillOpacity: 0.9,
+      interactive: false,
+    }).addTo(map);
+    L.tooltip({
+      permanent: true,
+      direction: 'right',
+      offset: [8, 0],
+      className: 'maplab maplab--island',
+      interactive: false,
+    })
+      .setLatLng([i.lat, i.lng])
+      .setContent(esc(i.name))
       .addTo(map);
   }
   map.fitBounds(L.latLngBounds(points).pad(0.12), { maxZoom: 6 });

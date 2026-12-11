@@ -178,6 +178,17 @@
     sans-serif;
   letter-spacing: -4px;
   min-width: 4ch;
+  --dot: #ffd166;
+  --dr1: 50%;
+  --dr2: 54%;
+  --dotf: drop-shadow(0 0 12px rgba(255, 209, 102, 0.55));
+}
+
+html[data-theme='light'] .kpi__big {
+  --dot: #0b57c9;
+  --dr1: 56%;
+  --dr2: 60%;
+  --dotf: none;
 }
 
 .kpi__spark {
@@ -569,4 +580,43 @@
     padding: 20px;
     border-radius: 22px;
   }
+}
+
+.line-chart .prev {
+  fill: none;
+  stroke: var(--mu);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 6;
+  stroke-linecap: round;
+  opacity: 0.7;
+}
+
+.line-chart .dot {
+  fill: var(--s1);
+  stroke: var(--pr);
+  stroke-width: 2.5;
+}
+
+.line-chart .note {
+  fill: var(--warn);
+  font:
+    700 12px 'Be Vietnam Pro',
+    sans-serif;
+}
+
+.line-chart .legend {
+  fill: var(--mu);
+  font:
+    600 12px 'Be Vietnam Pro',
+    sans-serif;
+}
+
+.sum__range b {
+  color: var(--ac);
+}
+
+.cloud .t-down {
+  background: color-mix(in srgb, var(--warn) 14%, transparent);
+  color: var(--warn);
+  font-weight: 700;
 }

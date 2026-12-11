@@ -24,6 +24,7 @@ import {
   pageList,
   filterLabel,
   PAGE_SIZE,
+  pageSizeFor,
 } from '../shared/lib/filter.js';
 import { readState, writeState } from '../shared/lib/url-state.js';
 import meta from '../../public/data/meta.json';
@@ -59,7 +60,9 @@ const focusNext = ref(false);
 
 const state = computed(() => readState(route.fullPath.split('?')[1] || ''));
 const results = computed(() => (loaded.value ? filterJobs(index.value, state.value) : []));
-const pg = computed(() => paginate(results.value.length, state.value.page));
+const cols = ref(0);
+const pageSize = computed(() => pageSizeFor(cols.value || 4, state.value.n));
+const pg = computed(() => paginate(results.value.length, state.value.page, pageSize.value));
 const pageJobs = computed(() => results.value.slice(pg.value.start, pg.value.end));
 const pages = computed(() => (pg.value.pages > 1 ? pageList(pg.value.page, pg.value.pages) : []));
 const label = computed(() => filterLabel(state.value, (c) => CITY_LABEL[c] || c));
@@ -214,6 +217,41 @@ async function load() {
   }
 }
 
+let gridObserver = null;
+
+function gridCols(node) {
+  const t = getComputedStyle(node).gridTemplateColumns;
+  return t && t !== 'none' ? t.trim().split(/\s+/).length : 1;
+}
+
+function onGridResize() {
+  const node = gridEl.value;
+  if (!node) return;
+  const next = gridCols(node);
+  if (next === cols.value) return;
+  const first = (pg.value.page - 1) * pageSize.value;
+  cols.value = next;
+  const page = Math.floor(first / pageSize.value) + 1;
+  if (loaded.value && page !== state.value.page) go({ page }, { keepPage: true });
+}
+
+watch(
+  gridEl,
+  (node, old) => {
+    if (typeof ResizeObserver === 'undefined') {
+      if (node) cols.value = gridCols(node);
+      return;
+    }
+    if (!gridObserver) gridObserver = new ResizeObserver(onGridResize);
+    if (old) gridObserver.unobserve(old);
+    if (node) {
+      gridObserver.observe(node);
+      onGridResize();
+    }
+  },
+  { flush: 'post' },
+);
+
 onMounted(() => {
   document.addEventListener('keydown', onKey);
   mq?.addEventListener('change', syncSheet);
@@ -224,6 +262,7 @@ onBeforeUnmount(() => {
   mq?.removeEventListener('change', syncSheet);
   document.body.classList.remove('sheet-open');
   detailCtrl?.abort();
+  gridObserver?.disconnect();
 });
 </script>
 
@@ -247,6 +286,18 @@ onBeforeUnmount(() => {
           <option value="moi-nhat">Mới nhất</option>
           <option value="luong-cao">Lương cao nhất</option>
           <option value="phu-hop">Phù hợp nhất</option>
+        </select>
+        <label for="per">Hiển thị</label>
+        <select
+          id="per"
+          name="per"
+          :value="String(state.n)"
+          @change="go({ n: Number($event.target.value) || 0 })"
+        >
+          <option value="0">Tự động</option>
+          <option value="12">12 tin</option>
+          <option value="24">24 tin</option>
+          <option value="48">48 tin</option>
         </select>
       </div>
     </div>

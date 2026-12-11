@@ -43,6 +43,18 @@ const heroBg = (g) =>
 const thumbBg = (g) =>
   `radial-gradient(circle at 70% 30%, ${g[1]}, transparent 60%), linear-gradient(135deg, ${g[0]}, #061226)`;
 const link = computed(() => (current.value ? safeUrl(current.value.url) : null));
+const lead = computed(() => current.value?.description || current.value?.content || '');
+const extra = computed(() => {
+  const a = current.value;
+  return a && a.description && a.content && !a.sample && a.content !== a.description ? a.content : '';
+});
+const more = computed(() => {
+  const list = view.value;
+  const at = list.findIndex((a) => a.id === currentId.value);
+  return [1, 2]
+    .map((k) => list[(at + k + list.length) % list.length])
+    .filter((x, i, arr) => x && x.id !== currentId.value && arr.indexOf(x) === i);
+});
 const badge = computed(() =>
   sample.value ? label.value : current.value?.source.toUpperCase() || '',
 );
@@ -152,12 +164,43 @@ onMounted(load);
           </h2>
           <div class="reader__text">
             <template v-if="current">
-              <p v-if="current.description">{{ current.description }}</p>
-              <p v-if="current.content">{{ current.content }}</p>
-              <p>
-                ITMarket chỉ hiển thị tiêu đề, mô tả và đoạn trích do API cung cấp. Toàn văn bài
-                viết thuộc về tòa soạn gốc.
-              </p>
+              <p v-if="lead" class="reader__lead">{{ lead }}</p>
+              <p v-if="extra" class="reader__extra">{{ extra }}</p>
+              <div class="reader__facts">
+                <span class="rfact rfact--topic">{{ current.topic }}</span
+                ><span v-if="current.points != null" class="rfact"
+                  >▲ {{ Number(current.points).toLocaleString('vi-VN') }} điểm</span
+                ><span v-if="current.comments != null" class="rfact"
+                  >{{ Number(current.comments).toLocaleString('vi-VN') }} bình luận</span
+                >
+              </div>
+              <div v-if="more.length" class="reader__more">
+                <span class="reader__more-h">ĐỌC TIẾP</span>
+                <div class="reader__more-list">
+                  <button
+                    v-for="m in more"
+                    :key="m.id"
+                    type="button"
+                    class="rmore"
+                    @click="pick(m)"
+                  >
+                    <span class="rmore__thumb" :style="{ background: thumbBg(m.gradient) }" aria-hidden="true"
+                      ><img
+                        v-if="m.image && !broken[m.id]"
+                        :src="m.image"
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        referrerpolicy="no-referrer"
+                        @error="broken[m.id] = true"
+                    /></span>
+                    <span class="rmore__body"
+                      ><span class="rmore__meta">{{ m.topic }} · {{ m.source }}</span
+                      ><span class="rmore__title">{{ m.title }}</span></span
+                    >
+                  </button>
+                </div>
+              </div>
             </template>
             <template v-else
               ><span class="sk" style="height: 16px; margin-bottom: 12px"></span

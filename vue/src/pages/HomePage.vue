@@ -7,7 +7,7 @@ import { usePageHead, SITE } from '../composables/usePageHead.js';
 import { failInfo } from '../composables/useStatus.js';
 import { fetchJSON } from '../shared/lib/fetcher.js';
 import { formatNumber, formatDecimal, formatSalary, timeAgoLong } from '../shared/lib/format.js';
-import { linePoints, pathFrom, areaFrom } from '../shared/lib/chart-math.js';
+import { linePoints, monthlyCompare } from '../shared/lib/chart-math.js';
 import { loadNews } from '../shared/lib/news.js';
 import meta from '../../public/data/meta.json';
 import '../shared/styles/pages/home.css';
@@ -37,7 +37,6 @@ const REGION_COLORS = ['--pr', '--bar2', '--ac', '--s3'];
 const router = useRouter();
 const q = ref('');
 const home = ref(null);
-const streakCount = ref(11);
 const homeError = ref(null);
 const news = ref(null);
 const newsError = ref(null);
@@ -75,32 +74,29 @@ const sparkPoints = computed(() => {
     .join(' ');
 });
 
+const year = computed(() =>
+  new Date(new Date(home.value?.updatedAt || meta.updatedAt).getTime() + 7 * 3600000).getUTCFullYear(),
+);
 const chart = computed(() => {
   if (!home.value) return null;
-  const monthly = home.value.monthly;
-  const values = monthly.map((m) => m.count);
-  const step = 300;
-  const lo = Math.floor(Math.min(...values) / step) * step;
-  const pts = linePoints(values, { width: 760, height: 230, min: lo - 300, max: lo + 850 });
-  const mid = Math.floor((monthly.length - 1) / 2);
+  const h = home.value;
   return {
-    ticks: [lo + 2 * step, lo + step, lo],
-    area: areaFrom(pts, 230),
-    line: pathFrom(pts),
-    last: pts[pts.length - 1],
-    lastValue: values[values.length - 1],
-    midX: pts[mid].x - 10,
-    first: monthly[0].label,
-    mid: monthly[mid].label,
-    end: monthly[monthly.length - 1].label,
-    label: `Số tin tuyển dụng theo tháng năm 2026: ${monthly.map((m) => `${m.label} ${formatNumber(m.count)}`).join(', ')}.`,
+    svg: monthlyCompare(h.monthly, h.monthlyPrev, {
+      year: String(year.value),
+      prevYear: String(year.value - 1),
+    }),
+    label: `Số tin tuyển dụng theo tháng năm ${year.value} so với ${year.value - 1}: ${h.monthly
+      .map((m, i) => `${m.label} ${formatNumber(m.count)} (năm trước ${formatNumber(h.monthlyPrev[i].count)})`)
+      .join(', ')}.`,
   };
 });
-
-const range = computed(() =>
-  home.value
-    ? `${home.value.monthly[0].label} → ${home.value.monthly[home.value.monthly.length - 1].label}/${vn.value.getUTCFullYear()}`
-    : 'T1 → T11/2026',
+const yoy = computed(() =>
+  home.value && home.value.yoyPct != null
+    ? {
+        month: home.value.monthly[home.value.monthly.length - 1].label,
+        pct: formatDecimal(home.value.yoyPct),
+      }
+    : null,
 );
 const cloudPad = (s) => (s >= 24 ? '8px 16px' : s >= 16 ? '8px 14px' : '8px 12px');
 const levels = computed(() => {
@@ -127,20 +123,10 @@ const donut = computed(() => {
   };
 });
 
-function streak(months) {
-  let n = 0;
-  for (let i = months.length - 1; i > 0 && months[i].count > months[i - 1].count; i--) n++;
-  return n;
-}
-
 async function loadHome() {
   homeError.value = null;
   try {
-    const [h, monthly] = await Promise.all([
-      fetchJSON('/data/home.json', { cacheKey: 'home', ttl: TTL }),
-      fetchJSON('/data/monthly.json', { cacheKey: 'monthly', ttl: TTL }),
-    ]);
-    streakCount.value = streak(monthly.months);
+    const h = await fetchJSON('/data/home.json', { cacheKey: 'home-v2', ttl: TTL });
     home.value = h;
   } catch (err) {
     homeError.value = failInfo(err, { file: 'data/home.json' });
@@ -178,7 +164,7 @@ onMounted(() => {
     <div class="wrap hero__inner">
       <div class="hero__text">
         <span class="hero__badge">● CẬP NHẬT {{ updated }}</span>
-        <h1 class="dot-text hero__title">LẶN SÂU<br />THỊ TRƯỜNG IT</h1>
+        <h1 class="dot-text hero__title">XU HƯỚNG<br />THỊ TRƯỜNG IT</h1>
         <p class="hero__lead">
           Xu hướng tuyển dụng, mức lương và kỹ năng được săn đón, tổng hợp từ
           <b>{{ openJobs }} tin tuyển dụng</b> trong tháng {{ month }}.
@@ -288,55 +274,20 @@ onMounted(() => {
         <template v-else>
           <article class="card sum s2 lift">
             <div class="sum__head">
-              <h3>Số tin tuyển dụng tăng {{ streakCount }} tháng liên tiếp</h3>
-              <span class="sum__range">{{ range }}</span>
+              <h3>Tin tuyển dụng {{ year }} so với {{ year - 1 }}</h3>
+              <span class="sum__range"
+                ><template v-if="yoy"
+                  >{{ yoy.month }}: <b>+{{ yoy.pct }}%</b> so với cùng kỳ</template
+                ></span
+              >
             </div>
             <svg
               class="line-chart"
               viewBox="0 0 760 230"
               role="img"
-              :aria-label="chart ? chart.label : 'Số tin tuyển dụng theo tháng năm 2026'"
-            >
-              <template v-if="chart">
-                <defs>
-                  <linearGradient id="home-fill" x1="0" y1="0" x2="0" y2="1">
-                    <stop class="stop" offset="0" stop-opacity=".35" />
-                    <stop class="stop" offset="1" stop-opacity="0" />
-                  </linearGradient>
-                </defs>
-                <g class="grid" stroke-width="1">
-                  <line v-for="y in [50, 110, 170]" :key="y" x1="0" :y1="y" x2="760" :y2="y" />
-                </g>
-                <g class="axis">
-                  <text v-for="(t, i) in chart.ticks" :key="t" x="0" :y="44 + i * 60">
-                    {{ formatNumber(t) }}
-                  </text>
-                </g>
-                <path :d="chart.area" fill="url(#home-fill)" />
-                <path
-                  class="line"
-                  :d="chart.line"
-                  fill="none"
-                  stroke-width="4"
-                  stroke-linejoin="round"
-                  stroke-linecap="round"
-                />
-                <circle class="last" :cx="chart.last.x" :cy="chart.last.y" r="7" />
-                <text
-                  class="last-label"
-                  :x="chart.last.x - 14"
-                  :y="chart.last.y - 16"
-                  text-anchor="end"
-                >
-                  {{ formatNumber(chart.lastValue) }}
-                </text>
-                <g class="axis axis--x">
-                  <text x="4" y="222">{{ chart.first }}</text>
-                  <text :x="chart.midX" y="222">{{ chart.mid }}</text>
-                  <text x="728" y="222">{{ chart.end }}</text>
-                </g>
-              </template>
-            </svg>
+              :aria-label="chart ? chart.label : 'Số tin tuyển dụng theo tháng'"
+              v-html="chart ? chart.svg : ''"
+            ></svg>
           </article>
           <article class="card sum lift">
             <h3>Kỹ năng được săn đón</h3>
@@ -347,11 +298,14 @@ onMounted(() => {
                   :key="c.name"
                   :class="`t-${c.tone}`"
                   :style="{ fontSize: `${c.size}px`, padding: cloudPad(c.size) }"
-                  >{{ c.name }}{{ c.rising ? ' ▲' : '' }}</span
+                  >{{ c.name
+                  }}{{ c.rising ? ` ▲${c.trend}%` : c.falling ? ` ▼${Math.abs(c.trend)}%` : '' }}</span
                 >
               </template>
             </div>
-            <p class="sum__note">Cỡ chữ tỉ lệ với số tin yêu cầu kỹ năng đó.</p>
+            <p class="sum__note">
+              Cỡ chữ tỉ lệ với số tin yêu cầu kỹ năng đó. ▲▼ là thay đổi so với cùng kỳ năm trước.
+            </p>
           </article>
           <article class="card sum lift">
             <h3>Lương trung vị theo cấp bậc</h3>

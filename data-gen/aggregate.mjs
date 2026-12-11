@@ -142,9 +142,32 @@ export function aggregate(jobs, companies) {
     n: s.n,
     trend: s.trend,
     size: config.skills.cloudSizes[i],
-    tone: i === 0 ? 'primary' : s.trend === maxTrend ? 'accent' : i < 3 ? 'strong' : 'soft',
+    tone:
+      i === 0
+        ? 'primary'
+        : s.trend === maxTrend
+          ? 'accent'
+          : s.trend < 0
+            ? 'down'
+            : i < 3
+              ? 'strong'
+              : 'soft',
     rising: s.trend === maxTrend,
+    falling: s.trend < 0,
   }));
+  const minSize = config.skills.cloudSizes[config.skills.cloudSizes.length - 1];
+  for (const s of top8) {
+    if (s.trend < 0 && !cloud.some((c) => c.name === s.name))
+      cloud.push({
+        name: s.name,
+        n: s.n,
+        trend: s.trend,
+        size: minSize,
+        tone: 'down',
+        rising: false,
+        falling: true,
+      });
+  }
   const ytd = jobs.filter((j) => monthKey(j) >= '2026-01');
   const pairsMap = new Map();
   for (const [a, b] of config.skills.cooccurrence) {
@@ -307,6 +330,15 @@ export function aggregate(jobs, companies) {
       pct,
     })),
     monthly: y26.map((m) => ({ label: `T${Number(m.month.slice(5))}`, count: m.count })),
+    monthlyPrev: y26.map((m) => {
+      const prev = monthly.find((x) => x.month === `2025-${m.month.slice(5)}`);
+      return { label: `T${Number(m.month.slice(5))}`, count: prev ? prev.count : null };
+    }),
+    yoyPct: (() => {
+      const last = y26[y26.length - 1];
+      const prev = monthly.find((x) => x.month === `2025-${last.month.slice(5)}`);
+      return prev ? round1((last.count / prev.count - 1) * 100) : null;
+    })(),
     cloud,
     featured,
   };

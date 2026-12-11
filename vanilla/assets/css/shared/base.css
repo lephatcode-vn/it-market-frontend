@@ -72,8 +72,8 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid var(--ac);
-  outline-offset: 3px;
+  outline: 3px solid var(--ac);
+  outline-offset: 4px;
 }
 
 .sr-only {
@@ -107,14 +107,14 @@ select:focus-visible,
 
 .wrap {
   width: 100%;
-  max-width: 1344px;
+  max-width: max(1344px, 93.5vw);
   margin: 0 auto;
   padding-left: 32px;
   padding-right: 32px;
 }
 
 .wrap--wide {
-  max-width: 1424px;
+  max-width: max(1424px, 98.9vw);
 }
 
 .mono {
@@ -143,6 +143,8 @@ select:focus-visible,
   color: transparent;
   -webkit-text-fill-color: transparent;
   filter: var(--dotf);
+  padding: 0.22em 0.08em;
+  margin: -0.22em -0.08em;
 }
 
 @supports not ((-webkit-background-clip: text) or (background-clip: text)) {
@@ -825,4 +827,20 @@ html[data-theme='light'] .theme-toggle .icon-moon {
   .sk {
     animation: none;
   }
+}
+
+.link-more,
+.brand,
+.site-footer__cols a {
+  padding-left: 10px;
+  padding-right: 10px;
+  margin-left: -10px;
+  margin-right: -10px;
+  border-radius: 12px;
+}
+
+.link-more:focus-visible,
+.brand:focus-visible,
+.site-footer__cols a:focus-visible {
+  outline-offset: 0;
 }

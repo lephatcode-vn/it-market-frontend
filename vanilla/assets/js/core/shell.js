@@ -1,8 +1,10 @@
 import { initTheme } from './theme.js';
 import { toast } from './toast.js';
+import { initSpatialNav } from '/lib/spatial-nav.js';
 
 export function initShell() {
   initTheme();
+  initSpatialNav();
   document.addEventListener('click', (e) => {
     const demo = e.target.closest('[data-demo]');
     if (!demo) return;

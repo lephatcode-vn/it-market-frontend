@@ -54,7 +54,7 @@ Sửa giao diện: sửa trong `shared/` (CSS, thư viện, bản đồ, API) r�
 
 Số liệu thị trường và tên công ty là hư cấu, sinh bằng script trong `data-gen/` với seed cố định 2026 nên chạy lại ra đúng như cũ.
 
-- Khoảng thời gian 12/2024 đến 06:00 ngày 26/11/2026, tổng 30.126 tin. Năm 2026 số tin tăng 11 tháng liên tiếp, tháng 11 có 1.842 tin (cũng là số tin đang mở, vì mỗi tin có hạn 30 ngày).
+- Khoảng thời gian 12/2024 đến 06:00 ngày 26/11/2026, tổng 30.126 tin. Năm 2026 số tin có lên xuống theo mùa (giảm dịp Tết tháng 2, chững lại giữa năm) nhưng tháng nào cũng cao hơn cùng kỳ 2025; tháng 11 cao nhất với 1.842 tin (cũng là số tin đang mở, vì mỗi tin có hạn 30 ngày).
 - Câu chuyện: nhóm AI/ML và Data tăng nhanh nhất (+38% so với đầu năm), Remote và Hybrid tăng, Đà Nẵng tăng tỉ trọng, lương trung vị 24 triệu/tháng, Senior nhận khoảng 3,2 lần Junior.
 - Cách sinh: số tin theo tháng cố định, chia cho lĩnh vực, thành phố, hình thức làm việc theo tỉ trọng nội suy giữa đầu kỳ và cuối kỳ có nhiễu nhỏ và làm tròn giữ đúng tổng; lương theo phân phối log-normal quanh trung vị rồi hiệu chỉnh để p25/p50/p75 khớp bảng; kỹ năng chọn theo lĩnh vực và ma trận đồng xuất hiện.
 - `data-gen/validate.mjs` kiểm tra 173 điều kiện (tổng theo tháng, mọi tin có công ty, lương hợp lệ, ngày đăng trong khoảng, các con số hiển thị trên giao diện…). Mọi con số trên trang đều đọc từ `data/`, không gõ cứng.

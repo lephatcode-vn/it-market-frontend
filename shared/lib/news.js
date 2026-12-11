@@ -163,7 +163,7 @@ export async function loadNews(fetchJSON, { now = Date.now(), signal } = {}) {
   });
   try {
     const live = await fetchJSON('/api/news', {
-      cacheKey: 'news',
+      cacheKey: 'news-v3',
       ttl: NEWS_TTL,
       retries: 1,
       timeout: 9000,

@@ -46,10 +46,18 @@ export function runChecks(jobs, companies) {
   );
   const seq = Object.values(config.months);
   const keys = Object.keys(config.months);
-  const i25 = keys.indexOf('2025-12');
-  let streak = true;
-  for (let i = i25 + 1; i < keys.length; i++) if (!(seq[i] > seq[i - 1])) streak = false;
-  check('Tăng 11 tháng liên tiếp (01/2026 → 11/2026)', streak && keys.length - 1 - i25 === 11);
+  const i26 = keys.indexOf('2026-01');
+  const y26 = seq.slice(i26);
+  check('Tháng 11/2026 cao nhất toàn kỳ', seq[seq.length - 1] === Math.max(...seq));
+  check('Tết làm số tin giảm (02/2026 < 01/2026)', y26[1] < y26[0]);
+  check(
+    'Năm 2026 có lên có xuống (ít nhất 2 tháng giảm)',
+    y26.filter((v, i) => i && v < y26[i - 1]).length >= 2,
+  );
+  check(
+    'Mỗi tháng 2026 cao hơn cùng kỳ 2025',
+    y26.every((v, i) => v > config.months[`2025-${String(i + 1).padStart(2, '0')}`]),
+  );
 
   const nov = byMonth['2026-11'];
   const updated = parseVN(config.updatedAt);
@@ -151,7 +159,7 @@ export function runChecks(jobs, companies) {
   eq(
     'Mây kỹ năng',
     skills.cloud.map((c) => c.name),
-    ['SQL', 'Python', 'ReactJS', 'LLM', 'AWS', 'Docker', 'Spark', 'Kubernetes'],
+    ['SQL', 'Python', 'ReactJS', 'LLM', 'AWS', 'Docker', 'Spark', 'Kubernetes', 'Java'],
   );
   eq(
     'LLM đánh dấu tăng',
@@ -159,8 +167,13 @@ export function runChecks(jobs, companies) {
     ['LLM'],
   );
   eq(
+    'Java đánh dấu giảm',
+    skills.cloud.filter((c) => c.falling).map((c) => c.name),
+    ['Java'],
+  );
+  eq(
     'Cỡ chữ mây giảm dần',
-    skills.cloud.map((c) => c.size),
+    skills.cloud.slice(0, config.skills.cloudSizes.length).map((c) => c.size),
     config.skills.cloudSizes,
   );
 

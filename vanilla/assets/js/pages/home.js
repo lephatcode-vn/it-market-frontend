@@ -4,7 +4,7 @@ import { failState, bindRetry } from '../core/states.js';
 import { newsCard } from '../core/news-view.js';
 import { fetchJSON } from '/lib/fetcher.js';
 import { formatNumber, formatDecimal, formatSalary, timeAgoLong } from '/lib/format.js';
-import { linePoints, pathFrom, areaFrom } from '/lib/chart-math.js';
+import { linePoints, monthlyCompare } from '/lib/chart-math.js';
 import { loadNews } from '/lib/news.js';
 
 initShell();
@@ -37,40 +37,12 @@ function spark(values) {
   $('[data-spark] polyline').setAttribute('points', pts.map((p) => `${p.x},${p.y}`).join(' '));
 }
 
-function streak(months) {
-  let n = 0;
-  for (let i = months.length - 1; i > 0 && months[i].count > months[i - 1].count; i--) n++;
-  return n;
-}
-
-function monthlyChart(svg, monthly) {
-  const values = monthly.map((m) => m.count);
-  const step = 300;
-  const lo = Math.floor(Math.min(...values) / step) * step;
-  const ticks = [lo + 2 * step, lo + step, lo];
-  const pts = linePoints(values, { width: 760, height: 230, min: lo - 300, max: lo + 850 });
-  const last = pts[pts.length - 1];
-  const mid = Math.floor((monthly.length - 1) / 2);
-  svg.innerHTML = `<defs><linearGradient id="home-fill" x1="0" y1="0" x2="0" y2="1"><stop class="stop" offset="0" stop-opacity=".35"/><stop class="stop" offset="1" stop-opacity="0"/></linearGradient></defs>
-<g class="grid" stroke-width="1">${[50, 110, 170].map((y) => `<line x1="0" y1="${y}" x2="760" y2="${y}"/>`).join('')}</g>
-<g class="axis">${ticks.map((t, i) => `<text x="0" y="${44 + i * 60}">${formatNumber(t)}</text>`).join('')}</g>
-<path d="${areaFrom(pts, 230)}" fill="url(#home-fill)"/>
-<path class="line" d="${pathFrom(pts)}" fill="none" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<circle class="last" cx="${last.x}" cy="${last.y}" r="7"/>
-<text class="last-label" x="${last.x - 14}" y="${last.y - 16}" text-anchor="end">${formatNumber(values[values.length - 1])}</text>
-<g class="axis axis--x"><text x="4" y="222">${esc(monthly[0].label)}</text><text x="${pts[mid].x - 10}" y="222">${esc(monthly[mid].label)}</text><text x="728" y="222">${esc(monthly[monthly.length - 1].label)}</text></g>`;
-  svg.setAttribute(
-    'aria-label',
-    `Số tin tuyển dụng theo tháng năm 2026: ${monthly.map((m) => `${m.label} ${formatNumber(m.count)}`).join(', ')}.`,
-  );
-}
-
 function cloud(items) {
   const pad = (s) => (s >= 24 ? '8px 16px' : s >= 16 ? '8px 14px' : '8px 12px');
   return items
     .map(
       (c) =>
-        `<span class="t-${esc(c.tone)}" style="font-size:${c.size}px;padding:${pad(c.size)}">${esc(c.name)}${c.rising ? ' ▲' : ''}</span>`,
+        `<span class="t-${esc(c.tone)}" style="font-size:${c.size}px;padding:${pad(c.size)}">${esc(c.name)}${c.rising ? ` ▲${c.trend}%` : c.falling ? ` ▼${Math.abs(c.trend)}%` : ''}</span>`,
     )
     .join('');
 }
@@ -128,10 +100,7 @@ function skeletons() {
 
 async function loadHome() {
   try {
-    const [home, monthly] = await Promise.all([
-      fetchJSON('/data/home.json', { cacheKey: 'home', ttl: TTL }),
-      fetchJSON('/data/monthly.json', { cacheKey: 'monthly', ttl: TTL }),
-    ]);
+    const home = await fetchJSON('/data/home.json', { cacheKey: 'home-v2', ttl: TTL });
     const now = new Date(home.updatedAt).getTime();
     const d = new Date(now + 7 * 3600000);
     const hh = String(d.getUTCHours()).padStart(2, '0');
@@ -155,10 +124,24 @@ async function loadHome() {
       `${home.salary.delta >= 0 ? 'tăng' : 'giảm'} ${formatDecimal(Math.abs(home.salary.delta))} tr so với quý II`;
     $('[data-fast]').textContent = home.fastest.label;
     $('[data-fast-note]').textContent = `+${home.fastest.pct}% so với đầu năm`;
-    $('[data-streak]').textContent = String(streak(monthly.months));
-    $('[data-range]').textContent =
-      `${home.monthly[0].label} → ${home.monthly[home.monthly.length - 1].label}/${d.getUTCFullYear()}`;
-    monthlyChart($('[data-monthly]'), home.monthly);
+    const year = d.getUTCFullYear();
+    setAll('[data-year]', String(year));
+    setAll('[data-prev-year]', String(year - 1));
+    $('[data-range]').innerHTML =
+      home.yoyPct == null
+        ? ''
+        : `${esc(home.monthly[home.monthly.length - 1].label)}: <b>+${formatDecimal(home.yoyPct)}%</b> so với cùng kỳ`;
+    const svg = $('[data-monthly]');
+    svg.innerHTML = monthlyCompare(home.monthly, home.monthlyPrev, {
+      year: String(year),
+      prevYear: String(year - 1),
+    });
+    svg.setAttribute(
+      'aria-label',
+      `Số tin tuyển dụng theo tháng năm ${year} so với ${year - 1}: ${home.monthly
+        .map((m, i) => `${m.label} ${formatNumber(m.count)} (năm trước ${formatNumber(home.monthlyPrev[i].count)})`)
+        .join(', ')}.`,
+    );
     $('[data-cloud]').innerHTML = cloud(home.cloud);
     $('[data-levels]').innerHTML = levels(home.levels);
     $('[data-ratio]').textContent =

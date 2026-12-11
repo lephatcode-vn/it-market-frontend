@@ -42,10 +42,17 @@ function resolveFile(pathname) {
   return null;
 }
 
+const BUILD = String(Date.now());
+
 async function send(req, res, file, status = 200) {
   const ext = extname(file);
   const headers = { 'Content-Type': types[ext] || 'application/octet-stream' };
-  if (file.includes(`${'assets'}`) || ext === '.woff2')
+  if (ext === '.html' && !(req.headers.cookie || '').includes(`itm-build=${BUILD}`)) {
+    headers['Clear-Site-Data'] = '"cache"';
+    headers['Set-Cookie'] = `itm-build=${BUILD}; Path=/; SameSite=Lax`;
+  }
+  if (ext === '.woff2') headers['Cache-Control'] = 'public, max-age=31536000, immutable';
+  else if (/[-.][A-Za-z0-9_]{8}\.(js|css)$/.test(file) && file.includes('dist'))
     headers['Cache-Control'] = 'public, max-age=31536000, immutable';
   else if (file.includes('data')) headers['Cache-Control'] = 'public, max-age=300';
   else headers['Cache-Control'] = 'no-cache';

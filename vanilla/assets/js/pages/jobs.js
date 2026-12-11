@@ -12,6 +12,7 @@ import {
   pageList,
   filterLabel,
   PAGE_SIZE,
+  pageSizeFor,
 } from '/lib/filter.js';
 import { readState, writeState } from '/lib/url-state.js';
 
@@ -34,6 +35,7 @@ const el = {
   q: $('#q'),
   city: $('#city'),
   sort: $('#sort'),
+  per: $('#per'),
   chips: $('[data-chips]'),
   clear: $('[data-clear]'),
   count: $('[data-count]'),
@@ -52,6 +54,17 @@ let tab = 'tong';
 let lastFocus = null;
 let detailCtrl = null;
 const mq = window.matchMedia('(max-width: 760px)');
+let cols = 0;
+
+function gridCols() {
+  const t = getComputedStyle(el.grid).gridTemplateColumns;
+  return t && t !== 'none' ? t.trim().split(/\s+/).length : 1;
+}
+
+function pageSize() {
+  if (!cols) cols = gridCols();
+  return pageSizeFor(cols, state.n);
+}
 
 function skeletonCards() {
   const card = `<div class="jc jc--sk" aria-hidden="true"><span class="sk" style="width:60%"></span><span class="sk" style="width:85%;height:20px"></span><span class="sk" style="width:50%"></span><span class="sk" style="width:100%;margin-top:auto"></span></div>`;
@@ -69,6 +82,7 @@ function syncControls() {
   el.q.value = state.q;
   el.city.value = state.city;
   el.sort.value = state.sort;
+  el.per.value = String(state.n);
   renderChips();
 }
 
@@ -126,7 +140,7 @@ function emptyState() {
 
 function render() {
   results = filterJobs(index, state);
-  const pg = paginate(results.length, state.page);
+  const pg = paginate(results.length, state.page, pageSize());
   state.page = pg.page;
   const label = filterLabel(state, (c) => CITY_LABEL[c] || c);
   el.count.innerHTML = results.length
@@ -446,6 +460,20 @@ const onType = debounce(() => update({ q: el.q.value }), 250);
 el.q.addEventListener('input', onType);
 el.city.addEventListener('change', () => update({ city: el.city.value }));
 el.sort.addEventListener('change', () => update({ sort: el.sort.value }));
+el.per.addEventListener('change', () => update({ n: Number(el.per.value) || 0 }));
+
+if ('ResizeObserver' in window) {
+  new ResizeObserver(() => {
+    const next = gridCols();
+    if (next === cols) return;
+    const first = (state.page - 1) * pageSize();
+    cols = next;
+    if (!index.length) return;
+    state.page = Math.floor(first / pageSize()) + 1;
+    render();
+    pushUrl(true);
+  }).observe(el.grid);
+}
 el.form.addEventListener('submit', (e) => {
   e.preventDefault();
   update({ q: el.q.value, city: el.city.value }, { scroll: mq.matches });

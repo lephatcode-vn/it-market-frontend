@@ -30,25 +30,62 @@
 
 .an-nav {
   display: flex;
-  gap: 8px;
+  gap: 4px;
   flex-wrap: wrap;
+  padding: 5px;
+  background: var(--s1);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  box-shadow: 0 6px 18px var(--sh);
 }
 
 .an-nav a {
   text-decoration: none;
-  color: var(--tx);
-  background: var(--s2);
+  color: var(--mu);
   border-radius: 999px;
-  padding: 11px 18px;
+  padding: 0 18px 0 8px;
   font-weight: 700;
+  font-size: 15px;
   min-height: 44px;
   display: inline-flex;
   align-items: center;
+  gap: 10px;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+.an-nav a:hover {
+  color: var(--tx);
+  background: var(--s2);
+}
+
+.an-nav__n {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font:
+    700 12px 'JetBrains Mono',
+    ui-monospace,
+    monospace;
+  background: var(--s2);
+  color: var(--pr2);
+  transition:
+    background 0.15s,
+    color 0.15s;
 }
 
 .an-nav a[aria-current='true'] {
   color: var(--onpr);
   background: var(--pr);
+  box-shadow: 0 6px 16px var(--glow);
+}
+
+.an-nav a[aria-current='true'] .an-nav__n {
+  background: var(--onpr);
+  color: var(--pr);
 }
 
 .an-sec {
@@ -495,4 +532,204 @@
 
 html[data-theme='light'] .an-badge {
   color: #0b5c56;
+}
+
+.skc {
+  --skc: var(--pr2);
+  --skc-on: #04101f;
+}
+
+.skc--sql { --skc: #bef264; }
+.skc--python { --skc: #fde047; }
+.skc--react { --skc: #7dd3fc; }
+.skc--aws { --skc: #fdba74; }
+.skc--docker { --skc: #93c5fd; }
+.skc--llm { --skc: #5ce1e6; }
+.skc--java { --skc: #fca5a5; }
+.skc--kubernetes { --skc: #a5b4fc; }
+.skc--typescript { --skc: #60a5fa; }
+.skc--nextjs { --skc: #e5e7eb; }
+.skc--spark { --skc: #f9a8d4; }
+.skc--airflow { --skc: #86efac; }
+.skc--kafka { --skc: #d8b4fe; }
+
+html[data-theme='light'] .skc {
+  --skc-on: #ffffff;
+}
+
+html[data-theme='light'] .skc--sql { --skc: #4d7c0f; }
+html[data-theme='light'] .skc--python { --skc: #a16207; }
+html[data-theme='light'] .skc--react { --skc: #0369a1; }
+html[data-theme='light'] .skc--aws { --skc: #c2410c; }
+html[data-theme='light'] .skc--docker { --skc: #1d4ed8; }
+html[data-theme='light'] .skc--llm { --skc: #0f766e; }
+html[data-theme='light'] .skc--java { --skc: #b91c1c; }
+html[data-theme='light'] .skc--kubernetes { --skc: #4338ca; }
+html[data-theme='light'] .skc--typescript { --skc: #1e40af; }
+html[data-theme='light'] .skc--nextjs { --skc: #111827; }
+html[data-theme='light'] .skc--spark { --skc: #be185d; }
+html[data-theme='light'] .skc--airflow { --skc: #15803d; }
+html[data-theme='light'] .skc--kafka { --skc: #7e22ce; }
+
+.skico {
+  flex: none;
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  vertical-align: -3px;
+  margin-right: 6px;
+  color: var(--skc);
+}
+
+.skico-wrap {
+  display: contents;
+}
+
+.an-row__name {
+  display: inline-flex;
+  align-items: center;
+  width: 128px;
+}
+
+.an-row .an-row__bar {
+  background: var(--skc);
+}
+
+.an-pair span.skc {
+  display: inline-flex;
+  align-items: center;
+  background: color-mix(in srgb, var(--skc) 16%, var(--s1));
+  border: 1px solid color-mix(in srgb, var(--skc) 45%, transparent);
+}
+
+.an-pair .an-pair__base.skc {
+  background: var(--skc);
+  border-color: var(--skc);
+  color: var(--skc-on);
+}
+
+.an-pair__base .skico {
+  color: var(--skc-on);
+}
+
+@media (max-width: 760px) {
+  .an-row__name {
+    width: 112px;
+  }
+}
+
+.an .an-plot {
+  display: block;
+  height: auto;
+  border-bottom: 0;
+  padding-top: 0;
+}
+
+.an-legend__other {
+  color: var(--mu);
+  opacity: 0.6;
+}
+
+.sc {
+  display: block;
+  overflow: visible;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.sc-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.sc-ytick,
+.sc-n {
+  fill: var(--mu);
+  font-size: 11px;
+}
+
+.sc-xtick {
+  fill: var(--tx);
+  font:
+    600 13px 'Be Vietnam Pro',
+    sans-serif;
+}
+
+.sc-other {
+  fill: none;
+  stroke: var(--mu);
+  stroke-width: 1.5;
+  opacity: 0.3;
+}
+
+.sc-band {
+  fill: var(--pr);
+  opacity: 0.2;
+}
+
+.sc-edge {
+  fill: none;
+  stroke: var(--pr2);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 4;
+  opacity: 0.75;
+}
+
+.sc-med {
+  fill: none;
+  stroke: var(--pr);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.sc-dot {
+  fill: var(--s2);
+  stroke: var(--pr);
+  stroke-width: 3;
+}
+
+.sc-hit {
+  fill: transparent;
+}
+
+.sc-val {
+  fill: var(--tx);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.sc-guide {
+  stroke: var(--pr2);
+  stroke-dasharray: 3 4;
+  opacity: 0;
+}
+
+.sc-tip {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+
+.sc-tip rect {
+  fill: var(--s1);
+  stroke: var(--line);
+}
+
+.sc-tip text {
+  fill: var(--tx);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sc-tip .sc-tip2 {
+  fill: var(--mu);
+  font-weight: 500;
+}
+
+.sc-pt:hover .sc-guide {
+  opacity: 1;
+}
+
+.sc-pt:hover .sc-dot {
+  fill: var(--pr);
 }

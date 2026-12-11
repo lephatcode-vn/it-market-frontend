@@ -84,7 +84,27 @@ function renderReader() {
   el.label.hidden = !el.label.textContent;
   el.meta.innerHTML = `<b>${esc(a.source)}</b><span>·</span><span>${esc(newsTime(a))}</span><span>·</span><span>${a.readMinutes} phút đọc</span>`;
   el.title.textContent = a.title;
-  el.text.innerHTML = `${a.description ? `<p>${esc(a.description)}</p>` : ''}${a.content ? `<p>${esc(a.content)}</p>` : ''}<p>ITMarket chỉ hiển thị tiêu đề, mô tả và đoạn trích do API cung cấp. Toàn văn bài viết thuộc về tòa soạn gốc.</p>`;
+  const lead = a.description || a.content || '';
+  const extra = a.description && a.content && !a.sample && a.content !== a.description ? a.content : '';
+  const facts = [
+    `<span class="rfact rfact--topic">${esc(a.topic)}</span>`,
+    a.points != null ? `<span class="rfact">▲ ${Number(a.points).toLocaleString('vi-VN')} điểm</span>` : '',
+    a.comments != null ? `<span class="rfact">${Number(a.comments).toLocaleString('vi-VN')} bình luận</span>` : '',
+  ].join('');
+  const at = view.indexOf(a);
+  const more = [1, 2]
+    .map((k) => view[(at + k + view.length) % view.length])
+    .filter((x, idx, arr) => x && x !== a && arr.indexOf(x) === idx);
+  el.text.innerHTML = `${lead ? `<p class="reader__lead">${esc(lead)}</p>` : ''}${extra ? `<p class="reader__extra">${esc(extra)}</p>` : ''}<div class="reader__facts">${facts}</div>${
+    more.length
+      ? `<div class="reader__more"><span class="reader__more-h">ĐỌC TIẾP</span><div class="reader__more-list">${more
+          .map(
+            (m) =>
+              `<button type="button" class="rmore" data-more="${esc(m.id)}"><span class="rmore__thumb" style="background:${thumbBg(m.gradient)}" aria-hidden="true">${m.image ? `<img src="${esc(m.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</span><span class="rmore__body"><span class="rmore__meta">${esc(m.topic)} · ${esc(m.source)}</span><span class="rmore__title">${esc(m.title)}</span></span></button>`,
+          )
+          .join('')}</div></div>`
+      : ''
+  }`;
   const url = safeUrl(a.url);
   if (url) {
     el.link.href = url;
@@ -120,6 +140,15 @@ function applyFilter() {
   renderList();
   renderReader();
 }
+
+el.text.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-more]');
+  if (!b) return;
+  const m = view.find((x) => x.id === b.dataset.more);
+  if (!m) return;
+  select(m);
+  el.list.querySelector(`[data-id="${CSS.escape(m.id)}"]`)?.scrollIntoView({ block: 'nearest' });
+});
 
 function step(d) {
   if (!view.length) return;

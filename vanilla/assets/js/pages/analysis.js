@@ -4,7 +4,8 @@ import { failState, bindRetry } from '../core/states.js';
 import { currentTheme } from '../core/theme.js';
 import { fetchJSON } from '/lib/fetcher.js';
 import { formatNumber } from '/lib/format.js';
-import { salaryBars, salaryInsight, skillBars, formatVi } from '/lib/chart-math.js';
+import { salaryChart, salaryInsight, skillBars, formatVi } from '/lib/chart-math.js';
+import { skillClass, skillIcon } from '/lib/skill-icons.js';
 
 initShell();
 
@@ -42,33 +43,26 @@ function renderRoles() {
     .join('');
 }
 
+let plotW = 0;
+const plotObserver =
+  'ResizeObserver' in window
+    ? new ResizeObserver(() => {
+        const w = el.plot.clientWidth;
+        if (w && Math.abs(w - plotW) > 4) drawPlot();
+      })
+    : null;
+
+function drawPlot() {
+  if (!salary) return;
+  plotW = el.plot.clientWidth || 760;
+  el.plot.innerHTML = salaryChart(salary, role, { width: plotW });
+}
+
 function renderSalary() {
   const field = salary.fields.find((f) => f.key === role);
   const cells = salary.cells[role];
-  const { bars } = salaryBars(cells);
   el.role.textContent = field.label;
-  if (!el.plot.children.length) {
-    el.plot.innerHTML = salary.buckets
-      .map(
-        () =>
-          '<div class="an-col"><b></b><div class="an-col__area"><span class="an-band"></span><span class="an-core"></span></div></div>',
-      )
-      .join('');
-    el.xlabels.innerHTML = salary.buckets
-      .map(
-        (b) =>
-          `<span><span class="lg">${esc(b.label)}</span><span class="sm">${esc(b.short)}</span></span>`,
-      )
-      .join('');
-  }
-  [...el.plot.children].forEach((col, i) => {
-    const b = bars[i];
-    col.querySelector('b').textContent = formatVi(b.median);
-    const band = col.querySelector('.an-band');
-    band.style.bottom = `${b.bandBottom}px`;
-    band.style.height = `${b.bandHeight}px`;
-    col.querySelector('.an-core').style.height = `${b.coreHeight}px`;
-  });
+  drawPlot();
   el.plot.setAttribute(
     'aria-label',
     `Lương trung vị ${field.label} theo năm kinh nghiệm: ${salary.buckets
@@ -98,9 +92,7 @@ function renderSkills(skills) {
   el.top.innerHTML = skillBars(skills.top8)
     .map(
       (s) =>
-        `<div class="an-row"><span class="an-row__name">${esc(s.name)}</span><span class="an-row__track"><span class="an-row__bar${
-          s.tone === 'rising' ? ' an-row__bar--rising' : ''
-        }" style="width:${s.width}%"></span></span><span class="an-row__n">${formatNumber(s.n)}</span><span class="an-row__t${
+        `<div class="an-row ${skillClass(s.name)}"><span class="an-row__name">${skillIcon(s.name)}${esc(s.name)}</span><span class="an-row__track"><span class="an-row__bar" style="width:${s.width}%"></span></span><span class="an-row__n">${formatNumber(s.n)}</span><span class="an-row__t${
           s.tone === 'down' ? ' an-row__t--down' : ''
         }">${s.trendText}</span></div>`,
     )
@@ -108,8 +100,8 @@ function renderSkills(skills) {
   el.pairs.innerHTML = skills.pairs
     .map(
       (p) =>
-        `<div class="an-pair"><span class="an-pair__base">${esc(p.label)}</span><span class="an-pair__arrow" aria-hidden="true">→</span>${p.items
-          .map((i) => `<span>${esc(i.name)} ${i.pct}%</span>`)
+        `<div class="an-pair"><span class="an-pair__base ${skillClass(p.base)}">${skillIcon(p.base)}${esc(p.label)}</span><span class="an-pair__arrow" aria-hidden="true">→</span>${p.items
+          .map((i) => `<span class="${skillClass(i.name)}">${skillIcon(i.name)}${esc(i.name)} ${i.pct}%</span>`)
           .join('')}</div>`,
     )
     .join('');
@@ -165,6 +157,10 @@ async function loadSalary() {
     el.period.textContent = salary.period.toLowerCase();
     renderRoles();
     renderSalary();
+    if (plotObserver) {
+      plotObserver.disconnect();
+      plotObserver.observe(el.plot);
+    }
   } catch (err) {
     fail(el.salary, err, 'data/salary.json', loadSalary);
   }

@@ -106,12 +106,12 @@ Cách Claude Code dùng thư mục này khi dựng một màn:
 - **"Tin tháng 11/2026"** là tin đăng từ 01/11 đến 26/11/2026, tức tháng đang diễn ra tính tới mốc cập nhật. Có đúng **1.842** tin.
 - **"Tin đang mở"** là tin còn hạn tại mốc cập nhật. Quy ước mọi tin có hạn 30 ngày, và tin tháng 10 đều đã hết hạn trước 26/11. Vì vậy tin đang mở cũng đúng là **1.842** tin tháng 11. Trang Việc làm, KPI trang chủ và tiêu đề trang Phân tích ("1.842 tin tuyển dụng · tháng 11/2026") cùng chỉ một tập này.
 - **"Tăng 12,4% so với tháng 10 (1.639 tin)"**: so 1.842 (26 ngày) với tháng 10 trọn tháng. Đây là chủ ý của câu chuyện, vì thị trường tăng mạnh.
-- **"Tăng 11 tháng liên tiếp"**: mỗi tháng từ 01/2026 đến 11/2026 đều cao hơn tháng trước, kể cả tháng 12/2025 → 01/2026. Tết 2026 chỉ làm đà tăng chậm lại, không làm số tin giảm.
+- **Biến động theo mùa (cập nhật 11/12/2026)**: năm 2026 có lên có xuống (Tết làm tháng 2 giảm, giữa năm chững lại) nhưng mỗi tháng đều cao hơn cùng kỳ 2025; tháng 11 cao nhất toàn kỳ.
 
 ### 3.3 Câu chuyện và các con số cố định
 
 Câu chuyện:
-1. **Tăng tốc.** Tết 2025 làm tin giảm sâu. Năm 2026 tăng 11 tháng liên tiếp, đỉnh 1.842 tin.
+1. **Tăng tốc.** Tết 2025 làm tin giảm sâu. Năm 2026 vẫn giảm dịp Tết nhưng luôn cao hơn cùng kỳ, đỉnh 1.842 tin (+53,5% so với 11/2025).
 2. **Làn sóng AI / Data.** AI/ML + Data là nhóm tăng nhanh nhất, **+38% so với đầu năm**. Kỹ năng LLM tăng **+61%** trong năm.
 3. **Remote và Hybrid tăng.** Remote từ 8% lên 18%, Hybrid từ 22% lên 34%.
 4. **Đà Nẵng trỗi dậy.** Tỉ trọng từ 7% lên 12%. TP.HCM vẫn dẫn đầu với 46%.
@@ -313,7 +313,7 @@ Nhúng bằng `<link rel="manifest" href="/manifest.webmanifest">`. Không làm 
 - Bố cục và nội dung đúng như `desktop-*-1-trang-chu.png`. Số liệu lấy từ `home.json`.
 - Ô tìm kiếm và chip "Tìm nhiều" dẫn sang `/viec-lam?q=...`.
 - Khối Tin AI lấy 3 bài đầu từ cùng nguồn với trang Tin AI.
-- Biểu đồ "Số tin tuyển dụng tăng 11 tháng liên tiếp" vẽ T1→T11/2026 bằng SVG.
+- Biểu đồ "Tin tuyển dụng 2026 so với 2025" vẽ T1→T11 của hai năm bằng SVG.
 
 ### 6.2 Việc làm
 - Lọc và tìm trên `jobs-index.json` ngay ở trình duyệt. Tìm kiếm bỏ dấu tiếng Việt ("ha noi" → Hà Nội).

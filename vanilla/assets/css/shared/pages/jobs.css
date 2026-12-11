@@ -49,6 +49,7 @@
 
 .jobs-sort {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   font-size: 14px;
   color: var(--mu);
@@ -758,4 +759,8 @@
   body.sheet-open {
     overflow: hidden;
   }
+}
+
+.jobs-sort label[for='per'] {
+  margin-left: 8px;
 }

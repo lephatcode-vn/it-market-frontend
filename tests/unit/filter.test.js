@@ -4,6 +4,7 @@ import {
   buildIndex,
   filterJobs,
   paginate,
+  pageSizeFor,
   pageList,
   filterLabel,
 } from '../../shared/lib/filter.js';
@@ -79,6 +80,7 @@ describe('phân trang', () => {
     expect(paginate(286, 36)).toMatchObject({ page: 36, from: 281, to: 286 });
     expect(paginate(286, 99).page).toBe(36);
     expect(paginate(0, 1)).toMatchObject({ pages: 1, from: 0, to: 0 });
+    expect(paginate(286, 1, 12)).toMatchObject({ pages: 24, to: 12 });
   });
 
   it('dãy số trang dạng 1 2 3 … N', () => {
@@ -101,6 +103,7 @@ describe('trạng thái trên URL', () => {
       city: 'Hà Nội',
       chips: ['senior', 'data'],
       sort: 'luong-cao',
+      n: 24,
       page: 3,
       job: 'abc',
     };
@@ -111,6 +114,30 @@ describe('trạng thái trên URL', () => {
   it('bỏ qua giá trị lạ và giữ mặc định gọn', () => {
     expect(writeState({})).toBe('');
     const s = readState('?chip=data,xyz,data&sort=abc&page=-2&city=Paris');
-    expect(s).toEqual({ q: '', city: '', chips: ['data'], sort: 'moi-nhat', page: 1, job: '' });
+    expect(s).toEqual({
+      q: '',
+      city: '',
+      chips: ['data'],
+      sort: 'moi-nhat',
+      n: 0,
+      page: 1,
+      job: '',
+    });
+  });
+});
+
+describe('số tin mỗi trang', () => {
+  it('tự động lấp đủ hàng theo số cột', () => {
+    expect(pageSizeFor(1)).toBe(8);
+    expect(pageSizeFor(2)).toBe(8);
+    expect(pageSizeFor(3)).toBe(9);
+    expect(pageSizeFor(4)).toBe(8);
+    expect(pageSizeFor(6)).toBe(12);
+  });
+
+  it('số người dùng chọn được làm tròn lên cho đủ hàng', () => {
+    expect(pageSizeFor(4, 12)).toBe(12);
+    expect(pageSizeFor(5, 24)).toBe(25);
+    expect(pageSizeFor(1, 48)).toBe(48);
   });
 });

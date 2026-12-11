@@ -1,6 +1,13 @@
 import { normalizeVi, tokens } from './normalize-vi.js';
 
 export const PAGE_SIZE = 8;
+export const PAGE_SIZES = [12, 24, 48];
+
+export function pageSizeFor(cols, want = 0) {
+  const c = Math.max(1, Math.floor(Number(cols) || 1));
+  if (want) return Math.ceil(want / c) * c;
+  return c * Math.max(2, Math.ceil(PAGE_SIZE / c));
+}
 
 export const CHIPS = [
   { id: 'data', label: 'Data', group: 'field', test: (j) => j.field === 'Data' },

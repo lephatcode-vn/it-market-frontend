@@ -1,12 +1,13 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import FailState from '../components/FailState.vue';
 import { usePageHead } from '../composables/usePageHead.js';
 import { failInfo } from '../composables/useStatus.js';
 import { currentTheme } from '../composables/useTheme.js';
 import { fetchJSON } from '../shared/lib/fetcher.js';
 import { formatNumber } from '../shared/lib/format.js';
-import { salaryBars, salaryInsight, skillBars, formatVi } from '../shared/lib/chart-math.js';
+import { salaryChart, salaryInsight, skillBars, formatVi } from '../shared/lib/chart-math.js';
+import { skillClass, skillIcon } from '../shared/lib/skill-icons.js';
 import meta from '../../public/data/meta.json';
 import '../shared/styles/pages/analysis.css';
 
@@ -19,9 +20,9 @@ usePageHead({
 
 const TTL = 3600000;
 const SECTIONS = [
-  ['luong', '① Lương'],
-  ['kynang', '② Kỹ năng'],
-  ['khuvuc', '③ Khu vực'],
+  ['luong', 'Lương', '01'],
+  ['kynang', 'Kỹ năng', '02'],
+  ['khuvuc', 'Khu vực', '03'],
 ];
 const total = ref(formatNumber(meta.openJobs));
 const updated = ref(meta.updatedLabel.split(' · ')[0]);
@@ -38,7 +39,32 @@ let io = null;
 
 const field = computed(() => salary.value?.fields.find((f) => f.key === role.value));
 const cells = computed(() => salary.value?.cells[role.value] || []);
-const bars = computed(() => (salary.value ? salaryBars(cells.value).bars : []));
+const plotEl = ref(null);
+const plotW = ref(0);
+let plotObserver = null;
+const plotSvg = computed(() =>
+  salary.value && plotW.value ? salaryChart(salary.value, role.value, { width: plotW.value }) : '',
+);
+
+function observePlot(node, old) {
+  if (typeof ResizeObserver === 'undefined') {
+    if (node) plotW.value = node.clientWidth || 760;
+    return;
+  }
+  if (!plotObserver) {
+    plotObserver = new ResizeObserver(() => {
+      const w = plotEl.value?.clientWidth || 0;
+      if (w && Math.abs(w - plotW.value) > 4) plotW.value = w;
+    });
+  }
+  if (old) plotObserver.unobserve(old);
+  if (node) {
+    plotObserver.observe(node);
+    plotW.value = node.clientWidth || 760;
+  }
+}
+
+watch(plotEl, observePlot, { flush: 'post' });
 const insight = computed(() =>
   salary.value ? salaryInsight(field.value.label, cells.value) : null,
 );
@@ -115,7 +141,10 @@ onMounted(() => {
     document.querySelectorAll('.an-sec').forEach((s) => io.observe(s));
   }
 });
-onBeforeUnmount(() => io?.disconnect());
+onBeforeUnmount(() => {
+  io?.disconnect();
+  plotObserver?.disconnect();
+});
 </script>
 
 <template>
@@ -130,11 +159,11 @@ onBeforeUnmount(() => io?.disconnect());
       </div>
       <nav class="an-nav" aria-label="Khu vực phân tích">
         <a
-          v-for="[id, label] in SECTIONS"
+          v-for="[id, label, n] in SECTIONS"
           :key="id"
           :href="`#${id}`"
           :aria-current="active === id ? 'true' : 'false'"
-          >{{ label }}</a
+          ><span class="an-nav__n" aria-hidden="true">{{ n }}</span>{{ label }}</a
         >
       </nav>
     </div>
@@ -168,30 +197,18 @@ onBeforeUnmount(() => io?.disconnect());
         <template v-else>
           <div class="an-chart">
             <div class="an-legend">
-              <span><b class="an-legend__med" aria-hidden="true">■</b> Trung vị</span
+              <span><b class="an-legend__med" aria-hidden="true">━</b> Trung vị</span
               ><span><b class="an-legend__band" aria-hidden="true">▮</b> Khoảng 25–75% số tin</span
-              ><span>Đơn vị: triệu đồng / tháng</span>
+              ><span><b class="an-legend__other" aria-hidden="true">━</b> Các mảng khác</span
+              ><span>Đơn vị: triệu đồng / tháng · rê chuột vào từng điểm để xem chi tiết</span>
             </div>
-            <div class="an-plot" role="img" :aria-label="plotLabel">
-              <div v-for="(b, i) in bars" :key="i" class="an-col">
-                <b>{{ formatVi(b.median) }}</b>
-                <div class="an-col__area">
-                  <span
-                    class="an-band"
-                    :style="{ bottom: `${b.bandBottom}px`, height: `${b.bandHeight}px` }"
-                  ></span
-                  ><span class="an-core" :style="{ height: `${b.coreHeight}px` }"></span>
-                </div>
-              </div>
-            </div>
-            <div class="an-xlabels" aria-hidden="true">
-              <template v-if="salary">
-                <span v-for="b in salary.buckets" :key="b.label"
-                  ><span class="lg">{{ b.label }}</span
-                  ><span class="sm">{{ b.short }}</span></span
-                >
-              </template>
-            </div>
+            <div
+              ref="plotEl"
+              class="an-plot"
+              role="img"
+              :aria-label="plotLabel"
+              v-html="plotSvg"
+            ></div>
           </div>
           <div class="an-side">
             <div class="an-stat">
@@ -241,11 +258,12 @@ onBeforeUnmount(() => io?.disconnect());
             <h3>Top 8 theo số tin yêu cầu</h3>
             <div class="an-top" data-top>
               <template v-if="skills">
-                <div v-for="s in top" :key="s.name" class="an-row">
-                  <span class="an-row__name">{{ s.name }}</span><span class="an-row__track"
+                <div v-for="s in top" :key="s.name" class="an-row" :class="skillClass(s.name)">
+                  <span class="an-row__name"
+                    ><span class="skico-wrap" v-html="skillIcon(s.name)"></span>{{ s.name }}</span
+                  ><span class="an-row__track"
                     ><span
                       class="an-row__bar"
-                      :class="{ 'an-row__bar--rising': s.tone === 'rising' }"
                       :style="{ width: `${s.width}%` }"
                     ></span></span
                   ><span class="an-row__n">{{ formatNumber(s.n) }}</span
@@ -264,11 +282,16 @@ onBeforeUnmount(() => io?.disconnect());
             <div class="an-pairs">
               <template v-if="skills">
                 <div v-for="p in skills.pairs" :key="p.label" class="an-pair">
-                  <span class="an-pair__base">{{ p.label }}</span><span
+                  <span class="an-pair__base" :class="skillClass(p.base)"
+                    ><span class="skico-wrap" v-html="skillIcon(p.base)"></span>{{ p.label }}</span
+                  ><span
                     class="an-pair__arrow"
                     aria-hidden="true"
                     >→</span
-                  ><span v-for="it in p.items" :key="it.name">{{ it.name }} {{ it.pct }}%</span>
+                  ><span v-for="it in p.items" :key="it.name" :class="skillClass(it.name)"
+                    ><span class="skico-wrap" v-html="skillIcon(it.name)"></span>{{ it.name }}
+                    {{ it.pct }}%</span
+                  >
                 </div>
               </template>
             </div>
@@ -286,7 +309,7 @@ onBeforeUnmount(() => io?.disconnect());
           </div>
           <h2 id="khuvuc-h">Tin tuyển dụng nằm ở đâu?</h2>
         </div>
-        <span class="an-badge">KHUNG &lt;iframe&gt; · bản đồ nhúng</span>
+        <span class="an-badge">Bấm vào vòng tròn để xem chi tiết</span>
       </div>
       <div class="an-geo">
         <div class="an-map">

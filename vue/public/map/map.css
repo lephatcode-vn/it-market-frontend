@@ -21,16 +21,16 @@
 }
 
 :root {
-  --bg: #061226;
-  --s1: #0c1d38;
-  --line: #1f3a66;
-  --tx: #e6eefb;
-  --mu: #a9bcdb;
+  --bg: #0d2142;
+  --s1: #15305a;
+  --line: #3a5f98;
+  --tx: #f4f8ff;
+  --mu: #c9d8ef;
   --pr: #4c8dff;
   --pr2: #8db8ff;
   --ac: #5ce1e6;
   --onpr: #04101f;
-  --halo: rgba(6, 18, 38, 0.85);
+  --halo: rgba(13, 33, 66, 0.9);
 }
 
 html[data-theme='light'] {
@@ -78,7 +78,7 @@ body {
 }
 
 html[data-theme='dark'] .leaflet-tile-pane {
-  filter: invert(1) hue-rotate(185deg) brightness(0.78) contrast(0.92) saturate(0.7);
+  filter: invert(1) hue-rotate(185deg) brightness(1.12) contrast(0.9) saturate(0.75);
 }
 
 .leaflet-tooltip.maplab {
@@ -181,8 +181,19 @@ html[data-theme='dark'] .leaflet-tile-pane {
   cursor: pointer;
 }
 
+.leaflet-tooltip.maplab--island {
+  font-size: 12px;
+  font-weight: 600;
+  font-style: italic;
+  white-space: nowrap;
+}
+
 @media (max-width: 760px) {
-  .leaflet-tooltip.maplab {
+  .leaflet-tooltip.maplab:not(.maplab--island) {
     display: none;
+  }
+
+  .leaflet-tooltip.maplab--island {
+    font-size: 10px;
   }
 }

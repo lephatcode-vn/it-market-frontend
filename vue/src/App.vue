@@ -8,6 +8,7 @@ import TabBar from './components/TabBar.vue';
 import ToastRegion from './components/ToastRegion.vue';
 import { toast } from './composables/useToast.js';
 import { useTheme } from './composables/useTheme.js';
+import { initSpatialNav } from './shared/lib/spatial-nav.js';
 
 const route = useRoute();
 const layout = computed(() => route.meta.layout || {});
@@ -41,12 +42,16 @@ const onOffline = () =>
   });
 const onOnline = () => toast({ kind: 'ok', title: 'Đã kết nối lại' });
 
+let stopNav = null;
+
 onMounted(() => {
+  stopNav = initSpatialNav();
   document.addEventListener('click', onClick);
   window.addEventListener('offline', onOffline);
   window.addEventListener('online', onOnline);
 });
 onBeforeUnmount(() => {
+  stopNav?.();
   document.removeEventListener('click', onClick);
   window.removeEventListener('offline', onOffline);
   window.removeEventListener('online', onOnline);
