@@ -10,7 +10,7 @@ Trạng thái: ⬜ Chưa làm · 🟨 Đang làm · ✅ Xong · ⛔ Bị chặn
 | 0 | Khởi tạo repo, design/, Vitest + Playwright, cấu hình Git | Sonnet | ✅ | 11/12/2026 | 11/12/2026 | Commit cục bộ, chưa push (chờ link repo) |
 | 1 | Dữ liệu tạo sinh + unit test dữ liệu | Opus | ✅ | 11/12/2026 | 11/12/2026 | validate 173/173, 13 unit test xanh |
 | 2 | Nền móng bản thuần | Sonnet | ✅ | 11/12/2026 | 11/12/2026 | Token, font tự host, fetcher (8 test), theme, toast, trạng thái, 404, icon/OG |
-| 3a | Trang Việc làm + ngăn chi tiết | Sonnet | ⬜ | | | |
+| 3a | Trang Việc làm + ngăn chi tiết | Sonnet | ✅ | 11/12/2026 | 11/12/2026 | Lọc, tìm bỏ dấu, URL state, drawer 4 tab, 14 test mới |
 | 3b | Trang Phân tích + map/ | Sonnet | ⬜ | | | |
 | 3c | Trang chủ + Tin AI + api/news.js | Sonnet | ⬜ | | | |
 | 4 | E2E 3 trình duyệt + Lighthouse bản thuần | Sonnet | ⬜ | | | |
@@ -106,3 +106,14 @@ Kết luận: đủ điều kiện chạy GĐ 0. Chỉ cần link repo GitHub (p
 - Theme đặt bằng script nội tuyến trong `<head>` trước CSS để không nháy; lưu ở localStorage `itm-theme`, mặc định dark.
 - Tên miền canonical tạm là `itmarket-nhom9.vercel.app`, cần đổi khi deploy thật.
 - Bản chép của `data/` và `shared/` được commit để thư mục `vanilla/` và `vue/` tự đứng được khi deploy.
+
+## Ghi chú GĐ 3a
+- Ảnh thiết kế lọc "Data" nhưng vẫn hiện 2 tin AI/ML (AI Engineer, Machine Learning Engineer). Bản code giữ đúng con số 286 của mục 3.3 nên chip "Data" chỉ lấy lĩnh vực Data; 2 tin kia hiện khi bật chip "AI / ML". Thứ tự thẻ theo "Mới nhất" thật sự.
+- Chip cùng nhóm (lĩnh vực, cấp bậc) kết hợp kiểu "hoặc", khác nhóm kết hợp kiểu "và". "Lương ≥ 25tr" là lương tối thiểu từ 25 triệu.
+- "Phù hợp nhất" xếp theo mức khớp từ khóa với tiêu đề, không có từ khóa thì như "Mới nhất".
+- Thời gian đăng tính theo ngày lịch giờ Việt Nam, mốc là thời điểm cập nhật dữ liệu (06:00 26/11/2026), nên "Hôm qua", "2 ngày" khớp ảnh.
+- Mặc định không bật chip nào và ngăn chi tiết đóng; trạng thái như ảnh thiết kế mở bằng `/viec-lam?chip=data&job=senior-data-engineer-spark-airflow-mekong-data-lab`.
+- Ngăn chi tiết trên desktop nằm cạnh lưới như thiết kế, dính theo khi cuộn. Dưới 760px là bottom sheet có nền tối.
+- "Thị trường" là trung vị điểm giữa lương của cùng lĩnh vực và cấp bậc; thêm câu "Thấp hơn trung vị…" khi tin thấp hơn. "Đang tuyển thêm N vị trí" lấy số tin đang mở của công ty.
+- Nút "Ứng tuyển tại trang gốc" hiện thông báo dữ liệu minh họa vì tin là hư cấu. Nút lưu tin lưu vào localStorage và hiện toast "Đã lưu tin".
+- Chip lọc cao 44px (thiết kế 40px) để đạt vùng bấm tối thiểu.
