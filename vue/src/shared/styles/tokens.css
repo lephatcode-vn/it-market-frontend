@@ -1,0 +1,76 @@
+:root,
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #061226;
+  --s1: #0c1d38;
+  --s2: #12284a;
+  --s3: #1a3560;
+  --line: #1f3a66;
+  --tx: #e6eefb;
+  --mu: #a9bcdb;
+  --pr: #4c8dff;
+  --pr2: #8db8ff;
+  --onpr: #04101f;
+  --ac: #5ce1e6;
+  --acbg: rgba(92, 225, 230, 0.13);
+  --bar1: #25467a;
+  --bar2: #3a6bc0;
+  --bar2b: #2f5daa;
+  --warn: #ffb38a;
+  --err: #ff8a8a;
+  --errbg: rgba(255, 138, 138, 0.12);
+  --ok: #4ade9a;
+  --glow: rgba(76, 141, 255, 0.42);
+  --sh: rgba(0, 0, 0, 0.42);
+  --dot: #eaf2ff;
+  --dr1: 44%;
+  --dr2: 48%;
+  --dotf: drop-shadow(0 0 14px rgba(76, 141, 255, 0.55));
+  --scrim: rgba(3, 10, 25, 0.55);
+  --drawer-top: linear-gradient(160deg, #12284a, #0c1d38);
+  --sonar: radial-gradient(circle at 78% 46%, rgba(76, 141, 255, 0.26), transparent 42%),
+    repeating-radial-gradient(circle at 78% 46%, rgba(141, 184, 255, 0.12) 0 1px, transparent 1px 64px);
+  --sonar-c: radial-gradient(circle at 50% 50%, rgba(76, 141, 255, 0.22), transparent 45%),
+    repeating-radial-gradient(circle at 50% 50%, rgba(141, 184, 255, 0.1) 0 1px, transparent 1px 48px);
+  --cta: linear-gradient(135deg, #12284a, #0c1d38);
+  --map-dot: rgba(127, 178, 255, 0.22);
+}
+
+html[data-theme='light'] {
+  color-scheme: light;
+  --bg: #d4e7f7;
+  --s1: #f8fbfe;
+  --s2: #e7f1fa;
+  --s3: #c9dff2;
+  --line: #b7d1e9;
+  --tx: #0a2540;
+  --mu: #2f4a68;
+  --pr: #0b57c9;
+  --pr2: #0a4aae;
+  --onpr: #ffffff;
+  --ac: #0f766e;
+  --acbg: rgba(15, 118, 110, 0.12);
+  --bar1: #bbd4ee;
+  --bar2: #6e9fd8;
+  --bar2b: #6e9fd8;
+  --warn: #b4400f;
+  --err: #b42318;
+  --errbg: rgba(180, 35, 24, 0.08);
+  --ok: #15803d;
+  --glow: rgba(11, 87, 201, 0.22);
+  --sh: rgba(10, 37, 64, 0.1);
+  --dot: #0a2540;
+  --dr1: 53%;
+  --dr2: 57%;
+  --dotf: none;
+  --scrim: rgba(10, 37, 64, 0.45);
+  --drawer-top: linear-gradient(160deg, #e7f1fa, #f8fbfe 70%, #ffede5);
+  --sonar: radial-gradient(circle at 80% 40%, rgba(255, 170, 140, 0.55), transparent 30%),
+    radial-gradient(circle at 78% 46%, rgba(255, 255, 255, 0.75), transparent 46%),
+    repeating-radial-gradient(circle at 78% 46%, rgba(11, 87, 201, 0.1) 0 1px, transparent 1px 64px);
+  --sonar-c: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.8), transparent 40%),
+    radial-gradient(circle at 60% 60%, rgba(255, 170, 140, 0.4), transparent 35%),
+    repeating-radial-gradient(circle at 50% 50%, rgba(11, 87, 201, 0.09) 0 1px, transparent 1px 48px);
+  --cta: linear-gradient(135deg, #f8fbfe 0%, #e7f1fa 55%, #ffe4d8 100%);
+  --map-dot: rgba(11, 87, 201, 0.16);
+}
