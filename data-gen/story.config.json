@@ -1,0 +1,498 @@
+{
+  "seed": 2026,
+  "updatedAt": "2026-11-26T06:00:00+07:00",
+  "openCutoff": "2026-11-22T00:00:00+07:00",
+  "months": {
+    "2024-12": 1020,
+    "2025-01": 840,
+    "2025-02": 900,
+    "2025-03": 1080,
+    "2025-04": 1060,
+    "2025-05": 1110,
+    "2025-06": 1090,
+    "2025-07": 1130,
+    "2025-08": 1150,
+    "2025-09": 1170,
+    "2025-10": 1190,
+    "2025-11": 1200,
+    "2025-12": 1180,
+    "2026-01": 1210,
+    "2026-02": 1235,
+    "2026-03": 1290,
+    "2026-04": 1340,
+    "2026-05": 1390,
+    "2026-06": 1440,
+    "2026-07": 1490,
+    "2026-08": 1540,
+    "2026-09": 1590,
+    "2026-10": 1639,
+    "2026-11": 1842
+  },
+  "fields": ["Frontend", "Backend", "Data", "AI/ML", "DevOps", "Mobile"],
+  "fieldLabels": {
+    "Frontend": "Frontend",
+    "Backend": "Backend",
+    "Data": "Data",
+    "AI/ML": "AI / ML",
+    "DevOps": "DevOps",
+    "Mobile": "Mobile"
+  },
+  "levels": ["Intern", "Fresher", "Junior", "Middle", "Senior", "Lead"],
+  "regions": ["TP.HCM", "Hà Nội", "Đà Nẵng", "Khác"],
+  "workModes": ["Tại văn phòng", "Hybrid", "Remote"],
+  "noise": 0.03,
+  "fieldKeyframes": {
+    "2024-12": {
+      "Frontend": 0.26,
+      "Backend": 0.31,
+      "Data": 0.11,
+      "AI/ML": 0.06,
+      "DevOps": 0.09,
+      "Mobile": 0.17
+    },
+    "2026-01": {
+      "Frontend": 300,
+      "Backend": 365,
+      "Data": 140,
+      "AI/ML": 106,
+      "DevOps": 120,
+      "Mobile": 179
+    },
+    "2026-11": {
+      "Frontend": 380,
+      "Backend": 520,
+      "Data": 286,
+      "AI/ML": 230,
+      "DevOps": 196,
+      "Mobile": 230
+    }
+  },
+  "regionKeyframes": {
+    "2024-12": { "TP.HCM": 490, "Hà Nội": 337, "Đà Nẵng": 71, "Khác": 122 },
+    "2026-11": { "TP.HCM": 847, "Hà Nội": 589, "Đà Nẵng": 221, "Khác": 185 }
+  },
+  "modeKeyframes": {
+    "2024-12": { "Tại văn phòng": 714, "Hybrid": 224, "Remote": 82 },
+    "2026-11": { "Tại văn phòng": 884, "Hybrid": 626, "Remote": 332 }
+  },
+  "entryKeyframes": { "2024-12": 143, "2026-11": 166 },
+  "bucketShares": { "1": 0.15, "2": 0.14, "3": 0.22, "5": 0.21, "7": 0.12, "10": 0.07 },
+  "buckets": ["0", "1", "2", "3", "5", "7", "10"],
+  "bucketLabels": {
+    "0": ["Mới ra trường", "0"],
+    "1": ["1 năm", "1n"],
+    "2": ["2 năm", "2n"],
+    "3": ["3 năm", "3n"],
+    "5": ["5 năm", "5n"],
+    "7": ["7 năm", "7n"],
+    "10": ["10+ năm", "10+"]
+  },
+  "salary": {
+    "base": { "Frontend": 9, "Backend": 10, "Data": 10, "AI/ML": 13, "DevOps": 12, "Mobile": 9 },
+    "multiplier": { "0": 1, "1": 1.4, "2": 1.8, "3": 2.2, "5": 3.0, "7": 3.8, "10": 4.6 },
+    "band": [0.75, 1.3],
+    "levelMedians": { "Intern": 6, "Junior": 14, "Middle": 27, "Senior": 45 },
+    "overallMedian": 24,
+    "q2Median": 22.5,
+    "timeFactor": [0.9, 0.97]
+  },
+  "levelBuckets": {
+    "0": ["Intern", "Fresher"],
+    "1": ["Junior"],
+    "2": ["Junior", "Middle"],
+    "3": ["Junior", "Middle"],
+    "5": ["Middle", "Senior"],
+    "7": ["Senior", "Lead"],
+    "10": ["Senior", "Lead"]
+  },
+  "levelThresholds": { "0": 0.85, "2": 1.0, "3": 0.85, "5": 1.1, "7": 1.2, "10": 1.0 },
+  "affinity": {
+    "region": {
+      "TP.HCM": {
+        "Data": 1.5,
+        "Backend": 1.35,
+        "Frontend": 0.85,
+        "AI/ML": 0.6,
+        "DevOps": 1.0,
+        "Mobile": 1.0
+      },
+      "Hà Nội": {
+        "Data": 0.65,
+        "Backend": 0.85,
+        "Frontend": 0.85,
+        "AI/ML": 2.2,
+        "DevOps": 1.0,
+        "Mobile": 1.0
+      },
+      "Đà Nẵng": {
+        "Data": 0.5,
+        "Backend": 0.6,
+        "Frontend": 3.4,
+        "AI/ML": 0.5,
+        "DevOps": 0.7,
+        "Mobile": 1.2
+      },
+      "Khác": {
+        "Data": 0.8,
+        "Backend": 1.1,
+        "Frontend": 1.0,
+        "AI/ML": 0.6,
+        "DevOps": 0.9,
+        "Mobile": 1.2
+      }
+    },
+    "remote": {
+      "Data": 1.3,
+      "AI/ML": 1.5,
+      "Frontend": 1.2,
+      "Backend": 1.0,
+      "DevOps": 1.1,
+      "Mobile": 0.8
+    },
+    "industry": {
+      "Dữ liệu & phân tích": {
+        "Data": 4,
+        "AI/ML": 1.5,
+        "Backend": 0.6,
+        "Frontend": 0.3,
+        "DevOps": 0.6,
+        "Mobile": 0.2
+      },
+      "Trí tuệ nhân tạo": {
+        "AI/ML": 5,
+        "Data": 1.5,
+        "Backend": 0.7,
+        "Frontend": 0.3,
+        "DevOps": 0.6,
+        "Mobile": 0.3
+      },
+      "Tài chính số": {
+        "Backend": 1.2,
+        "Data": 0.8,
+        "AI/ML": 1.0,
+        "Mobile": 1.2,
+        "Frontend": 0.7,
+        "DevOps": 0.8
+      },
+      "Điện toán đám mây": {
+        "DevOps": 4,
+        "Backend": 1.5,
+        "AI/ML": 1.0,
+        "Data": 0.8,
+        "Frontend": 0.4,
+        "Mobile": 0.2
+      },
+      "Gia công phần mềm": {
+        "Frontend": 1.3,
+        "Backend": 1.0,
+        "Mobile": 1.2,
+        "Data": 0.3,
+        "AI/ML": 0.3,
+        "DevOps": 0.6
+      },
+      "default": { "Frontend": 1, "Backend": 1, "Data": 1, "AI/ML": 1, "DevOps": 1, "Mobile": 1 }
+    }
+  },
+  "regionTags": { "Tài chính số": "Fintech", "Gia công phần mềm": "Outsourcing" },
+  "expectedLeading": {
+    "TP.HCM": ["Data", "Backend"],
+    "Hà Nội": ["AI/ML", "Fintech"],
+    "Đà Nẵng": ["Frontend", "Outsourcing"]
+  },
+  "skills": {
+    "top8": {
+      "SQL": [612, 6],
+      "Python": [557, 14],
+      "ReactJS": [490, 3],
+      "AWS": [384, 9],
+      "Docker": [338, 5],
+      "LLM": [301, 61],
+      "Java": [276, -4],
+      "Kubernetes": [240, 11]
+    },
+    "extra": { "Spark": [220, 30] },
+    "cap": 232,
+    "cooccurrence": [
+      ["Python", "SQL", 71],
+      ["Python", "Docker", 38],
+      ["Python", "AWS", 34],
+      ["ReactJS", "TypeScript", 66],
+      ["ReactJS", "Next.js", 29],
+      ["Spark", "Airflow", 58],
+      ["Spark", "Kafka", 41]
+    ],
+    "cooccurrenceLabels": { "ReactJS": "React" },
+    "cloudSizes": [26, 24, 21, 19, 17, 16, 15, 15],
+    "cloudSize": 8
+  },
+  "featured": [
+    "senior-data-engineer-spark-airflow-mekong-data-lab",
+    "ai-engineer-llm-rag-ha-long-ai",
+    "frontend-developer-reactjs-song-han-software"
+  ],
+  "fixedJobs": [
+    {
+      "title": "Senior Data Engineer (Spark/Airflow)",
+      "company": "Mekong Data Lab",
+      "field": "Data",
+      "level": "Senior",
+      "bucket": "5",
+      "expMin": 5,
+      "expMax": null,
+      "expText": "5+ năm",
+      "city": "TP.HCM",
+      "district": "Quận 1",
+      "workMode": "Hybrid",
+      "salary": [35, 48],
+      "ref": [41, 38],
+      "postedAt": "2026-11-26T04:00:00+07:00",
+      "skillReqs": [
+        ["Spark", 95],
+        ["Airflow", 88],
+        ["SQL", 85],
+        ["AWS", 65],
+        ["dbt", 55]
+      ],
+      "benefits": ["Thưởng tháng 13", "Bảo hiểm sức khỏe", "Laptop M3", "12 ngày phép"],
+      "summary": "Xây dựng nền tảng dữ liệu cho hệ thống bán lẻ đa kênh với hơn 2 triệu giao dịch mỗi ngày.",
+      "responsibilities": [
+        "Thiết kế pipeline batch và streaming trên AWS",
+        "Tối ưu chi phí Spark, theo dõi chất lượng dữ liệu",
+        "Hướng dẫn 2–3 kỹ sư junior trong nhóm"
+      ]
+    },
+    {
+      "title": "AI Engineer – LLM & RAG",
+      "company": "Hạ Long AI",
+      "field": "AI/ML",
+      "level": "Middle",
+      "bucket": "2",
+      "expMin": 2,
+      "expMax": 4,
+      "expText": "2–4 năm",
+      "city": "Hà Nội",
+      "district": "Cầu Giấy",
+      "workMode": "Remote",
+      "salary": [30, 45],
+      "ref": [37, 31],
+      "postedAt": "2026-11-25T10:00:00+07:00",
+      "skillReqs": [
+        ["Python", 95],
+        ["LLM", 92],
+        ["RAG", 80],
+        ["Vector DB", 70],
+        ["Docker", 55]
+      ],
+      "benefits": ["Remote 100%", "Ngân sách học tập", "Thiết bị làm việc", "Cổ phần nhân viên"],
+      "summary": "Phát triển trợ lý AI tiếng Việt cho doanh nghiệp, tập trung vào truy xuất tài liệu nội bộ.",
+      "responsibilities": [
+        "Xây dựng pipeline RAG và đánh giá chất lượng câu trả lời",
+        "Tinh chỉnh prompt, đo chi phí và độ trễ",
+        "Phối hợp với nhóm sản phẩm triển khai cho khách hàng"
+      ]
+    },
+    {
+      "title": "Data Analyst (Power BI)",
+      "company": "Lotus Fintech",
+      "field": "Data",
+      "level": "Junior",
+      "bucket": "1",
+      "expMin": 1,
+      "expMax": 2,
+      "expText": "1–2 năm",
+      "city": "TP.HCM",
+      "district": "Quận 7",
+      "workMode": "Hybrid",
+      "salary": [14, 20],
+      "ref": [17, 16],
+      "postedAt": "2026-11-26T03:00:00+07:00",
+      "skillReqs": [
+        ["SQL", 95],
+        ["Power BI", 85],
+        ["Excel", 70],
+        ["Python", 55],
+        ["Thống kê", 60]
+      ],
+      "benefits": ["Thưởng hiệu suất", "Bảo hiểm cao cấp", "Hybrid 3/2"],
+      "summary": "Phân tích hành vi người dùng ví điện tử, xây dựng báo cáo cho ban điều hành.",
+      "responsibilities": [
+        "Xây dựng dashboard Power BI theo dõi KPI",
+        "Viết truy vấn SQL phân tích cohort",
+        "Trình bày insight hằng tuần"
+      ]
+    },
+    {
+      "title": "Analytics Engineer (dbt)",
+      "company": "BlueReef Analytics",
+      "field": "Data",
+      "level": "Middle",
+      "bucket": "3",
+      "expMin": 3,
+      "expMax": null,
+      "expText": "3+ năm",
+      "city": "Đà Nẵng",
+      "district": "Hải Châu",
+      "workMode": "Remote",
+      "salary": [25, 34],
+      "ref": [29, 27],
+      "postedAt": "2026-11-26T01:00:00+07:00",
+      "skillReqs": [
+        ["dbt", 92],
+        ["SQL", 92],
+        ["BigQuery", 75],
+        ["Git", 60],
+        ["Looker", 50]
+      ],
+      "benefits": ["Remote linh hoạt", "Du lịch hằng năm", "Khám sức khỏe"],
+      "summary": "Mô hình hóa dữ liệu cho khách hàng thương mại điện tử Đông Nam Á.",
+      "responsibilities": [
+        "Xây dựng mô hình dữ liệu với dbt",
+        "Viết test và tài liệu cho data mart",
+        "Làm việc trực tiếp với đội phân tích khách hàng"
+      ]
+    },
+    {
+      "title": "Machine Learning Engineer",
+      "company": "NovaCloud Việt Nam",
+      "field": "AI/ML",
+      "level": "Senior",
+      "bucket": "5",
+      "expMin": 5,
+      "expMax": null,
+      "expText": "5+ năm",
+      "city": "Hà Nội",
+      "district": "Nam Từ Liêm",
+      "workMode": "Hybrid",
+      "salary": [40, 60],
+      "ref": [50, 44],
+      "postedAt": "2026-11-24T05:00:00+07:00",
+      "skillReqs": [
+        ["PyTorch", 90],
+        ["MLOps", 85],
+        ["Python", 90],
+        ["Kubernetes", 60],
+        ["Spark", 50]
+      ],
+      "benefits": ["Thưởng dự án", "Bảo hiểm gia đình", "Hội thảo quốc tế"],
+      "summary": "Đưa mô hình gợi ý vào sản xuất cho nền tảng đám mây phục vụ hàng nghìn doanh nghiệp.",
+      "responsibilities": [
+        "Huấn luyện và triển khai mô hình gợi ý",
+        "Xây dựng pipeline MLOps",
+        "Giám sát độ trôi dữ liệu"
+      ]
+    },
+    {
+      "title": "Data Engineer (Streaming/Kafka)",
+      "company": "Saigon Commerce Tech",
+      "field": "Data",
+      "level": "Middle",
+      "bucket": "2",
+      "expMin": 2,
+      "expMax": 4,
+      "expText": "2–4 năm",
+      "city": "TP.HCM",
+      "district": "Thủ Đức",
+      "workMode": "Remote",
+      "salary": [26, 36],
+      "ref": [31, 29],
+      "postedAt": "2026-11-25T08:00:00+07:00",
+      "skillReqs": [
+        ["Kafka", 95],
+        ["Flink", 78],
+        ["Java", 62],
+        ["SQL", 62],
+        ["Kubernetes", 50]
+      ],
+      "benefits": ["Remote 3 ngày/tuần", "Thưởng quý", "Gói học chứng chỉ cloud"],
+      "summary": "Xử lý luồng sự kiện thời gian thực cho sàn thương mại điện tử: đơn hàng, tồn kho, khuyến mãi.",
+      "responsibilities": [
+        "Phát triển job Flink xử lý sự kiện",
+        "Đảm bảo độ trễ dưới 2 giây",
+        "Trực hệ thống theo lịch luân phiên"
+      ]
+    },
+    {
+      "title": "BI Developer",
+      "company": "Lotus Fintech",
+      "field": "Data",
+      "level": "Middle",
+      "bucket": "2",
+      "expMin": 2,
+      "expMax": 3,
+      "expText": "2–3 năm",
+      "city": "Hà Nội",
+      "district": "Ba Đình",
+      "workMode": "Tại văn phòng",
+      "salary": [20, 28],
+      "ref": [24, 23],
+      "postedAt": "2026-11-23T04:00:00+07:00",
+      "skillReqs": [
+        ["SQL", 90],
+        ["Power BI", 85],
+        ["SSIS", 60],
+        ["DAX", 70]
+      ],
+      "benefits": ["Thưởng tháng 13", "Bảo hiểm cao cấp"],
+      "summary": "Xây dựng kho dữ liệu báo cáo cho khối tài chính.",
+      "responsibilities": ["Thiết kế data mart", "Tối ưu báo cáo", "Hỗ trợ người dùng nghiệp vụ"]
+    },
+    {
+      "title": "Data Engineer Intern",
+      "company": "Mekong Data Lab",
+      "field": "Data",
+      "level": "Intern",
+      "bucket": "0",
+      "expMin": 0,
+      "expMax": 0,
+      "expText": "Không yêu cầu",
+      "city": "TP.HCM",
+      "district": "Quận 1",
+      "workMode": "Tại văn phòng",
+      "salary": [5, 7],
+      "ref": [6, 6],
+      "postedAt": "2026-11-22T03:00:00+07:00",
+      "skillReqs": [
+        ["SQL", 80],
+        ["Python", 75],
+        ["Git", 50]
+      ],
+      "benefits": ["Hỗ trợ thực tập", "Mentor 1-1", "Cơ hội lên chính thức"],
+      "summary": "Chương trình thực tập 3 tháng dành cho sinh viên năm 3–4.",
+      "responsibilities": [
+        "Viết script ETL đơn giản",
+        "Kiểm thử chất lượng dữ liệu",
+        "Tham gia buổi review code"
+      ]
+    },
+    {
+      "title": "Frontend Developer (ReactJS)",
+      "company": "Sông Hàn Software",
+      "field": "Frontend",
+      "level": "Junior",
+      "bucket": "1",
+      "expMin": 1,
+      "expMax": 2,
+      "expText": "1–2 năm",
+      "city": "Đà Nẵng",
+      "district": "Hải Châu",
+      "workMode": "Tại văn phòng",
+      "salary": [12, 18],
+      "ref": [15, 13],
+      "postedAt": "2026-11-26T01:00:00+07:00",
+      "skillReqs": [
+        ["ReactJS", 92],
+        ["TypeScript", 85],
+        ["HTML/CSS", 75],
+        ["Git", 60],
+        ["Jest", 50]
+      ],
+      "benefits": ["Thưởng tháng 13", "Khám sức khỏe định kỳ", "Du lịch hằng năm"],
+      "summary": "Phát triển giao diện web cho khách hàng Nhật Bản trong nhóm sản phẩm thương mại điện tử.",
+      "responsibilities": [
+        "Chuyển thiết kế Figma thành giao diện React",
+        "Viết kiểm thử cho thành phần giao diện",
+        "Phối hợp với backend thống nhất API"
+      ]
+    }
+  ]
+}

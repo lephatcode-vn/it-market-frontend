@@ -8,7 +8,7 @@ Trạng thái: ⬜ Chưa làm · 🟨 Đang làm · ✅ Xong · ⛔ Bị chặn
 | GĐ | Việc | Model | Trạng thái | Bắt đầu | Xong | Ghi chú |
 |---|---|---|---|---|---|---|
 | 0 | Khởi tạo repo, design/, Vitest + Playwright, cấu hình Git | Sonnet | ✅ | 11/12/2026 | 11/12/2026 | Commit cục bộ, chưa push (chờ link repo) |
-| 1 | Dữ liệu tạo sinh + unit test dữ liệu | Opus | ⬜ | | | |
+| 1 | Dữ liệu tạo sinh + unit test dữ liệu | Opus | ✅ | 11/12/2026 | 11/12/2026 | validate 173/173, 13 unit test xanh |
 | 2 | Nền móng bản thuần | Sonnet | ⬜ | | | |
 | 3a | Trang Việc làm + ngăn chi tiết | Sonnet | ⬜ | | | |
 | 3b | Trang Phân tích + map/ | Sonnet | ⬜ | | | |

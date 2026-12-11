@@ -4,11 +4,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "data": "echo \"data: chưa có data-gen\"",
+    "data": "node data-gen/generate.mjs && node data-gen/aggregate.mjs && node data-gen/validate.mjs",
     "sync": "echo \"sync: chưa cấu hình\"",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "data:csv": "node data-gen/export-csv.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",

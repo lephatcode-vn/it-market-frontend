@@ -1,0 +1,96 @@
+{
+  "label": "BÀI MẪU",
+  "articles": [
+    {
+      "id": "mau-1",
+      "topic": "LLM",
+      "source": "[Tòa soạn A]",
+      "ageHours": 2,
+      "readMinutes": 5,
+      "gradient": ["#1F5FCC", "#5CE1E6"],
+      "title": "Mô hình ngôn ngữ nhỏ chạy ngay trên điện thoại đang thay đổi cách làm sản phẩm",
+      "description": "Các mô hình vài tỉ tham số giờ đủ nhanh để chạy không cần máy chủ, mở ra hướng ứng dụng mới cho doanh nghiệp vừa và nhỏ.",
+      "content": "Đoạn trích nội dung do API trả về sẽ hiển thị ở đây. Phần lớn API tin tức miễn phí chỉ trả về vài trăm ký tự đầu tiên, vì vậy khung đọc làm mờ dần ở cuối và dẫn người đọc sang trang gốc để đọc toàn văn.",
+      "url": null,
+      "image": null
+    },
+    {
+      "id": "mau-2",
+      "topic": "VIỆC LÀM",
+      "source": "[Tòa soạn B]",
+      "ageHours": 5,
+      "readMinutes": 6,
+      "gradient": ["#0B3A82", "#4C8DFF"],
+      "title": "Kỹ sư AI: 5 kỹ năng được nhà tuyển dụng nhắc đến nhiều nhất",
+      "description": "Python, kinh nghiệm triển khai mô hình và hiểu biết về dữ liệu tiếp tục dẫn đầu danh sách yêu cầu.",
+      "content": "Đoạn trích nội dung bài thứ hai (bài mẫu cho bản thiết kế; khi chạy thật được thay bằng dữ liệu từ API).",
+      "url": null,
+      "image": null
+    },
+    {
+      "id": "mau-3",
+      "topic": "CHÍNH SÁCH",
+      "source": "[Tòa soạn C]",
+      "ageHours": 26,
+      "readMinutes": 7,
+      "gradient": ["#123A6E", "#8DB8FF"],
+      "title": "Khung quản lý AI: những điểm lập trình viên cần nắm",
+      "description": "Tóm tắt các nguyên tắc về minh bạch dữ liệu và trách nhiệm khi đưa AI vào sản phẩm.",
+      "content": "Đoạn trích nội dung bài thứ ba (bài mẫu).",
+      "url": null,
+      "image": null
+    },
+    {
+      "id": "mau-4",
+      "topic": "CÔNG CỤ",
+      "source": "[Tòa soạn D]",
+      "ageHours": 30,
+      "readMinutes": 4,
+      "gradient": ["#0E4D6E", "#5CE1E6"],
+      "title": "Trợ lý lập trình AI: dùng sao cho đúng khi còn là sinh viên",
+      "description": "Gợi ý cách dùng công cụ AI để học nhanh hơn mà vẫn hiểu từng dòng code mình viết.",
+      "content": "Đoạn trích nội dung bài thứ tư (bài mẫu).",
+      "url": null,
+      "image": null
+    },
+    {
+      "id": "mau-5",
+      "topic": "NGHIÊN CỨU",
+      "source": "[Tòa soạn E]",
+      "ageHours": 50,
+      "readMinutes": 9,
+      "gradient": ["#1A3560", "#4C8DFF"],
+      "title": "Từ RAG đến agent: các hướng nghiên cứu nổi bật trong năm",
+      "description": "Điểm lại những thay đổi lớn trong cách xây dựng hệ thống hỏi đáp trên tài liệu.",
+      "content": "Đoạn trích nội dung bài thứ năm (bài mẫu).",
+      "url": null,
+      "image": null
+    },
+    {
+      "id": "mau-6",
+      "topic": "LLM",
+      "source": "[Tòa soạn F]",
+      "ageHours": 74,
+      "readMinutes": 5,
+      "gradient": ["#2A4C8C", "#8DB8FF"],
+      "title": "Chi phí thật khi đưa mô hình ngôn ngữ vào sản phẩm",
+      "description": "Bóc tách chi phí suy luận, lưu trữ vector và giám sát chất lượng.",
+      "content": "Đoạn trích nội dung bài thứ sáu (bài mẫu).",
+      "url": null,
+      "image": null
+    },
+    {
+      "id": "mau-7",
+      "topic": "VIỆC LÀM",
+      "source": "[Tòa soạn G]",
+      "ageHours": 98,
+      "readMinutes": 6,
+      "gradient": ["#0B3A82", "#5CE1E6"],
+      "title": "Thị trường tuyển dụng dữ liệu cuối năm: nhu cầu dịch chuyển về đâu?",
+      "description": "Nhu cầu tuyển dụng nghiêng dần về các vị trí kết hợp dữ liệu và AI.",
+      "content": "Đoạn trích nội dung bài thứ bảy (bài mẫu).",
+      "url": null,
+      "image": null
+    }
+  ]
+}

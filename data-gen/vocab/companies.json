@@ -1,0 +1,407 @@
+[
+  {
+    "name": "Mekong Data Lab",
+    "industry": "Dữ liệu & phân tích",
+    "size": "120–250",
+    "city": "TP.HCM",
+    "district": "Quận 1",
+    "color": "#4C8DFF",
+    "about": "Công ty tư vấn và xây dựng giải pháp dữ liệu cho bán lẻ, logistics."
+  },
+  {
+    "name": "Hạ Long AI",
+    "industry": "Trí tuệ nhân tạo",
+    "size": "50–120",
+    "city": "Hà Nội",
+    "district": "Cầu Giấy",
+    "color": "#5CE1E6",
+    "about": "Startup AI phát triển trợ lý ngôn ngữ cho thị trường Việt Nam."
+  },
+  {
+    "name": "Lotus Fintech",
+    "industry": "Tài chính số",
+    "size": "250–500",
+    "city": "TP.HCM",
+    "district": "Quận 7",
+    "color": "#8DB8FF",
+    "about": "Công ty công nghệ tài chính cung cấp ví điện tử và thanh toán."
+  },
+  {
+    "name": "BlueReef Analytics",
+    "industry": "Dữ liệu & phân tích",
+    "size": "50–120",
+    "city": "Đà Nẵng",
+    "district": "Hải Châu",
+    "color": "#3A6BC0",
+    "about": "Công ty dịch vụ dữ liệu cho thương mại điện tử khu vực."
+  },
+  {
+    "name": "NovaCloud Việt Nam",
+    "industry": "Điện toán đám mây",
+    "size": "500+",
+    "city": "Hà Nội",
+    "district": "Nam Từ Liêm",
+    "color": "#4C8DFF",
+    "about": "Nhà cung cấp hạ tầng đám mây trong nước."
+  },
+  {
+    "name": "Saigon Commerce Tech",
+    "industry": "Thương mại điện tử",
+    "size": "250–500",
+    "city": "TP.HCM",
+    "district": "Thủ Đức",
+    "color": "#5CE1E6",
+    "about": "Sàn thương mại điện tử nội địa tập trung vào ngành hàng công nghệ."
+  },
+  {
+    "name": "Sông Hàn Software",
+    "industry": "Gia công phần mềm",
+    "size": "250–500",
+    "city": "Đà Nẵng",
+    "district": "Hải Châu",
+    "color": "#8DB8FF",
+    "about": "Công ty gia công phần mềm cho khách hàng Nhật Bản và châu Âu."
+  },
+  {
+    "name": "Bến Nghé Pay",
+    "industry": "Tài chính số",
+    "size": "120–250",
+    "city": "Hà Nội",
+    "district": "Hoàn Kiếm",
+    "color": "#3A6BC0",
+    "about": "Cổng thanh toán cho doanh nghiệp vừa và nhỏ."
+  },
+  {
+    "name": "Thăng Long Credit Tech",
+    "industry": "Tài chính số",
+    "size": "250–500",
+    "city": "Hà Nội",
+    "district": "Ba Đình",
+    "color": "#4C8DFF",
+    "about": "Nền tảng chấm điểm tín dụng và cho vay số."
+  },
+  {
+    "name": "Hồ Tây Digital Bank",
+    "industry": "Tài chính số",
+    "size": "500+",
+    "city": "Hà Nội",
+    "district": "Đống Đa",
+    "color": "#5CE1E6",
+    "about": "Khối công nghệ của một ngân hàng số hư cấu."
+  },
+  {
+    "name": "Trúc Bạch Invest Tech",
+    "industry": "Tài chính số",
+    "size": "50–120",
+    "city": "Hà Nội",
+    "district": "Cầu Giấy",
+    "color": "#8DB8FF",
+    "about": "Ứng dụng đầu tư chứng khoán cho nhà đầu tư cá nhân."
+  },
+  {
+    "name": "Văn Miếu AI Research",
+    "industry": "Trí tuệ nhân tạo",
+    "size": "50–120",
+    "city": "Hà Nội",
+    "district": "Đống Đa",
+    "color": "#3A6BC0",
+    "about": "Phòng nghiên cứu xử lý ngôn ngữ và thị giác máy tính."
+  },
+  {
+    "name": "Cầu Giấy Vision",
+    "industry": "Trí tuệ nhân tạo",
+    "size": "120–250",
+    "city": "Hà Nội",
+    "district": "Cầu Giấy",
+    "color": "#4C8DFF",
+    "about": "Giải pháp nhận diện hình ảnh cho bán lẻ và giao thông."
+  },
+  {
+    "name": "Ngọc Hà Robotics",
+    "industry": "Trí tuệ nhân tạo",
+    "size": "50–120",
+    "city": "Hà Nội",
+    "district": "Ba Đình",
+    "color": "#5CE1E6",
+    "about": "Robot tự hành và tự động hóa kho bãi."
+  },
+  {
+    "name": "Tràng An Software",
+    "industry": "Gia công phần mềm",
+    "size": "250–500",
+    "city": "Hà Nội",
+    "district": "Thanh Xuân",
+    "color": "#8DB8FF",
+    "about": "Gia công phần mềm quản trị cho khách hàng Hàn Quốc."
+  },
+  {
+    "name": "Long Biên Telecom Tech",
+    "industry": "Viễn thông",
+    "size": "500+",
+    "city": "Hà Nội",
+    "district": "Long Biên",
+    "color": "#3A6BC0",
+    "about": "Khối kỹ thuật phát triển nền tảng viễn thông và IoT."
+  },
+  {
+    "name": "Hà Thành Outsource",
+    "industry": "Gia công phần mềm",
+    "size": "500+",
+    "city": "Hà Nội",
+    "district": "Nam Từ Liêm",
+    "color": "#4C8DFF",
+    "about": "Đơn vị gia công phần mềm cho thị trường Mỹ và Úc."
+  },
+  {
+    "name": "Hoàng Liên Games",
+    "industry": "Trò chơi",
+    "size": "120–250",
+    "city": "Hà Nội",
+    "district": "Hai Bà Trưng",
+    "color": "#5CE1E6",
+    "about": "Studio phát triển trò chơi di động."
+  },
+  {
+    "name": "Phố Hiến EduTech",
+    "industry": "Giáo dục số",
+    "size": "50–120",
+    "city": "Hà Nội",
+    "district": "Thanh Xuân",
+    "color": "#8DB8FF",
+    "about": "Nền tảng học trực tuyến cho học sinh phổ thông."
+  },
+  {
+    "name": "Sài Gòn Logistics Tech",
+    "industry": "Logistics",
+    "size": "250–500",
+    "city": "TP.HCM",
+    "district": "Tân Bình",
+    "color": "#3A6BC0",
+    "about": "Nền tảng điều phối giao hàng chặng cuối."
+  },
+  {
+    "name": "Nhà Rồng Data",
+    "industry": "Dữ liệu & phân tích",
+    "size": "50–120",
+    "city": "TP.HCM",
+    "district": "Quận 3",
+    "color": "#4C8DFF",
+    "about": "Dịch vụ kho dữ liệu và báo cáo cho doanh nghiệp bán lẻ."
+  },
+  {
+    "name": "Cửu Long Analytics",
+    "industry": "Dữ liệu & phân tích",
+    "size": "120–250",
+    "city": "TP.HCM",
+    "district": "Bình Thạnh",
+    "color": "#5CE1E6",
+    "about": "Phân tích dữ liệu khách hàng cho chuỗi bán lẻ."
+  },
+  {
+    "name": "Bạch Đằng Cloud",
+    "industry": "Điện toán đám mây",
+    "size": "250–500",
+    "city": "TP.HCM",
+    "district": "Quận 1",
+    "color": "#8DB8FF",
+    "about": "Dịch vụ đám mây và trung tâm dữ liệu."
+  },
+  {
+    "name": "Phú Mỹ Commerce",
+    "industry": "Thương mại điện tử",
+    "size": "500+",
+    "city": "TP.HCM",
+    "district": "Quận 7",
+    "color": "#3A6BC0",
+    "about": "Sàn thương mại điện tử đa ngành hàng."
+  },
+  {
+    "name": "Gia Định Retail Tech",
+    "industry": "Thương mại điện tử",
+    "size": "250–500",
+    "city": "TP.HCM",
+    "district": "Bình Thạnh",
+    "color": "#4C8DFF",
+    "about": "Hệ thống bán hàng đa kênh cho chuỗi cửa hàng."
+  },
+  {
+    "name": "Thảo Điền Software",
+    "industry": "Gia công phần mềm",
+    "size": "120–250",
+    "city": "TP.HCM",
+    "district": "Thủ Đức",
+    "color": "#5CE1E6",
+    "about": "Gia công phần mềm ERP cho khách hàng Singapore và Úc."
+  },
+  {
+    "name": "Chợ Lớn Pay",
+    "industry": "Tài chính số",
+    "size": "120–250",
+    "city": "TP.HCM",
+    "district": "Quận 10",
+    "color": "#8DB8FF",
+    "about": "Ví điện tử cho tiểu thương."
+  },
+  {
+    "name": "Tân Định Health",
+    "industry": "Y tế số",
+    "size": "50–120",
+    "city": "TP.HCM",
+    "district": "Quận 3",
+    "color": "#3A6BC0",
+    "about": "Ứng dụng đặt lịch khám và hồ sơ sức khỏe."
+  },
+  {
+    "name": "Bình Tây Logistics",
+    "industry": "Logistics",
+    "size": "120–250",
+    "city": "TP.HCM",
+    "district": "Gò Vấp",
+    "color": "#4C8DFF",
+    "about": "Quản lý kho và vận tải cho doanh nghiệp xuất nhập khẩu."
+  },
+  {
+    "name": "Đông Du Games",
+    "industry": "Trò chơi",
+    "size": "120–250",
+    "city": "TP.HCM",
+    "district": "Phú Nhuận",
+    "color": "#5CE1E6",
+    "about": "Studio trò chơi trên nền tảng web và di động."
+  },
+  {
+    "name": "Hàm Nghi Systems",
+    "industry": "Phần mềm doanh nghiệp",
+    "size": "500+",
+    "city": "TP.HCM",
+    "district": "Quận 1",
+    "color": "#8DB8FF",
+    "about": "Hệ thống lõi cho doanh nghiệp bảo hiểm."
+  },
+  {
+    "name": "Sao Mai Outsourcing",
+    "industry": "Gia công phần mềm",
+    "size": "500+",
+    "city": "TP.HCM",
+    "district": "Tân Bình",
+    "color": "#3A6BC0",
+    "about": "Gia công phần mềm và kiểm thử cho khách hàng quốc tế."
+  },
+  {
+    "name": "Thủ Thiêm AI",
+    "industry": "Trí tuệ nhân tạo",
+    "size": "50–120",
+    "city": "TP.HCM",
+    "district": "Thủ Đức",
+    "color": "#4C8DFF",
+    "about": "Chatbot chăm sóc khách hàng cho doanh nghiệp."
+  },
+  {
+    "name": "Rạch Giá EduTech",
+    "industry": "Giáo dục số",
+    "size": "50–120",
+    "city": "TP.HCM",
+    "district": "Quận 10",
+    "color": "#5CE1E6",
+    "about": "Nền tảng luyện thi và học ngoại ngữ."
+  },
+  {
+    "name": "Vạn Kiếp Media",
+    "industry": "Truyền thông số",
+    "size": "120–250",
+    "city": "TP.HCM",
+    "district": "Phú Nhuận",
+    "color": "#8DB8FF",
+    "about": "Nền tảng nội dung số và quảng cáo trực tuyến."
+  },
+  {
+    "name": "Hải Vân Outsourcing",
+    "industry": "Gia công phần mềm",
+    "size": "250–500",
+    "city": "Đà Nẵng",
+    "district": "Sơn Trà",
+    "color": "#3A6BC0",
+    "about": "Trung tâm phát triển phần mềm cho khách hàng Nhật Bản."
+  },
+  {
+    "name": "Mỹ Khê Studio",
+    "industry": "Phần mềm doanh nghiệp",
+    "size": "120–250",
+    "city": "Đà Nẵng",
+    "district": "Ngũ Hành Sơn",
+    "color": "#4C8DFF",
+    "about": "Thiết kế và phát triển ứng dụng web cho doanh nghiệp châu Âu."
+  },
+  {
+    "name": "Sơn Trà Solutions",
+    "industry": "Thương mại điện tử",
+    "size": "120–250",
+    "city": "Đà Nẵng",
+    "district": "Thanh Khê",
+    "color": "#5CE1E6",
+    "about": "Đội ngũ phát triển giao diện và ứng dụng mua sắm trên di động."
+  },
+  {
+    "name": "Bà Nà Travel Tech",
+    "industry": "Du lịch số",
+    "size": "50–120",
+    "city": "Đà Nẵng",
+    "district": "Hải Châu",
+    "color": "#8DB8FF",
+    "about": "Nền tảng đặt phòng và tour du lịch miền Trung."
+  },
+  {
+    "name": "Ngũ Hành Games",
+    "industry": "Trò chơi",
+    "size": "50–120",
+    "city": "Đà Nẵng",
+    "district": "Liên Chiểu",
+    "color": "#3A6BC0",
+    "about": "Studio trò chơi giải đố trên di động."
+  },
+  {
+    "name": "Đồ Sơn Port Tech",
+    "industry": "Logistics",
+    "size": "120–250",
+    "city": "Khác",
+    "district": "Hải Phòng",
+    "color": "#4C8DFF",
+    "about": "Phần mềm quản lý cảng và chuỗi cung ứng."
+  },
+  {
+    "name": "Ninh Kiều Agritech",
+    "industry": "Nông nghiệp số",
+    "size": "50–120",
+    "city": "Khác",
+    "district": "Cần Thơ",
+    "color": "#5CE1E6",
+    "about": "Giải pháp dữ liệu cho nông nghiệp đồng bằng."
+  },
+  {
+    "name": "Thủ Dầu Một Factory Tech",
+    "industry": "Phần mềm doanh nghiệp",
+    "size": "250–500",
+    "city": "Khác",
+    "district": "Bình Dương",
+    "color": "#8DB8FF",
+    "about": "Hệ thống quản lý sản xuất cho khu công nghiệp."
+  },
+  {
+    "name": "Hương Giang Software",
+    "industry": "Gia công phần mềm",
+    "size": "120–250",
+    "city": "Khác",
+    "district": "Huế",
+    "color": "#3A6BC0",
+    "about": "Gia công phần mềm và chuyển đổi số cho doanh nghiệp vừa."
+  },
+  {
+    "name": "Quy Nhơn Data Valley",
+    "industry": "Dữ liệu & phân tích",
+    "size": "50–120",
+    "city": "Khác",
+    "district": "Quy Nhơn",
+    "color": "#4C8DFF",
+    "about": "Trung tâm dữ liệu và gán nhãn dữ liệu."
+  }
+]
