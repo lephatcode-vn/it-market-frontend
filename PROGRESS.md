@@ -16,8 +16,8 @@ Trạng thái: ⬜ Chưa làm · 🟨 Đang làm · ✅ Xong · ⛔ Bị chặn
 | 4 | E2E 3 trình duyệt + Lighthouse bản thuần | Sonnet | ✅ | 11/12/2026 | 11/12/2026 | 26/26 E2E (Chromium, WebKit); Firefox không khởi chạy được trên máy này |
 | 4.5 | Rà soát bản thuần | Opus | ✅ | 11/12/2026 | 11/12/2026 | Xem REVIEW.md |
 | 5 | Bản Vue | Opus | ✅ | 11/12/2026 | 11/12/2026 | E2E 26/26 trên bản Vue, ảnh trùng bản thuần |
-| 6 | README, dọn code, tag v1.0, push | Sonnet | ⬜ | | | |
-| 7 | Deploy 2 project Vercel + Lighthouse | Sonnet | ⬜ | | | |
+| 6 | README, dọn code, tag v1.0, push | Sonnet | ✅ | 11/12/2026 | 11/12/2026 | Tag v1.0 cục bộ, chưa push (chưa có remote) |
+| 7 | Deploy 2 project Vercel + Lighthouse | Sonnet | ⏭ | | | Bỏ qua theo yêu cầu; đã đo Lighthouse cục bộ |
 
 ## Tiêu chí "Xong khi" từng giai đoạn
 
@@ -156,3 +156,9 @@ Kết luận: đủ điều kiện chạy GĐ 0. Chỉ cần link repo GitHub (p
 - `scripts/serve.mjs` tìm `api/news.js` ở thư mục cha khi phục vụ `vue/dist`, giống cách Vercel chạy hàm trong `vue/api`.
 - Kiểm tra: cùng bộ E2E chạy cho bản Vue (`E2E_TARGET=vue`): 26/26 trên Chromium và WebKit. `npm run compare` chụp 7 màn × 2 theme × 2 khổ ở cả hai bản và so từng điểm ảnh: 26/28 cặp trùng 100%, 2 cặp (bottom sheet 390px) lệch 0,08% do thanh cuộn trong ngăn, nội dung chữ giống hệt.
 - Lighthouse mobile bản Vue (trung vị 3 lần, cục bộ): Trang chủ 92/100/100/100, Việc làm 90/100/100/100, Phân tích 91/100/100/100, Tin AI 91/95/100/100.
+
+## Ghi chú GĐ 6
+- README: mô tả hai bản, ảnh chụp trong `docs/screens/`, cách chạy, giải thích dữ liệu tạo sinh, kiểm thử, kết quả Lighthouse, cấu trúc, cách deploy.
+- `vue/vercel.json` ghi rõ framework Vite, build `npm run build`, output `dist`.
+- Tag `v1.0` tạo cục bộ. Chưa push vì repo chưa có remote và phiên này chỉ làm cục bộ. Khi có repo GitHub: `git remote add origin <url>`, `git push -u origin main`, `git push origin v1.0`.
+- GĐ 7 (deploy Vercel) bỏ qua theo yêu cầu. Khi deploy: 2 project, Root Directory `vanilla` và `vue`, thêm `GNEWS_API_KEY`, rồi đo lại Lighthouse trên 2 link.
