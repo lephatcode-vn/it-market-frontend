@@ -425,6 +425,7 @@
 }
 
 .drawer__top {
+  flex: none;
   padding: 22px 24px 18px;
   background: var(--drawer-top);
   display: flex;
@@ -519,6 +520,7 @@
   border-radius: 14px;
   overflow-x: auto;
   scrollbar-width: none;
+  flex: none;
 }
 
 .drawer__tabs::-webkit-scrollbar {
@@ -678,6 +680,7 @@
 }
 
 .drawer__foot {
+  flex: none;
   margin-top: auto;
   padding: 16px 24px 22px;
   border-top: 1px solid var(--line);
