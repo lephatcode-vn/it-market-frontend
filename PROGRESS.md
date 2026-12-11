@@ -11,7 +11,7 @@ Trạng thái: ⬜ Chưa làm · 🟨 Đang làm · ✅ Xong · ⛔ Bị chặn
 | 1 | Dữ liệu tạo sinh + unit test dữ liệu | Opus | ✅ | 11/12/2026 | 11/12/2026 | validate 173/173, 13 unit test xanh |
 | 2 | Nền móng bản thuần | Sonnet | ✅ | 11/12/2026 | 11/12/2026 | Token, font tự host, fetcher (8 test), theme, toast, trạng thái, 404, icon/OG |
 | 3a | Trang Việc làm + ngăn chi tiết | Sonnet | ✅ | 11/12/2026 | 11/12/2026 | Lọc, tìm bỏ dấu, URL state, drawer 4 tab, 14 test mới |
-| 3b | Trang Phân tích + map/ | Sonnet | ⬜ | | | |
+| 3b | Trang Phân tích + map/ | Sonnet | ✅ | 11/12/2026 | 11/12/2026 | Biểu đồ lương 6 lĩnh vực, top 8 kỹ năng, bản đồ Leaflet, 7 test chart-math |
 | 3c | Trang chủ + Tin AI + api/news.js | Sonnet | ⬜ | | | |
 | 4 | E2E 3 trình duyệt + Lighthouse bản thuần | Sonnet | ⬜ | | | |
 | 4.5 | Rà soát bản thuần | Opus | ⬜ | | | |
@@ -117,3 +117,11 @@ Kết luận: đủ điều kiện chạy GĐ 0. Chỉ cần link repo GitHub (p
 - "Thị trường" là trung vị điểm giữa lương của cùng lĩnh vực và cấp bậc; thêm câu "Thấp hơn trung vị…" khi tin thấp hơn. "Đang tuyển thêm N vị trí" lấy số tin đang mở của công ty.
 - Nút "Ứng tuyển tại trang gốc" hiện thông báo dữ liệu minh họa vì tin là hư cấu. Nút lưu tin lưu vào localStorage và hiện toast "Đã lưu tin".
 - Chip lọc cao 44px (thiết kế 40px) để đạt vùng bấm tối thiểu.
+
+## Ghi chú GĐ 3b
+- Nền bản đồ dùng ô gạch OpenStreetMap chuẩn (có ghi nguồn). Carto basemaps nay đòi API key nên không dùng. Chế độ tối đảo màu ô gạch bằng CSS filter.
+- Mỗi quận là một vòng tròn bán kính theo căn bậc hai số tin; màu TP.HCM `--pr`, Hà Nội `--pr2`, Đà Nẵng `--ac`, nơi khác `--mu`. Nhãn thành phố ẩn khi khung dưới 760px.
+- Trang cha gửi theme bằng `postMessage` với origin của chính site; trang `map/` kiểm tra `event.origin`. Lăn chuột không phóng to bản đồ để không kẹt cuộn trang.
+- Thang trục lương là max(70, làm tròn lên bội 10 của p75 lớn nhất), nên AI / ML không tràn khung.
+- Ba nút ① ② ③ đổi trạng thái theo mục đang xem khi cuộn. Khung giữ chỗ và dòng chú thích "Khung nhúng bản đồ…" trong thiết kế được thay bằng bản đồ thật.
+- `sync` chép thêm `shared/lib` vào `vue/public/lib` để trang `map/` dùng chung fetcher và chart-math ở cả hai bản.
