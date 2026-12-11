@@ -13,6 +13,7 @@ Phạm vi: toàn bộ `vanilla/` và `shared/`, đối chiếu `design/screens` 
 - LCP trang Việc làm chờ JS và dữ liệu 566 KB. Số tin và giờ cập nhật nay được điền sẵn từ `data/meta.json` khi dựng trang; JS vẫn ghi đè bằng giá trị đọc lúc chạy.
 - Tiêu đề VIỆC LÀM xuống dòng khi font dự phòng rộng hơn rồi nhảy lại khi font về (CLS 0.078). Đã giữ trên một dòng.
 - Tài nguyên chặn hiển thị: 4 file CSS. Đã nhúng thẳng vào trang và thêm `modulepreload` cho toàn bộ chuỗi module.
+- Tin AI ở khổ dưới 760px: khung đọc cao cố định 600px nên khi tin Hacker News có tiêu đề dài (4–5 dòng), nút "Đọc bài gốc" và dòng số trang đè lên tiêu đề. Khung đọc nay cao tối thiểu 600px và giãn theo tiêu đề, phần tóm tắt luôn giữ 140px dưới chân thẻ như thiết kế. Áp dụng cho cả bản thuần và bản Vue qua CSS dùng chung.
 - Code chưa qua Prettier. Đã định dạng toàn bộ JS, CSS, test và script; thêm `.prettierignore` cho bản chép và trang HTML.
 
 ### Nhỏ

@@ -355,8 +355,12 @@
 
 @media (max-width: 760px) {
   .reader {
-    height: 600px;
+    height: auto;
+    min-height: 600px;
     border-radius: 22px;
+  }
+  .reader__text {
+    flex: 1 0 140px;
   }
   .reader__title {
     font-size: 24px;
