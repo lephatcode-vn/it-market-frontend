@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>ITMarket – Tin AI</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800&amp;family=Be+Vietnam+Pro:wght@400;500;600;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.dotw{background-image:radial-gradient(circle,var(--dot) var(--dr1),transparent var(--dr2));background-size:5px 5px;-webkit-background-clip:text;background-clip:text;color:transparent;filter:var(--dotf)}
+.nl{transition:background .15s}.nl:hover{background:var(--s2);color:var(--tx)!important}
+.it{transition:transform .15s,border-color .15s}.it:hover{transform:translateX(-3px);border-color:var(--pr)!important}
+.pbtn{transition:transform .12s,filter .15s}.pbtn:hover{filter:brightness(1.08)}.pbtn:active{transform:scale(.97)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.mtab{display:none}.sm{display:none}.grab{display:none}.scrim{display:none}
+@media (max-width:760px){
+.dnav,.hide-sm{display:none!important}.mtab{display:flex!important}
+.wrap{padding-left:18px!important;padding-right:18px!important}
+.lg{display:none!important}.sm{display:inline!important}
+.sec{padding:20px!important;border-radius:22px!important}
+.maplab{display:none!important}
+.drawer{position:fixed!important;left:0;right:0;bottom:0;max-width:none!important;max-height:88vh;border-radius:24px 24px 0 0!important;z-index:40;overflow-y:auto}
+.grab{display:block!important}.scrim{display:block!important}
+.reader{height:600px!important;border-radius:22px!important}.alist{height:auto!important;max-width:none!important}
+.rtitle{font-size:24px!important}.rpad{padding-left:20px!important;padding-right:20px!important}
+}
+</style>
+</helmet>
+<div style="{{root}}">
+<header class="wrap" style="max-width:1360px;margin:0 auto;padding:18px 32px;display:flex;align-items:center;gap:24px;flex-wrap:wrap">
+<a href="O_TrangChu.dc.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tx)"><span style="width:38px;height:38px;border-radius:12px;background:var(--pr);display:grid;place-items:center;font:800 16px 'Lexend';color:var(--onpr)">IT</span><span style="font:700 22px 'Lexend'">ITMarket</span></a>
+<nav class="dnav" aria-label="Điều hướng chính" style="display:flex;gap:4px;flex-wrap:wrap;background:var(--s1);border:1px solid var(--line);border-radius:999px;padding:5px;font-weight:600;font-size:15px">
+<a href="O_TrangChu.dc.html" class="nl" style="padding:9px 16px;border-radius:999px;text-decoration:none;color:var(--mu)">Trang chủ</a>
+<a href="O_ViecLam.dc.html" class="nl" style="padding:9px 16px;border-radius:999px;text-decoration:none;color:var(--mu)">Việc làm</a>
+<a href="O_PhanTich.dc.html" class="nl" style="padding:9px 16px;border-radius:999px;text-decoration:none;color:var(--mu)">Phân tích</a>
+<a href="#" aria-current="page" style="padding:9px 16px;border-radius:999px;background:var(--s3);color:var(--tx);text-decoration:none">Tin AI</a></nav>
+<span class="dotw" style="margin-left:auto;font:900 40px/1 'Be Vietnam Pro';letter-spacing:-1px">TIN AI</span>
+<button type="button" onClick="{{toggle}}" aria-label="{{toggleLabel}}" style="width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--s1);color:var(--tx);display:grid;place-items:center;cursor:pointer">
+<sc-if value="{{isDark}}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></sc-if>
+<sc-if value="{{isLight}}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></sc-if></button>
+</header>
+
+<main class="wrap" style="max-width:1360px;margin:0 auto;padding:6px 32px 40px;display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
+<article class="reader" aria-live="polite" style="flex:999 1 640px;min-width:0;height:860px;background:var(--s1);border:1px solid var(--line);border-radius:26px;box-shadow:0 24px 60px var(--sh);overflow:hidden;display:flex;flex-direction:column">
+<div style="{{cur.hero}}">
+<span style="position:absolute;left:20px;top:20px;display:flex;gap:8px"><span style="background:var(--pr);color:var(--onpr);border-radius:999px;padding:6px 12px;font:700 12px 'JetBrains Mono';letter-spacing:1px">ĐANG ĐỌC · {{cur.topic}}</span><span style="background:rgba(6,18,38,.55);backdrop-filter:blur(8px);color:#fff;border-radius:999px;padding:6px 12px;font:700 12px 'JetBrains Mono'">BÀI MẪU</span></span>
+<span style="position:absolute;right:20px;bottom:16px;color:#fff;font-size:12px;opacity:.85">Ảnh đại diện bài viết (image từ API)</span></div>
+<div class="rpad" style="padding:26px 34px 0;flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;position:relative">
+<div style="display:flex;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mu)"><b style="color:var(--pr2)">{{cur.source}}</b><span>·</span><span>{{cur.time}}</span><span>·</span><span>{{cur.read}} phút đọc</span></div>
+<h1 class="rtitle" style="margin:0;font:700 36px/1.2 'Lexend';letter-spacing:-.6px">{{cur.title}}</h1>
+<div style="flex:1;min-height:0;overflow:hidden;font-size:18px;line-height:1.75;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 92%);mask-image:linear-gradient(180deg,#000 30%,transparent 92%)">
+<p style="margin:0 0 14px;font-weight:600">{{cur.desc}}</p>
+<p style="margin:0 0 14px;color:var(--mu)">{{cur.body}}</p>
+<p style="margin:0;color:var(--mu)">ITMarket chỉ hiển thị tiêu đề, mô tả và đoạn trích do API cung cấp. Toàn văn bài viết thuộc về tòa soạn gốc.</p></div>
+<div class="rpad" style="position:absolute;left:0;right:0;bottom:0;padding:20px 34px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+<a href="#" class="pbtn" style="background:var(--pr);color:var(--onpr);border-radius:999px;padding:13px 22px;font-weight:700;text-decoration:none;box-shadow:0 8px 22px var(--glow)">Đọc bài gốc ↗</a>
+<div style="display:flex;gap:10px;align-items:center"><span style="font:600 13px 'JetBrains Mono';color:var(--mu)">{{posLabel}}</span>
+<button type="button" onClick="{{prev}}" aria-label="Bài trước" style="width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--s2);color:var(--tx);font-size:18px;cursor:pointer">←</button>
+<button type="button" onClick="{{next}}" aria-label="Bài sau" style="width:48px;height:48px;border-radius:50%;border:0;background:var(--pr);color:var(--onpr);font-size:18px;cursor:pointer">→</button></div></div>
+</div></article>
+
+<aside class="alist" aria-label="Danh sách bài viết" style="flex:1 1 340px;max-width:440px;height:860px;display:flex;flex-direction:column;gap:14px">
+<div style="background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:0 6px 0 14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="color:var(--mu);flex:none"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<label for="qN" style="position:absolute;left:-9999px">Tìm bài viết</label><input id="qN" placeholder="Tìm trong tin AI…" style="flex:1;min-width:0;background:transparent;border:0;color:var(--tx);font:500 15px 'Be Vietnam Pro';padding:11px 10px;outline:none"></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{topics}}" as="t" hint-placeholder-count="5"><button type="button" aria-pressed="{{t.on}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button></sc-for></div></div>
+<div style="display:flex;flex-direction:column;gap:10px;overflow-y:auto;flex:1;min-height:0;padding:2px 6px 6px 2px">
+<sc-for list="{{list}}" as="a" hint-placeholder-count="7">
+<button type="button" class="it" onClick="{{a.open}}" style="{{a.style}}">
+<span style="{{a.thumb}}"></span>
+<span style="display:flex;flex-direction:column;gap:5px;min-width:0"><span style="font:700 11px 'JetBrains Mono';letter-spacing:1px;color:var(--pr2)">{{a.topic}} · {{a.time}}</span><span style="font:600 15px/1.35 'Lexend'">{{a.title}}</span><span style="font-size:12px;color:var(--mu)">{{a.source}}</span></span>
+</button></sc-for></div>
+<p style="margin:0;font-size:12px;color:var(--mu)">Nguồn: API tin tức bên ngoài · làm mới mỗi 30 phút · lưu tạm trên trình duyệt</p>
+</aside></main>
+<nav class="mtab" aria-label="Điều hướng (di động)" style="position:sticky;bottom:0;z-index:30;gap:4px;background:var(--s1);border-top:1px solid var(--line);padding:8px 10px 12px;box-shadow:0 -8px 24px var(--sh)"><a href="O_TrangChu.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0;border-radius:14px;text-decoration:none;color:var(--mu);font:600 11px 'Be Vietnam Pro'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Trang chủ</a><a href="O_ViecLam.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0;border-radius:14px;text-decoration:none;color:var(--mu);font:600 11px 'Be Vietnam Pro'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>Việc làm</a><a href="O_PhanTich.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0;border-radius:14px;text-decoration:none;color:var(--mu);font:600 11px 'Be Vietnam Pro'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Phân tích</a><a href="#" aria-current="page" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0;border-radius:14px;background:var(--s2);text-decoration:none;color:var(--pr2);font:600 11px 'Be Vietnam Pro'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>Tin AI</a></nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const theme = st.theme ? st.theme : (this.props.theme ?? 'dark');
+    const D = { bg:'#061226', s1:'#0C1D38', s2:'#12284A', s3:'#1A3560', line:'#1F3A66', tx:'#E6EEFB', mu:'#A9BCDB', pr:'#4C8DFF', pr2:'#8DB8FF', onpr:'#04101F', ac:'#5CE1E6', glow:'rgba(76,141,255,.42)', sh:'rgba(0,0,0,.42)', dot:'#EAF2FF', dr1:'44%', dr2:'48%', dotf:'drop-shadow(0 0 10px rgba(76,141,255,.55))' };
+    const L = { bg:'#D4E7F7', s1:'#F8FBFE', s2:'#E7F1FA', s3:'#C9DFF2', line:'#B7D1E9', tx:'#0A2540', mu:'#2F4A68', pr:'#0B57C9', pr2:'#0A4AAE', onpr:'#FFFFFF', ac:'#0F766E', glow:'rgba(11,87,201,.22)', sh:'rgba(10,37,64,.10)', dot:'#0A2540', dr1:'53%', dr2:'57%', dotf:'none' };
+    const t = theme === 'light' ? L : D;
+    const root = Object.entries(t).map(([k, v]) => '--' + k + ':' + v).join(';') + ";font-family:'Be Vietnam Pro',system-ui,sans-serif;color:var(--tx);background:var(--bg);min-height:1000px";
+    const A = [
+      { topic:'LLM', source:'[Tòa soạn A]', time:'2 giờ trước', read:5, g:['#1F5FCC','#5CE1E6'], title:'Mô hình ngôn ngữ nhỏ chạy ngay trên điện thoại đang thay đổi cách làm sản phẩm', desc:'Các mô hình vài tỉ tham số giờ đủ nhanh để chạy không cần máy chủ, mở ra hướng ứng dụng mới cho doanh nghiệp vừa và nhỏ.', body:'Đoạn trích nội dung do API trả về sẽ hiển thị ở đây. Phần lớn API tin tức miễn phí chỉ trả về vài trăm ký tự đầu tiên, vì vậy khung đọc làm mờ dần ở cuối và dẫn người đọc sang trang gốc để đọc toàn văn.' },
+      { topic:'VIỆC LÀM', source:'[Tòa soạn B]', time:'5 giờ trước', read:6, g:['#0B3A82','#4C8DFF'], title:'Kỹ sư AI: 5 kỹ năng được nhà tuyển dụng nhắc đến nhiều nhất', desc:'Python, kinh nghiệm triển khai mô hình và hiểu biết về dữ liệu tiếp tục dẫn đầu danh sách yêu cầu.', body:'Đoạn trích nội dung bài thứ hai (bài mẫu cho bản thiết kế; khi chạy thật được thay bằng dữ liệu từ API).' },
+      { topic:'CHÍNH SÁCH', source:'[Tòa soạn C]', time:'Hôm qua', read:7, g:['#123A6E','#8DB8FF'], title:'Khung quản lý AI: những điểm lập trình viên cần nắm', desc:'Tóm tắt các nguyên tắc về minh bạch dữ liệu và trách nhiệm khi đưa AI vào sản phẩm.', body:'Đoạn trích nội dung bài thứ ba (bài mẫu).' },
+      { topic:'CÔNG CỤ', source:'[Tòa soạn D]', time:'Hôm qua', read:4, g:['#0E4D6E','#5CE1E6'], title:'Trợ lý lập trình AI: dùng sao cho đúng khi còn là sinh viên', desc:'Gợi ý cách dùng công cụ AI để học nhanh hơn mà vẫn hiểu từng dòng code mình viết.', body:'Đoạn trích nội dung bài thứ tư (bài mẫu).' },
+      { topic:'NGHIÊN CỨU', source:'[Tòa soạn E]', time:'2 ngày trước', read:9, g:['#1A3560','#4C8DFF'], title:'Từ RAG đến agent: các hướng nghiên cứu nổi bật trong năm', desc:'Điểm lại những thay đổi lớn trong cách xây dựng hệ thống hỏi đáp trên tài liệu.', body:'Đoạn trích nội dung bài thứ năm (bài mẫu).' },
+      { topic:'LLM', source:'[Tòa soạn F]', time:'3 ngày trước', read:5, g:['#2A4C8C','#8DB8FF'], title:'Chi phí thật khi đưa mô hình ngôn ngữ vào sản phẩm', desc:'Bóc tách chi phí suy luận, lưu trữ vector và giám sát chất lượng.', body:'Đoạn trích nội dung bài thứ sáu (bài mẫu).' },
+      { topic:'VIỆC LÀM', source:'[Tòa soạn G]', time:'4 ngày trước', read:6, g:['#0B3A82','#5CE1E6'], title:'Thị trường tuyển dụng dữ liệu cuối năm: nhu cầu dịch chuyển về đâu?', desc:'Nhu cầu tuyển dụng nghiêng dần về các vị trí kết hợp dữ liệu và AI.', body:'Đoạn trích nội dung bài thứ bảy (bài mẫu).' }
+    ];
+    const tp = st.topic ?? 'Tất cả';
+    const idx = A.map((a, k) => k).filter(k => tp === 'Tất cả' || A[k].topic === tp.toUpperCase());
+    const i = idx.includes(st.i) ? st.i : (idx[0] ?? 0);
+    const g = A[i].g;
+    const cur = { ...A[i], hero: 'position:relative;height:280px;flex:none;background:radial-gradient(circle at 75% 30%,' + g[1] + ',transparent 55%),radial-gradient(circle,rgba(255,255,255,.18) 1.4px,transparent 1.8px) 0 0/9px 9px,linear-gradient(135deg,' + g[0] + ',#061226)' };
+    const list = idx.map(k => ({ ...A[k], open: () => this.setState({ i: k }),
+      style: 'display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:start;text-align:left;font-family:inherit;color:var(--tx);cursor:pointer;padding:12px;border-radius:16px;' + (k===i ? 'background:var(--s2);border:1px solid var(--pr);box-shadow:0 0 0 3px var(--glow)' : 'background:var(--s1);border:1px solid var(--line)'),
+      thumb: 'width:72px;height:72px;border-radius:12px;background:radial-gradient(circle at 70% 30%,' + A[k].g[1] + ',transparent 60%),linear-gradient(135deg,' + A[k].g[0] + ',#061226)' }));
+    const T = ['Tất cả','LLM','Việc làm','Chính sách','Công cụ'];
+    const topics = T.map(x => ({ label: x, on: x===tp ? 'true' : 'false', pick: () => this.setState({ topic: x }),
+      style: 'min-height:38px;padding:0 12px;border-radius:999px;cursor:pointer;font:600 13px \'Be Vietnam Pro\';' + (x===tp ? 'background:var(--pr);color:var(--onpr);border:1px solid var(--pr)' : 'background:transparent;color:var(--tx);border:1px solid var(--line)') }));
+    const pos = idx.indexOf(i);
+    return { root, cur, list, topics, posLabel: (pos + 1) + ' / ' + idx.length,
+      next: () => this.setState({ i: idx[(pos + 1) % idx.length] }), prev: () => this.setState({ i: idx[(pos - 1 + idx.length) % idx.length] }),
+      isDark: theme !== 'light', isLight: theme === 'light', toggleLabel: theme === 'light' ? 'Chuyển sang giao diện tối' : 'Chuyển sang giao diện sáng',
+      toggle: () => this.setState({ theme: theme === 'light' ? 'dark' : 'light' }) };
+  }
+}
+</script>
+</body>
+</html>

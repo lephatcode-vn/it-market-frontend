@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>ITMarket – Design system (Dark + Light)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800&amp;family=Be+Vietnam+Pro:wght@400;500;600;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.dd{background-image:radial-gradient(circle,#EAF2FF 44%,transparent 48%);background-size:7px 7px;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(76,141,255,.55))}
+.dl{background-image:radial-gradient(circle,#0A2540 53%,transparent 57%);background-size:7px 7px;-webkit-background-clip:text;background-clip:text;color:transparent}
+</style>
+</helmet>
+<div style="width:1400px;height:1800px;box-sizing:border-box;padding:56px;background:#EAF3FB;font-family:'Be Vietnam Pro',system-ui,sans-serif;color:#0A2540;display:flex;flex-direction:column;gap:30px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;border-bottom:1px solid #B7D1E9;padding-bottom:20px">
+<div><div style="font:700 13px 'JetBrains Mono';letter-spacing:3px;color:#0A4AAE">ITMARKET · DESIGN SYSTEM v1.0</div><h1 style="margin:6px 0 0;font:800 52px/1 'Lexend';letter-spacing:-1.5px">Deep Ocean · Dark &amp; Light</h1></div>
+<p style="margin:0;max-width:520px;font-size:16px;line-height:1.6;color:#3A5676">Một bộ token, hai giao diện. Mọi màu trong code đi qua biến CSS (<code style="font-family:'JetBrains Mono'">--bg</code>, <code style="font-family:'JetBrains Mono'">--s1</code>…), đổi theme chỉ là đổi giá trị biến. Light mode: <b style="color:#0A2540">nền xanh biển nhạt, thẻ trắng bọt sóng, nhấn xanh ngọc và ánh san hô</b>.</p></div>
+
+<section style="display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font:700 22px 'Lexend'">01 · Token màu</h2>
+<div style="border:1px solid #B7D1E9;border-radius:18px;overflow:hidden;background:#fff">
+<div style="display:grid;grid-template-columns:150px 1fr 1fr 1.6fr;gap:0;font:700 12px 'JetBrains Mono';letter-spacing:1px;color:#3A5676;background:#E7F1FA;padding:10px 18px"><span>TOKEN</span><span>DARK</span><span>LIGHT</span><span>DÙNG CHO</span></div>
+<sc-for list="{{tokens}}" as="t" hint-placeholder-count="12">
+<div style="display:grid;grid-template-columns:150px 1fr 1fr 1.6fr;align-items:center;padding:9px 18px;border-top:1px solid #B7D1E9;font-size:14px">
+<code style="font:700 14px 'JetBrains Mono';color:#0A4AAE">{{t.name}}</code>
+<span style="display:flex;align-items:center;gap:10px"><span style="{{t.dSw}}"></span><code style="font-family:'JetBrains Mono';font-size:13px">{{t.d}}</code></span>
+<span style="display:flex;align-items:center;gap:10px"><span style="{{t.lSw}}"></span><code style="font-family:'JetBrains Mono';font-size:13px">{{t.l}}</code></span>
+<span style="color:#3A5676">{{t.use}}</span></div>
+</sc-for></div></section>
+
+<section style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+<div style="background:#061226;border-radius:22px;padding:26px;color:#E6EEFB;display:flex;flex-direction:column;gap:14px">
+<div style="font:700 12px 'JetBrains Mono';letter-spacing:2px;color:#8DB8FF">DARK · CHỮ &amp; THÀNH PHẦN</div>
+<div class="dd" style="font:900 72px/0.95 'Be Vietnam Pro';letter-spacing:-2px">ĐẠI DƯƠNG</div>
+<div style="font:700 30px 'Lexend';letter-spacing:-.5px">Tiêu đề Lexend 30</div>
+<div style="font-size:16px;line-height:1.6;color:#A9BCDB">Thân bài Be Vietnam Pro 16 · ằ ẳ ẵ ặ ở ỡ ợ ữ ự</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><span style="background:#4C8DFF;color:#04101F;font-weight:700;padding:11px 18px;border-radius:999px;box-shadow:0 6px 18px rgba(76,141,255,.42)">Nút chính</span><span style="border:1px solid #1F3A66;font-weight:700;padding:11px 18px;border-radius:999px">Nút viền</span><span style="background:#12284A;color:#8DB8FF;font-weight:700;padding:11px 18px;border-radius:999px">Tonal</span></div>
+<div style="background:#0C1D38;border:1px solid #1F3A66;border-radius:18px;padding:16px;display:flex;justify-content:space-between;align-items:center"><span><span style="font-size:12px;color:#A9BCDB">Tin mới</span><br><b style="font:700 32px 'Lexend'">1.842</b></span><span style="color:#5CE1E6;font-weight:700">▲ 12,4%</span></div></div>
+<div style="background:radial-gradient(circle at 90% 10%,rgba(255,170,140,.55),transparent 35%),#D4E7F7;border:1px solid #B7D1E9;border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:14px">
+<div style="font:700 12px 'JetBrains Mono';letter-spacing:2px;color:#0A4AAE">LIGHT “BIỂN SÁNG” · CHỮ &amp; THÀNH PHẦN</div>
+<div class="dl" style="font:900 72px/0.95 'Be Vietnam Pro';letter-spacing:-2px">ĐẠI DƯƠNG</div>
+<div style="font:700 30px 'Lexend';letter-spacing:-.5px">Tiêu đề Lexend 30</div>
+<div style="font-size:16px;line-height:1.6;color:#3A5676">Thân bài Be Vietnam Pro 16 · ằ ẳ ẵ ặ ở ỡ ợ ữ ự</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><span style="background:#0B57C9;color:#fff;font-weight:700;padding:11px 18px;border-radius:999px;box-shadow:0 6px 18px rgba(11,87,201,.22)">Nút chính</span><span style="border:1px solid #B7D1E9;font-weight:700;padding:11px 18px;border-radius:999px">Nút viền</span><span style="background:#E7F1FA;color:#0A4AAE;font-weight:700;padding:11px 18px;border-radius:999px">Tonal</span></div>
+<div style="background:#F8FBFE;border:1px solid #B7D1E9;border-radius:18px;padding:16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 6px 18px rgba(10,37,64,.10)"><span><span style="font-size:12px;color:#3A5676">Tin mới</span><br><b style="font:700 32px 'Lexend'">1.842</b></span><span style="color:#0F766E;font-weight:700">▲ 12,4%</span></div></div></section>
+
+<section style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;font-size:14px;line-height:1.55">
+<div style="background:#fff;border:1px solid #B7D1E9;border-radius:16px;padding:16px"><b style="font-family:'Lexend'">Chữ</b><br>Lexend (tiêu đề) · Be Vietnam Pro (thân) · JetBrains Mono (số liệu, nhãn). Thang: 12 · 14 · 16 · 19 · 22 · 30 · 40 · 88.</div>
+<div style="background:#fff;border:1px solid #B7D1E9;border-radius:16px;padding:16px"><b style="font-family:'Lexend'">Khoảng cách &amp; bo góc</b><br>Thang 4 · 8 · 12 · 16 · 24 · 32 · 48 · 72. Bo 12 (ô nhập) · 20 (thẻ) · 24 (khối) · 999 (nút, chip).</div>
+<div style="background:#fff;border:1px solid #B7D1E9;border-radius:16px;padding:16px"><b style="font-family:'Lexend'">Độ cao</b><br>Dark: lớp cao hơn = nền sáng hơn. Light: bóng mềm <code style="font-family:'JetBrains Mono'">0 6px 18px</code> 8%.</div>
+<div style="background:#fff;border:1px solid #B7D1E9;border-radius:16px;padding:16px"><b style="font-family:'Lexend'">Chữ chấm</b><br>Dark: chấm trắng phát sáng. Light: chấm xanh hải quân đậm, chấm dày, không glow. Chỉ dùng cho tiêu đề ≥ 40px và số lớn.</div></section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1400,"height":1800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const T = [
+      ['--bg','#061226','#D4E7F7','Nền trang'], ['--s1','#0C1D38','#F8FBFE','Thẻ, thanh lọc, menu'], ['--s2','#12284A','#E7F1FA','Chip, nút tonal, ô nổi'], ['--s3','#1A3560','#C9DFF2','Mục đang chọn, skeleton'],
+      ['--line','#1F3A66','#B7D1E9','Viền, đường kẻ'], ['--tx','#E6EEFB','#0A2540','Chữ chính'], ['--mu','#A9BCDB','#2F4A68','Chữ phụ (≥ 4,5:1)'], ['--pr','#4C8DFF','#0B57C9','Màu chính, nút chính'],
+      ['--pr2','#8DB8FF','#0A4AAE','Liên kết, số lương'], ['--ac','#5CE1E6','#0F766E','Tăng trưởng, focus'], ['--warn','#FFB38A','#B4400F','Giảm, cảnh báo'], ['--err','#FF8A8A','#B42318','Lỗi']
+    ];
+    const sw = (c) => 'width:26px;height:26px;border-radius:8px;border:1px solid rgba(11,27,51,.12);background:' + c;
+    return { tokens: T.map(([name, d, l, use]) => ({ name, d, l, use, dSw: sw(d), lSw: sw(l) })) };
+  }
+}
+</script>
+</body>
+</html>
