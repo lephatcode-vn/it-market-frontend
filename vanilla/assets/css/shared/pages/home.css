@@ -46,6 +46,16 @@
   letter-spacing: -3px;
 }
 
+@media (max-width: 760px) {
+  .hero__title {
+    --dsz: 3.5px;
+    --dr1: 46%;
+    --dr2: 50%;
+    letter-spacing: -1px;
+    line-height: 1.06;
+  }
+}
+
 .hero__lead {
   margin: 0;
   font-size: 19px;
