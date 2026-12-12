@@ -26,7 +26,7 @@ Hai bản dùng chung dữ liệu (`data/`), logic thuần (`shared/lib`), CSS v
 
 - **Trang chủ**: KPI tháng 11, biểu đồ số tin theo tháng, mây kỹ năng, lương theo cấp bậc, tỉ lệ khu vực, việc làm mới đăng, 3 tin AI mới nhất.
 - **Việc làm**: 1.842 tin đang mở; tìm kiếm không phân biệt dấu, lọc theo thành phố và chip (kết hợp được), sắp xếp, phân trang. Bộ lọc nằm trên URL nên chia sẻ link hay bấm Back đều giữ nguyên. Ngăn chi tiết 4 tab (bottom sheet trên di động), lưu tin vào trình duyệt.
-- **Phân tích**: lương theo năm kinh nghiệm cho 6 mảng kèm nhận xét tự động, top 8 kỹ năng và các cặp kỹ năng hay đi cùng, bản đồ Leaflet nhúng bằng `<iframe>`.
+- **Phân tích**: lương theo năm kinh nghiệm cho 6 mảng kèm nhận xét tự động, top 8 kỹ năng và các cặp kỹ năng hay đi cùng, bản đồ Leaflet nhúng bằng `<iframe>`, bảng tra lương 6 lĩnh vực × 7 mốc kinh nghiệm (`<caption>`, `<colgroup>`, `<thead>`/`<tbody>`/`<tfoot>`, `scope`, `colspan`/`rowspan`, `headers`) sắp xếp được theo cột.
 - **Tin AI**: đọc tin trí tuệ nhân tạo từ API bên ngoài, tìm và lọc theo chủ đề. Nguồn lần lượt là GNews (khi có key), Hacker News, rồi 7 bài mẫu có nhãn "BÀI MẪU" khi API lỗi hoặc mất mạng.
 - **Chung**: giao diện sáng/tối không nháy khi tải, thanh tab dưới đáy dưới 760px, mỗi khối có khung chờ, trạng thái rỗng, lỗi có nút thử lại và ngoại tuyến; trang 404 riêng; trang `/trang-thai` trình bày bộ trạng thái giao diện.
 

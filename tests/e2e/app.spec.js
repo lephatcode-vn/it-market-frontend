@@ -143,6 +143,39 @@ test.describe('Phân tích', () => {
     await expect(page.locator('[data-top] .an-row')).toHaveCount(8);
     await expect(page.locator('iframe[data-map]')).toHaveAttribute('src', /\/map\/\?theme=/);
   });
+
+  test('bảng tra lương: cấu trúc ngữ nghĩa, sắp xếp theo cột và theo lĩnh vực đang xem', async ({
+    page,
+  }) => {
+    await page.goto('/phan-tich');
+    const table = page.getByRole('table', { name: /Lương trung vị theo lĩnh vực/ });
+    await expect(table).toBeVisible();
+    await expect(table.locator('thead tr')).toHaveCount(2);
+    await expect(table.locator('tbody')).toHaveCount(2);
+    await expect(table.locator('tbody tr')).toHaveCount(6);
+    await expect(table.locator('th[scope="rowgroup"]')).toHaveCount(2);
+    await expect(table.locator('th[scope="row"]', { hasText: 'Data' })).toContainText('Đang xem');
+
+    const senior = page.locator('#st-b10');
+    const sortBtn = senior.getByRole('button');
+    await expect(senior).toHaveAttribute('aria-sort', 'none');
+    await sortBtn.click();
+    await expect(senior).toHaveAttribute('aria-sort', 'descending');
+    await expect(page.locator('[data-sort="10"]')).toBeFocused();
+    const firstInfra = table
+      .locator('tbody')
+      .nth(1)
+      .locator('tr')
+      .first()
+      .locator('th[scope="row"]');
+    await expect(firstInfra).toContainText('AI / ML');
+    await page.locator('[data-sort="10"]').press('Enter');
+    await expect(senior).toHaveAttribute('aria-sort', 'ascending');
+    await expect(firstInfra).toContainText('Data');
+
+    await page.getByRole('button', { name: 'DevOps', exact: true }).click();
+    await expect(table.locator('tr.is-cur th[scope="row"]')).toContainText('DevOps');
+  });
 });
 
 test.describe('Tin AI', () => {

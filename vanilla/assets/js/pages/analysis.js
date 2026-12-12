@@ -6,6 +6,8 @@ import { fetchJSON } from '/lib/fetcher.js';
 import { formatNumber } from '/lib/format.js';
 import { salaryChart, salaryInsight, skillBars, formatVi } from '/lib/chart-math.js';
 import { skillClass, skillIcon } from '/lib/skill-icons.js';
+import { salaryTableHTML, nextSort } from '/lib/salary-table.js';
+import { fieldIcon, fieldKey } from '/lib/job-badges.js';
 
 initShell();
 
@@ -28,10 +30,31 @@ const el = {
   pairNote: $('[data-pair-note]'),
   map: $('[data-map]'),
   regions: $('[data-regions]'),
+  table: $('[data-table]'),
 };
 
 let salary = null;
 let role = 'Data';
+let tableSort = { sort: null, dir: 'desc' };
+
+const tableIcon = (key) => `<span class="ftile fc--${fieldKey(key)}">${fieldIcon(key, 16)}</span>`;
+
+function renderTable(focusKey) {
+  if (!salary) return;
+  if (!salary.fields.length) {
+    el.table.innerHTML = '<p class="an-tbl__empty">Chưa có dữ liệu lương để lập bảng.</p>';
+    return;
+  }
+  el.table.innerHTML = salaryTableHTML(salary, { ...tableSort, current: role }, tableIcon);
+  if (focusKey) el.table.querySelector(`[data-sort="${focusKey}"]`)?.focus();
+}
+
+el.table.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-sort]');
+  if (!b) return;
+  tableSort = nextSort(tableSort, b.dataset.sort);
+  renderTable(b.dataset.sort);
+});
 const salaryHTML = el.salary.innerHTML;
 
 function renderRoles() {
@@ -76,6 +99,7 @@ function renderSalary() {
   el.start.textContent = formatVi(ins.start);
   el.five.textContent = formatVi(ins.five);
   el.insight.textContent = ins.text;
+  renderTable();
 }
 
 el.roles.addEventListener('click', (e) => {
@@ -101,7 +125,10 @@ function renderSkills(skills) {
     .map(
       (p) =>
         `<div class="an-pair"><span class="an-pair__base ${skillClass(p.base)}">${skillIcon(p.base)}${esc(p.label)}</span><span class="an-pair__arrow" aria-hidden="true">→</span>${p.items
-          .map((i) => `<span class="${skillClass(i.name)}">${skillIcon(i.name)}${esc(i.name)} ${i.pct}%</span>`)
+          .map(
+            (i) =>
+              `<span class="${skillClass(i.name)}">${skillIcon(i.name)}${esc(i.name)} ${i.pct}%</span>`,
+          )
           .join('')}</div>`,
     )
     .join('');
@@ -163,6 +190,7 @@ async function loadSalary() {
     }
   } catch (err) {
     fail(el.salary, err, 'data/salary.json', loadSalary);
+    fail(el.table, err, 'data/salary.json', loadSalary);
   }
 }
 

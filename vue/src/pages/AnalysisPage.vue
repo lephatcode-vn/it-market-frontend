@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import FailState from '../components/FailState.vue';
 import { usePageHead } from '../composables/usePageHead.js';
 import { failInfo } from '../composables/useStatus.js';
@@ -8,6 +8,8 @@ import { fetchJSON } from '../shared/lib/fetcher.js';
 import { formatNumber } from '../shared/lib/format.js';
 import { salaryChart, salaryInsight, skillBars, formatVi } from '../shared/lib/chart-math.js';
 import { skillClass, skillIcon } from '../shared/lib/skill-icons.js';
+import { salaryTableHTML, nextSort } from '../shared/lib/salary-table.js';
+import { fieldIcon, fieldKey } from '../shared/lib/job-badges.js';
 import meta from '../../public/data/meta.json';
 import '../shared/styles/pages/analysis.css';
 
@@ -23,6 +25,7 @@ const SECTIONS = [
   ['luong', 'Lương', '01'],
   ['kynang', 'Kỹ năng', '02'],
   ['khuvuc', 'Khu vực', '03'],
+  ['bangluong', 'Bảng lương', '04'],
 ];
 const total = ref(formatNumber(meta.openJobs));
 const updated = ref(meta.updatedLabel.split(' · ')[0]);
@@ -77,6 +80,24 @@ const plotLabel = computed(() => {
     )
     .join('; ')}.`;
 });
+const tableEl = ref(null);
+const tableSort = ref({ sort: null, dir: 'desc' });
+const tableIcon = (key) => `<span class="ftile fc--${fieldKey(key)}">${fieldIcon(key, 16)}</span>`;
+const tableHTML = computed(() =>
+  salary.value && salary.value.fields.length
+    ? salaryTableHTML(salary.value, { ...tableSort.value, current: role.value }, tableIcon)
+    : '',
+);
+
+async function onTableClick(e) {
+  const b = e.target.closest('[data-sort]');
+  if (!b) return;
+  const key = b.dataset.sort;
+  tableSort.value = nextSort(tableSort.value, key);
+  await nextTick();
+  tableEl.value?.querySelector(`[data-sort="${key}"]`)?.focus();
+}
+
 const period = computed(() => (salary.value ? salary.value.period.toLowerCase() : 'tháng 11/2026'));
 const top = computed(() => (skills.value ? skillBars(skills.value.top8) : []));
 const pairNote = computed(() => {
@@ -163,7 +184,8 @@ onBeforeUnmount(() => {
           :key="id"
           :href="`#${id}`"
           :aria-current="active === id ? 'true' : 'false'"
-          ><span class="an-nav__n" aria-hidden="true">{{ n }}</span>{{ label }}</a
+          ><span class="an-nav__n" aria-hidden="true">{{ n }}</span
+          >{{ label }}</a
         >
       </nav>
     </div>
@@ -262,10 +284,7 @@ onBeforeUnmount(() => {
                   <span class="an-row__name"
                     ><span class="skico-wrap" v-html="skillIcon(s.name)"></span>{{ s.name }}</span
                   ><span class="an-row__track"
-                    ><span
-                      class="an-row__bar"
-                      :style="{ width: `${s.width}%` }"
-                    ></span></span
+                    ><span class="an-row__bar" :style="{ width: `${s.width}%` }"></span></span
                   ><span class="an-row__n">{{ formatNumber(s.n) }}</span
                   ><span class="an-row__t" :class="{ 'an-row__t--down': s.tone === 'down' }">{{
                     s.trendText
@@ -284,10 +303,7 @@ onBeforeUnmount(() => {
                 <div v-for="p in skills.pairs" :key="p.label" class="an-pair">
                   <span class="an-pair__base" :class="skillClass(p.base)"
                     ><span class="skico-wrap" v-html="skillIcon(p.base)"></span>{{ p.label }}</span
-                  ><span
-                    class="an-pair__arrow"
-                    aria-hidden="true"
-                    >→</span
+                  ><span class="an-pair__arrow" aria-hidden="true">→</span
                   ><span v-for="it in p.items" :key="it.name" :class="skillClass(it.name)"
                     ><span class="skico-wrap" v-html="skillIcon(it.name)"></span>{{ it.name }}
                     {{ it.pct }}%</span
@@ -338,6 +354,39 @@ onBeforeUnmount(() => {
               <span class="sk" style="width: 60%; height: 16px"></span>
             </div>
           </template>
+        </div>
+      </div>
+    </section>
+
+    <section id="bangluong" class="an-sec" aria-labelledby="bangluong-h">
+      <div class="an-sec__head">
+        <div>
+          <div class="an-eyebrow">
+            <span class="circ" aria-hidden="true">4</span> BẢNG TRA LƯƠNG
+          </div>
+          <h2 id="bangluong-h">So sánh lương các lĩnh vực ở từng mốc kinh nghiệm</h2>
+        </div>
+        <ul class="an-tkey" aria-label="Cách đọc bảng">
+          <li><span class="an-tkey__heat" aria-hidden="true"></span>Ô càng đậm, lương càng cao</li>
+          <li><span class="an-tkey__top" aria-hidden="true">▲</span>Cao nhất trong cột</li>
+          <li>Bấm tiêu đề cột để sắp xếp</li>
+        </ul>
+      </div>
+      <p class="an-note an-tbl__hint sm">Vuốt ngang để xem đủ các mốc kinh nghiệm.</p>
+      <div
+        ref="tableEl"
+        class="an-tbl"
+        role="region"
+        aria-labelledby="st-cap"
+        tabindex="0"
+        @click="onTableClick"
+      >
+        <FailState v-if="salaryError" :info="salaryError" @retry="loadSalary" />
+        <div v-else-if="tableHTML" class="an-tbl__wrap" v-html="tableHTML"></div>
+        <p v-else-if="salary" class="an-tbl__empty">Chưa có dữ liệu lương để lập bảng.</p>
+        <div v-else class="an-tbl__sk">
+          <span class="sk" style="height: 18px; width: 45%"></span>
+          <span v-for="i in 6" :key="i" class="sk" style="height: 44px"></span>
         </div>
       </div>
     </section>

@@ -11,7 +11,7 @@ Trạng thái: ⬜ Chưa làm · 🟨 Đang làm · ✅ Xong · ⛔ Bị chặn
 | 1 | Dữ liệu tạo sinh + unit test dữ liệu | Opus | ✅ | 11/12/2026 | 11/12/2026 | validate 173/173, 13 unit test xanh |
 | 2 | Nền móng bản thuần | Sonnet | ✅ | 11/12/2026 | 11/12/2026 | Token, font tự host, fetcher (8 test), theme, toast, trạng thái, 404, icon/OG |
 | 3a | Trang Việc làm + ngăn chi tiết | Sonnet | ✅ | 11/12/2026 | 11/12/2026 | Lọc, tìm bỏ dấu, URL state, drawer 4 tab, 14 test mới |
-| 3b | Trang Phân tích + map/ | Sonnet | ✅ | 11/12/2026 | 11/12/2026 | Biểu đồ lương 6 lĩnh vực, top 8 kỹ năng, bản đồ Leaflet, 7 test chart-math |
+| 3b | Trang Phân tích + map/ | Sonnet | ✅ | 11/12/2026 | 12/12/2026 | Biểu đồ lương 6 lĩnh vực, top 8 kỹ năng, bản đồ Leaflet, bảng tra lương (12/12) |
 | 3c | Trang chủ + Tin AI + api/news.js | Sonnet | ✅ | 11/12/2026 | 11/12/2026 | GNews → Hacker News → bài mẫu, 8 test tin tức |
 | 4 | E2E 3 trình duyệt + Lighthouse bản thuần | Sonnet | ✅ | 11/12/2026 | 11/12/2026 | 26/26 E2E (Chromium, WebKit); Firefox không khởi chạy được trên máy này |
 | 4.5 | Rà soát bản thuần | Opus | ✅ | 11/12/2026 | 11/12/2026 | Xem REVIEW.md |
@@ -173,3 +173,13 @@ Kết luận: đủ điều kiện chạy GĐ 0. Chỉ cần link repo GitHub (p
 - E2E: chế độ "Tự động" tính số tin mỗi trang theo số cột lưới, nên test phân trang không còn cố định 8 tin mà đọc khoảng "đang hiển thị a–b" để kiểm. Bản thuần giữ focus và `lastFocus` theo `data-job` khi lưới vẽ lại (mở ngăn chi tiết làm đổi số cột), nên Esc trả focus đúng thẻ.
 - Kết quả: unit 51/51, validate 177/177, E2E 26/26 trên Chromium và WebKit cho cả bản thuần và bản Vue. Firefox vẫn không khởi chạy được trên máy này (như GĐ 4).
 - Ảnh README trong `docs/screens/` chụp lại từ bản Vue.
+
+## Ghi chú bảng tra lương (12/12/2026)
+- Trang Phân tích thêm mục ④ "Bảng tra lương" (`#bangluong`), thanh điều hướng có mục 04. Dưới 760px thanh điều hướng xếp 2 × 2.
+- Bảng dựng từ `data/salary.json` qua `shared/lib/salary-table.js` (cả hai bản dùng chung chuỗi HTML). Mỗi ô là lương trung vị, dòng nhỏ là khoảng 25–75%, cột cuối là số tin. Màu nền ô theo mức lương, giá trị cao nhất mỗi cột có gạch chân và dấu ▲ (kèm chữ ẩn "cao nhất" cho trình đọc màn hình). Hàng của lĩnh vực đang chọn ở biểu đồ ① được đánh dấu "Đang xem".
+- Kiến thức bảng HTML áp dụng: `<caption>` làm tên bảng, `<colgroup>`/`<col span>` cho nhóm cột, `<thead>` hai hàng với `colspan` (Mới vào nghề / Có kinh nghiệm / Lâu năm) và `rowspan` (ô "Lĩnh vực", "Số tin"), hai `<tbody>` cho hai nhóm lĩnh vực với `th scope="rowgroup" rowspan="3"`, `th scope="row"` cho từng lĩnh vực, `th scope="col"`/`"colgroup"`, mọi `td` có `headers` trỏ tới `id` của tiêu đề, `<tfoot>` có dòng trung bình (`colspan="2"`) và dòng nguồn trải hết bảng. Bảng chỉ dùng cho dữ liệu dạng bảng, không dùng để dàn trang.
+- Sắp xếp: bấm tiêu đề cột (nút trong `th`, có `aria-sort`) để giảm → tăng → bỏ; sắp xếp trong từng nhóm nên `rowspan` giữ đúng. Focus giữ trên nút sau khi bảng vẽ lại.
+- Điện thoại: bảng cuộn ngang trong vùng `role="region"` có `tabindex="0"`, cột nhóm (chữ dọc) và cột lĩnh vực dính bên trái, tên bảng và dòng nguồn luôn nằm trong khung nhìn.
+- Trạng thái: khung xương khi tải, hộp lỗi có nút thử lại hoặc hộp ngoại tuyến khi `salary.json` lỗi, câu báo khi không có dữ liệu.
+- Kiểm tra: axe sạch ở 1440/390, dark/light, hai bản (đã giảm độ đậm màu nền ô ở theme tối để chữ khoảng lương đạt 4.5:1). Unit 58/58 (7 test mới cho bảng), validate 177/177, E2E 28/28 trên Chromium và WebKit cho cả bản thuần và bản Vue (1 ca mới: cấu trúc bảng, sắp xếp, focus, hàng đang xem). Firefox vẫn không khởi chạy được trên máy này.
+
