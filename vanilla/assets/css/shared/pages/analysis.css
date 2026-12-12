@@ -754,9 +754,10 @@ html[data-theme='light'] .an-badge {
 }
 
 .an-tb__lead {
-  display: block;
-  width: fit-content;
-  margin: 6px 0 0 36px;
+  white-space: nowrap;
+  display: inline-block;
+  margin: 0 0 0 10px;
+  vertical-align: middle;
   padding: 2px 8px;
   border-radius: 999px;
   font:
@@ -853,7 +854,7 @@ html[data-theme='light'] .an {
 }
 
 .an-tb__c-field {
-  width: 150px;
+  width: 250px;
 }
 
 .an-tb__c-count {
@@ -1023,8 +1024,9 @@ html[data-theme='light'] .an {
 }
 
 .an-tb__cur {
-  display: block;
-  margin: 4px 0 0 36px;
+  display: inline-block;
+  margin: 0 0 0 10px;
+  vertical-align: middle;
   font:
     700 10px 'JetBrains Mono',
     ui-monospace,
@@ -1164,7 +1166,9 @@ html[data-theme='light'] .an {
   }
   .an-tb__cur,
   .an-tb__lead {
-    margin-left: 0;
+    display: block;
+    width: fit-content;
+    margin: 4px 0 0;
   }
   .an-tb caption > *,
   .an-tb__src > span {
