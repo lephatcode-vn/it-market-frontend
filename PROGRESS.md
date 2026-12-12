@@ -162,3 +162,14 @@ Kết luận: đủ điều kiện chạy GĐ 0. Chỉ cần link repo GitHub (p
 - `vue/vercel.json` ghi rõ framework Vite, build `npm run build`, output `dist`.
 - Tag `v1.0` tạo cục bộ. Chưa push vì repo chưa có remote và phiên này chỉ làm cục bộ. Khi có repo GitHub: `git remote add origin <url>`, `git push -u origin main`, `git push origin v1.0`.
 - GĐ 7 (deploy Vercel) bỏ qua theo yêu cầu. Khi deploy: 2 project, Root Directory `vanilla` và `vue`, thêm `GNEWS_API_KEY`, rồi đo lại Lighthouse trên 2 link.
+
+## Ghi chú chỉnh sửa giao diện (12/12/2026)
+- Trang Phân tích: trên mobile, thanh 3 tab (Lương, Kỹ năng, Khu vực) chia đều 3 cột nên luôn nằm trên một hàng.
+- Trang Việc làm: ô "Sắp xếp" và "Hiển thị" bỏ kiểu select mặc định, chữ căn giữa, mũi tên vẽ lại; dưới 760px hai ô xếp thành 2 cột bằng nhau, nhãn nằm trên.
+- Thẻ việc làm: ô chữ cái công ty thay bằng biểu tượng lĩnh vực (Data, AI/ML, Frontend, Backend, DevOps, Mobile), mỗi lĩnh vực một màu, có tên lĩnh vực trên tên công ty. Nhãn cấp bậc có biểu tượng cột sóng và màu theo cấp, nhãn hình thức có biểu tượng riêng (Remote, Hybrid, Tại văn phòng), nhãn địa điểm có ghim bản đồ. Ngăn chi tiết dùng cùng kiểu nhãn. Biểu tượng và nhãn nằm trong `shared/lib/job-badges.js`, màu trong `base.css` (đều đạt tương phản 4.5:1 ở hai theme).
+- Bảng màu kỹ năng (`.skc`) chuyển từ `analysis.css` sang `base.css` để trang chủ dùng chung.
+- Trang chủ: tiêu đề hero co theo bề ngang cột (container query) nên luôn là 2 dòng "XU HƯỚNG / THỊ TRƯỜNG IT". Khối "Việc làm vừa cập nhật" làm lại: viền và nền theo màu lĩnh vực, biểu tượng lớn in mờ, chấm xanh cạnh thời gian đăng, nhãn có biểu tượng, kỹ năng có logo, lương to hơn và nút mũi tên.
+- `home.json`: 3 tin nổi bật thêm trường `field` và `city` (cũng đã thêm vào `aggregate.mjs`). Chỉ vá riêng `home.json` vì chạy lại `npm run data` trên máy này cho số liệu quận/lương hơi khác bản đã commit.
+- E2E: chế độ "Tự động" tính số tin mỗi trang theo số cột lưới, nên test phân trang không còn cố định 8 tin mà đọc khoảng "đang hiển thị a–b" để kiểm. Bản thuần giữ focus và `lastFocus` theo `data-job` khi lưới vẽ lại (mở ngăn chi tiết làm đổi số cột), nên Esc trả focus đúng thẻ.
+- Kết quả: unit 51/51, validate 177/177, E2E 26/26 trên Chromium và WebKit cho cả bản thuần và bản Vue. Firefox vẫn không khởi chạy được trên máy này (như GĐ 4).
+- Ảnh README trong `docs/screens/` chụp lại từ bản Vue.

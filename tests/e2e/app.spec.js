@@ -5,6 +5,13 @@ test.beforeEach(async ({ page }) => {
   await page.route('**/api/news', (route) => route.abort());
 });
 
+async function shownRange(page) {
+  const count = page.locator('[data-count]');
+  await expect(count).toContainText(/hiển thị \d+–\d+/);
+  const [, from, to] = (await count.textContent()).match(/hiển thị (\d+)–(\d+)/);
+  return [Number(from), Number(to)];
+}
+
 test.describe('Việc làm', () => {
   test('lọc theo chip và tìm kiếm bỏ dấu', async ({ page }) => {
     await page.goto('/viec-lam');
@@ -12,7 +19,9 @@ test.describe('Việc làm', () => {
     await page.getByRole('button', { name: 'Data', exact: true }).click();
     await expect(page.locator('[data-count]')).toContainText('286 việc làm');
     await expect(page).toHaveURL(/chip=data/);
-    await expect(page.locator('.jc[data-job]')).toHaveCount(8);
+    const [from, to] = await shownRange(page);
+    expect(from).toBe(1);
+    await expect(page.locator('.jc[data-job]')).toHaveCount(to);
     await page.getByRole('button', { name: 'Xóa bộ lọc' }).click();
     await page.getByLabel('Tìm kiếm').fill('ha noi');
     await expect(page).toHaveURL(/q=ha\+noi/);
@@ -23,8 +32,9 @@ test.describe('Việc làm', () => {
 
   test('phân trang đổi khoảng hiển thị', async ({ page }) => {
     await page.goto('/viec-lam?chip=data');
+    const [, size] = await shownRange(page);
     await page.getByRole('link', { name: 'Trang 2' }).click();
-    await expect(page.locator('[data-count]')).toContainText('9–16');
+    await expect(page.locator('[data-count]')).toContainText(`${size + 1}–${size * 2}`);
     await expect(page).toHaveURL(/page=2/);
   });
 
@@ -76,7 +86,9 @@ test.describe('Việc làm', () => {
     await expect(alert).toContainText('Không tải được dữ liệu thị trường', { timeout: 15000 });
     fail = false;
     await alert.getByRole('button', { name: 'Thử lại' }).click();
-    await expect(page.locator('.jc[data-job]')).toHaveCount(8);
+    const [, to] = await shownRange(page);
+    expect(to).toBeGreaterThan(0);
+    await expect(page.locator('.jc[data-job]')).toHaveCount(to);
   });
 
   test('ngoại tuyến thì hiện hộp ngoại tuyến', async ({ page }) => {

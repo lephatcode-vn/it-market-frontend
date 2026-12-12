@@ -147,9 +147,16 @@ function render() {
     ? `Tìm thấy <b>${formatNumber(results.length)} việc làm</b>${label ? ` cho bộ lọc ${esc(label)}` : ''} · đang hiển thị ${pg.from}–${pg.to}`
     : `Tìm thấy <b>0 việc làm</b>${label ? ` cho bộ lọc ${esc(label)}` : ''}`;
   el.grid.removeAttribute('aria-busy');
+  const focused = el.grid.contains(document.activeElement)
+    ? document.activeElement.closest('[data-job]')?.dataset.job
+    : '';
+  const kept = lastFocus?.dataset?.job;
   el.grid.innerHTML = results.length
     ? results.slice(pg.start, pg.end).map(card).join('')
     : emptyState();
+  const find = (slug) => el.grid.querySelector(`[data-job="${CSS.escape(slug)}"]`);
+  if (kept) lastFocus = find(kept) || lastFocus;
+  if (focused) find(focused)?.focus();
   renderPager(pg);
 }
 
