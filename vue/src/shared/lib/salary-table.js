@@ -82,11 +82,14 @@ export function salaryTable(data, { sort = null, dir = 'desc', current = null } 
       };
     });
     const n = cells.reduce((s, c) => s + c.n, 0);
+    const leader = cells.length > 1 && cells.every((c) => c.isMax);
+    if (leader) cells.forEach((c) => (c.isMax = false));
     return {
       key: f.key,
       label: f.label,
       id: `st-f-${slug(f.key)}`,
       current: f.key === current,
+      leader,
       cells,
       n,
       nText: count(n),
@@ -219,8 +222,8 @@ export function salaryTableHTML(data, opts = {}, fieldIcon = () => '') {
                   ? `<th scope="rowgroup" rowspan="${g.rows.length}" id="${g.id}" class="an-tb__rg"><span>${esc(g.label)}</span></th>`
                   : ''
               }<th scope="row" id="${r.id}" class="an-tb__field">${fieldIcon(r.key)}<span>${esc(r.label)}</span>${
-                r.current ? '<span class="an-tb__cur">Đang xem</span>' : ''
-              }</th>${r.cells
+                r.leader ? '<span class="an-tb__lead">Cao nhất mọi mốc</span>' : ''
+              }${r.current ? '<span class="an-tb__cur">Đang xem</span>' : ''}</th>${r.cells
                 .map(
                   (c) =>
                     `<td headers="${g.id} ${r.id} ${c.groupId} ${c.colId}" class="an-tb__n${c.start ? ' is-gs' : ''}${c.isMax ? ' is-max' : ''}" style="--h:${c.heat}"><span class="an-tb__v">${c.text}${

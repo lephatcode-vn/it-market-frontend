@@ -155,6 +155,9 @@ test.describe('Phân tích', () => {
     await expect(table.locator('tbody tr')).toHaveCount(6);
     await expect(table.locator('th[scope="rowgroup"]')).toHaveCount(2);
     await expect(table.locator('th[scope="row"]', { hasText: 'Data' })).toContainText('Đang xem');
+    await expect(table.locator('th[scope="row"]', { hasText: 'AI / ML' })).toContainText(
+      'Cao nhất mọi mốc',
+    );
 
     const senior = page.locator('#st-b10');
     const sortBtn = senior.getByRole('button');

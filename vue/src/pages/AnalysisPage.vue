@@ -368,7 +368,10 @@ onBeforeUnmount(() => {
         </div>
         <ul class="an-tkey" aria-label="Cách đọc bảng">
           <li><span class="an-tkey__heat" aria-hidden="true"></span>Ô càng đậm, lương càng cao</li>
-          <li><span class="an-tkey__top" aria-hidden="true">▲</span>Cao nhất trong cột</li>
+          <li>
+            <span class="an-tb__lead" aria-hidden="true">Cao nhất mọi mốc</span>Lĩnh vực có lương
+            cao nhất ở tất cả các mốc
+          </li>
           <li>Bấm tiêu đề cột để sắp xếp</li>
         </ul>
       </div>

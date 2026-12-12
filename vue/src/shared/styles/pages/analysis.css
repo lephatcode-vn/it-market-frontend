@@ -753,9 +753,25 @@ html[data-theme='light'] .an-badge {
   font-size: 10px;
 }
 
-.an-tkey__top {
-  text-decoration: underline 3px var(--top);
-  text-underline-offset: 4px;
+.an-tb__lead {
+  display: block;
+  width: fit-content;
+  margin: 6px 0 0 36px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font:
+    700 10px 'JetBrains Mono',
+    ui-monospace,
+    monospace;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--top);
+  background: color-mix(in srgb, var(--top) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--top) 40%, transparent);
+}
+
+.an-tkey .an-tb__lead {
+  margin: 0;
 }
 
 .an {
@@ -1045,19 +1061,13 @@ html[data-theme='light'] .an {
 
 .an-tb__r {
   display: block;
-  margin-top: 6px;
+  margin-top: 2px;
   font:
     500 12px 'JetBrains Mono',
     ui-monospace,
     monospace;
   color: var(--mu);
   white-space: nowrap;
-}
-
-.an-tb__n.is-max .an-tb__v {
-  text-decoration: underline 2px var(--top);
-  text-underline-offset: 4px;
-  text-decoration-skip-ink: none;
 }
 
 .an-tb__g {
@@ -1152,7 +1162,8 @@ html[data-theme='light'] .an {
   .an-tb__field .ftile {
     display: none;
   }
-  .an-tb__cur {
+  .an-tb__cur,
+  .an-tb__lead {
     margin-left: 0;
   }
   .an-tb caption > *,

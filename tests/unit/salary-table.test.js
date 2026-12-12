@@ -35,15 +35,18 @@ describe('bảng tra lương', () => {
     expect(row.n).toBe(salary.cells.Backend.reduce((s, c) => s + c.n, 0));
   });
 
-  it('đánh dấu giá trị cao nhất mỗi cột và độ đậm trong khoảng 0–1', () => {
+  it('lĩnh vực cao nhất ở mọi cột có nhãn riêng, độ đậm trong khoảng 0–1', () => {
     const t = salaryTable(salary);
     const rows = t.rowGroups.flatMap((g) => g.rows);
     for (const col of t.columns) {
       const vals = rows.map((r) => r.cells.find((c) => c.bucket === col.key));
       const max = Math.max(...vals.map((v) => v.p50));
       expect(vals.filter((v) => v.isMax).every((v) => v.p50 === max)).toBe(true);
-      expect(vals.some((v) => v.isMax)).toBe(true);
     }
+    const leaders = rows.filter((r) => r.leader);
+    expect(leaders.map((r) => r.key)).toEqual(['AI/ML']);
+    expect(leaders[0].cells.some((c) => c.isMax)).toBe(false);
+    expect(salaryTableHTML(salary)).toContain('Cao nhất mọi mốc');
     const heats = rows.flatMap((r) => r.cells.map((c) => c.heat));
     expect(Math.min(...heats)).toBe(0);
     expect(Math.max(...heats)).toBe(1);
