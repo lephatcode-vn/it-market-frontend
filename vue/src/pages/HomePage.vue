@@ -11,6 +11,8 @@ import { linePoints, monthlyCompare } from '../shared/lib/chart-math.js';
 import { loadNews } from '../shared/lib/news.js';
 import meta from '../../public/data/meta.json';
 import '../shared/styles/pages/home.css';
+import { fieldIcon, fieldKey, fieldLabel, jobTags } from '../shared/lib/job-badges.js';
+import { skillClass, skillIcon } from '../shared/lib/skill-icons.js';
 
 usePageHead({
   title: 'ITMarket – Thị trường việc làm IT Việt Nam',
@@ -75,7 +77,9 @@ const sparkPoints = computed(() => {
 });
 
 const year = computed(() =>
-  new Date(new Date(home.value?.updatedAt || meta.updatedAt).getTime() + 7 * 3600000).getUTCFullYear(),
+  new Date(
+    new Date(home.value?.updatedAt || meta.updatedAt).getTime() + 7 * 3600000,
+  ).getUTCFullYear(),
 );
 const chart = computed(() => {
   if (!home.value) return null;
@@ -86,7 +90,10 @@ const chart = computed(() => {
       prevYear: String(year.value - 1),
     }),
     label: `Số tin tuyển dụng theo tháng năm ${year.value} so với ${year.value - 1}: ${h.monthly
-      .map((m, i) => `${m.label} ${formatNumber(m.count)} (năm trước ${formatNumber(h.monthlyPrev[i].count)})`)
+      .map(
+        (m, i) =>
+          `${m.label} ${formatNumber(m.count)} (năm trước ${formatNumber(h.monthlyPrev[i].count)})`,
+      )
       .join(', ')}.`,
   };
 });
@@ -299,7 +306,9 @@ onMounted(() => {
                   :class="`t-${c.tone}`"
                   :style="{ fontSize: `${c.size}px`, padding: cloudPad(c.size) }"
                   >{{ c.name
-                  }}{{ c.rising ? ` ▲${c.trend}%` : c.falling ? ` ▼${Math.abs(c.trend)}%` : '' }}</span
+                  }}{{
+                    c.rising ? ` ▲${c.trend}%` : c.falling ? ` ▼${Math.abs(c.trend)}%` : ''
+                  }}</span
                 >
               </template>
             </div>
@@ -369,16 +378,33 @@ onMounted(() => {
           <RouterLink
             v-for="j in home.featured"
             :key="j.slug"
-            class="feat lift"
+            :class="['feat', 'lift', `fc--${fieldKey(j.field)}`]"
             :to="{ path: '/viec-lam', query: { job: j.slug } }"
-            ><span class="feat__meta"
-              ><span>{{ j.level }} · {{ j.workMode }}</span
-              ><span>{{ timeAgoLong(j.postedAt, now) }}</span></span
+            ><span class="feat__mark" aria-hidden="true" v-html="fieldIcon(j.field, 150)"></span
+            ><span class="feat__top"
+              ><span
+                class="ftile ftile--lg"
+                aria-hidden="true"
+                v-html="fieldIcon(j.field, 24)"
+              ></span
+              ><span class="feat__who"
+                ><span class="flabel">{{ fieldLabel(j.field) }}</span
+                ><span class="feat__co">{{ j.company }}</span></span
+              ><span class="feat__ago"
+                ><span class="feat__live" aria-hidden="true"></span
+                >{{ timeAgoLong(j.postedAt, now) }}</span
+              ></span
             ><b class="feat__title">{{ j.title }}</b
-            ><span class="feat__co">{{ j.company }} · {{ j.address }}</span
+            ><span class="tags" v-html="jobTags(j, j.address)"></span
+            ><span class="feat__skills"
+              ><span v-for="s in j.skills" :key="s" :class="skillClass(s)"
+                ><span class="skico-wrap" v-html="skillIcon(s)"></span>{{ s }}</span
+              ></span
             ><span class="feat__foot"
-              ><span>{{ j.skills.join(' · ') }}</span
-              ><b>{{ formatSalary(j.salaryMin, j.salaryMax) }}tr</b></span
+              ><span class="feat__sal"
+                ><small>Mức lương</small
+                ><b>{{ formatSalary(j.salaryMin, j.salaryMax) }} tr</b></span
+              ><span class="feat__go" aria-hidden="true">→</span></span
             ></RouterLink
           >
         </template>

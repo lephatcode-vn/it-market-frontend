@@ -844,3 +844,230 @@ html[data-theme='light'] .theme-toggle .icon-moon {
 .site-footer__cols a:focus-visible {
   outline-offset: 0;
 }
+
+.tg {
+  --tg: var(--mu);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px 4px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  color: var(--tg);
+  background: color-mix(in srgb, var(--tg) 13%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tg) 32%, transparent);
+}
+
+.tgico {
+  flex: none;
+}
+
+.tg--intern,
+.tg--fresher,
+.tg--remote {
+  --tg: #86efac;
+}
+.tg--junior {
+  --tg: #5ce1e6;
+}
+.tg--middle {
+  --tg: #8db8ff;
+}
+.tg--senior {
+  --tg: #c4b5fd;
+}
+.tg--lead,
+.tg--hybrid {
+  --tg: #ffd166;
+}
+.tg--office {
+  --tg: #d5deeb;
+}
+.tg--city {
+  --tg: var(--mu);
+  background: var(--s2);
+  border-color: transparent;
+}
+
+html[data-theme='light'] .tg--intern,
+html[data-theme='light'] .tg--fresher,
+html[data-theme='light'] .tg--remote {
+  --tg: #166534;
+}
+html[data-theme='light'] .tg--junior {
+  --tg: #115e59;
+}
+html[data-theme='light'] .tg--middle {
+  --tg: #1e40af;
+}
+html[data-theme='light'] .tg--senior {
+  --tg: #5b21b6;
+}
+html[data-theme='light'] .tg--lead,
+html[data-theme='light'] .tg--hybrid {
+  --tg: #8a4b00;
+}
+html[data-theme='light'] .tg--office {
+  --tg: #3b4a5e;
+}
+
+.ftile {
+  --fc: var(--pr2);
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: var(--fc);
+  color: #04101f;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--fc) 35%, transparent);
+}
+
+.ftile--lg {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+}
+
+.fc--data {
+  --fc: #5ce1e6;
+}
+.fc--ai {
+  --fc: #c4b5fd;
+}
+.fc--frontend {
+  --fc: #7dd3fc;
+}
+.fc--backend {
+  --fc: #86efac;
+}
+.fc--devops {
+  --fc: #fdba74;
+}
+.fc--mobile {
+  --fc: #f9a8d4;
+}
+
+html[data-theme='light'] .ftile {
+  color: #ffffff;
+}
+html[data-theme='light'] .fc--data {
+  --fc: #0f766e;
+}
+html[data-theme='light'] .fc--ai {
+  --fc: #6d28d9;
+}
+html[data-theme='light'] .fc--frontend {
+  --fc: #0369a1;
+}
+html[data-theme='light'] .fc--backend {
+  --fc: #15803d;
+}
+html[data-theme='light'] .fc--devops {
+  --fc: #c2410c;
+}
+html[data-theme='light'] .fc--mobile {
+  --fc: #be185d;
+}
+
+.flabel {
+  font:
+    700 11px 'JetBrains Mono',
+    ui-monospace,
+    monospace;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--fc);
+}
+
+.skc {
+  --skc: var(--pr2);
+  --skc-on: #04101f;
+}
+
+.skc--sql {
+  --skc: #bef264;
+}
+.skc--python {
+  --skc: #fde047;
+}
+.skc--react {
+  --skc: #7dd3fc;
+}
+.skc--aws {
+  --skc: #fdba74;
+}
+.skc--docker {
+  --skc: #93c5fd;
+}
+.skc--llm {
+  --skc: #5ce1e6;
+}
+.skc--java {
+  --skc: #fca5a5;
+}
+.skc--kubernetes {
+  --skc: #a5b4fc;
+}
+.skc--typescript {
+  --skc: #60a5fa;
+}
+.skc--nextjs {
+  --skc: #e5e7eb;
+}
+.skc--spark {
+  --skc: #f9a8d4;
+}
+.skc--airflow {
+  --skc: #86efac;
+}
+.skc--kafka {
+  --skc: #d8b4fe;
+}
+
+html[data-theme='light'] .skc {
+  --skc-on: #ffffff;
+}
+
+html[data-theme='light'] .skc--sql {
+  --skc: #4d7c0f;
+}
+html[data-theme='light'] .skc--python {
+  --skc: #a16207;
+}
+html[data-theme='light'] .skc--react {
+  --skc: #0369a1;
+}
+html[data-theme='light'] .skc--aws {
+  --skc: #c2410c;
+}
+html[data-theme='light'] .skc--docker {
+  --skc: #1d4ed8;
+}
+html[data-theme='light'] .skc--llm {
+  --skc: #0f766e;
+}
+html[data-theme='light'] .skc--java {
+  --skc: #b91c1c;
+}
+html[data-theme='light'] .skc--kubernetes {
+  --skc: #4338ca;
+}
+html[data-theme='light'] .skc--typescript {
+  --skc: #1e40af;
+}
+html[data-theme='light'] .skc--nextjs {
+  --skc: #111827;
+}
+html[data-theme='light'] .skc--spark {
+  --skc: #be185d;
+}
+html[data-theme='light'] .skc--airflow {
+  --skc: #15803d;
+}
+html[data-theme='light'] .skc--kafka {
+  --skc: #7e22ce;
+}

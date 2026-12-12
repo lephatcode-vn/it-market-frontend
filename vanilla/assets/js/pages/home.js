@@ -6,6 +6,8 @@ import { fetchJSON } from '/lib/fetcher.js';
 import { formatNumber, formatDecimal, formatSalary, timeAgoLong } from '/lib/format.js';
 import { linePoints, monthlyCompare } from '/lib/chart-math.js';
 import { loadNews } from '/lib/news.js';
+import { fieldIcon, fieldKey, fieldLabel, jobTags } from '/lib/job-badges.js';
+import { skillClass, skillIcon } from '/lib/skill-icons.js';
 
 initShell();
 
@@ -80,9 +82,10 @@ function featured(list, now) {
     .map(
       (
         j,
-      ) => `<a class="feat lift" href="/viec-lam?job=${encodeURIComponent(j.slug)}"><span class="feat__meta"><span>${esc(j.level)} · ${esc(j.workMode)}</span><span>${esc(timeAgoLong(j.postedAt, now))}</span></span>
-<b class="feat__title">${esc(j.title)}</b><span class="feat__co">${esc(j.company)} · ${esc(j.address)}</span>
-<span class="feat__foot"><span>${j.skills.map(esc).join(' · ')}</span><b>${formatSalary(j.salaryMin, j.salaryMax)}tr</b></span></a>`,
+      ) => `<a class="feat lift fc--${fieldKey(j.field)}" href="/viec-lam?job=${encodeURIComponent(j.slug)}"><span class="feat__mark" aria-hidden="true">${fieldIcon(j.field, 150)}</span><span class="feat__top"><span class="ftile ftile--lg" aria-hidden="true">${fieldIcon(j.field, 24)}</span><span class="feat__who"><span class="flabel">${esc(fieldLabel(j.field))}</span><span class="feat__co">${esc(j.company)}</span></span><span class="feat__ago"><span class="feat__live" aria-hidden="true"></span>${esc(timeAgoLong(j.postedAt, now))}</span></span>
+<b class="feat__title">${esc(j.title)}</b><span class="tags">${jobTags(j, j.address)}</span>
+<span class="feat__skills">${j.skills.map((s) => `<span class="${skillClass(s)}">${skillIcon(s)}${esc(s)}</span>`).join('')}</span>
+<span class="feat__foot"><span class="feat__sal"><small>Mức lương</small><b>${formatSalary(j.salaryMin, j.salaryMax)} tr</b></span><span class="feat__go" aria-hidden="true">→</span></span></a>`,
     )
     .join('');
 }
@@ -139,7 +142,10 @@ async function loadHome() {
     svg.setAttribute(
       'aria-label',
       `Số tin tuyển dụng theo tháng năm ${year} so với ${year - 1}: ${home.monthly
-        .map((m, i) => `${m.label} ${formatNumber(m.count)} (năm trước ${formatNumber(home.monthlyPrev[i].count)})`)
+        .map(
+          (m, i) =>
+            `${m.label} ${formatNumber(m.count)} (năm trước ${formatNumber(home.monthlyPrev[i].count)})`,
+        )
         .join(', ')}.`,
     );
     $('[data-cloud]').innerHTML = cloud(home.cloud);

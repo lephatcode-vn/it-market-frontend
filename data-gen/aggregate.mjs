@@ -298,8 +298,10 @@ export function aggregate(jobs, companies) {
     return {
       slug: j.slug,
       title: j.title,
+      field: j.field,
       level: j.level,
       workMode: j.workMode,
+      city: j.city,
       company: companyName(j.companyId),
       address: j.district ? `${j.district}, ${j.city}` : j.city,
       skills: j.skills.slice(0, 3),

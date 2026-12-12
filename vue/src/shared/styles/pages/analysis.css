@@ -534,43 +534,6 @@ html[data-theme='light'] .an-badge {
   color: #0b5c56;
 }
 
-.skc {
-  --skc: var(--pr2);
-  --skc-on: #04101f;
-}
-
-.skc--sql { --skc: #bef264; }
-.skc--python { --skc: #fde047; }
-.skc--react { --skc: #7dd3fc; }
-.skc--aws { --skc: #fdba74; }
-.skc--docker { --skc: #93c5fd; }
-.skc--llm { --skc: #5ce1e6; }
-.skc--java { --skc: #fca5a5; }
-.skc--kubernetes { --skc: #a5b4fc; }
-.skc--typescript { --skc: #60a5fa; }
-.skc--nextjs { --skc: #e5e7eb; }
-.skc--spark { --skc: #f9a8d4; }
-.skc--airflow { --skc: #86efac; }
-.skc--kafka { --skc: #d8b4fe; }
-
-html[data-theme='light'] .skc {
-  --skc-on: #ffffff;
-}
-
-html[data-theme='light'] .skc--sql { --skc: #4d7c0f; }
-html[data-theme='light'] .skc--python { --skc: #a16207; }
-html[data-theme='light'] .skc--react { --skc: #0369a1; }
-html[data-theme='light'] .skc--aws { --skc: #c2410c; }
-html[data-theme='light'] .skc--docker { --skc: #1d4ed8; }
-html[data-theme='light'] .skc--llm { --skc: #0f766e; }
-html[data-theme='light'] .skc--java { --skc: #b91c1c; }
-html[data-theme='light'] .skc--kubernetes { --skc: #4338ca; }
-html[data-theme='light'] .skc--typescript { --skc: #1e40af; }
-html[data-theme='light'] .skc--nextjs { --skc: #111827; }
-html[data-theme='light'] .skc--spark { --skc: #be185d; }
-html[data-theme='light'] .skc--airflow { --skc: #15803d; }
-html[data-theme='light'] .skc--kafka { --skc: #7e22ce; }
-
 .skico {
   flex: none;
   display: inline-block;
@@ -732,4 +695,24 @@ html[data-theme='light'] .skc--kafka { --skc: #7e22ce; }
 
 .sc-pt:hover .sc-dot {
   fill: var(--pr);
+}
+
+@media (max-width: 760px) {
+  .an-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .an-nav a {
+    justify-content: center;
+    gap: 6px;
+    padding: 0 8px 0 5px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .an-nav__n {
+    width: 24px;
+    height: 24px;
+    font-size: 11px;
+  }
 }

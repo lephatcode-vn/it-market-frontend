@@ -29,6 +29,7 @@ import {
 import { readState, writeState } from '../shared/lib/url-state.js';
 import meta from '../../public/data/meta.json';
 import '../shared/styles/pages/jobs.css';
+import { fieldIcon, fieldKey, fieldLabel, jobTags } from '../shared/lib/job-badges.js';
 
 usePageHead({
   title: 'Việc làm IT đang tuyển – ITMarket',
@@ -417,7 +418,7 @@ onBeforeUnmount(() => {
             <a
               v-for="j in pageJobs"
               :key="j.slug"
-              class="jc"
+              :class="['jc', `fc--${fieldKey(j.field)}`]"
               :href="href({ job: j.slug })"
               :data-job="j.slug"
               :aria-current="state.job === j.slug ? 'true' : 'false'"
@@ -425,20 +426,15 @@ onBeforeUnmount(() => {
             >
               <span class="jc__top"
                 ><span class="jc__co"
-                  ><span
-                    class="logo"
-                    :style="{ background: companies.get(j.companyId)?.color || '#4C8DFF' }"
-                    aria-hidden="true"
-                    >{{ companies.get(j.companyId)?.letter || '?' }}</span
-                  ><span>{{ j.company }}</span></span
+                  ><span class="ftile" aria-hidden="true" v-html="fieldIcon(j.field)"></span
+                  ><span class="jc__who"
+                    ><span class="flabel">{{ fieldLabel(j.field) }}</span
+                    ><span>{{ j.company }}</span></span
+                  ></span
                 ><span class="jc__ago">{{ timeAgo(j.postedAt, now) }}</span></span
               >
               <span class="jc__title">{{ j.title }}</span>
-              <span class="tags"
-                ><span>{{ j.level }}</span
-                ><span>{{ j.workMode }}</span
-                ><span>{{ j.city }}</span></span
-              >
+              <span class="tags" v-html="jobTags(j)"></span>
               <span class="jc__bottom"
                 ><span class="jc__skills">{{ j.skills.slice(0, 3).join(' · ') }}</span
                 ><b class="jc__salary">{{ formatSalary(j.salaryMin, j.salaryMax) }} tr</b></span

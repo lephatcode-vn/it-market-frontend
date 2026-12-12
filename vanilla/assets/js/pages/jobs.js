@@ -15,6 +15,7 @@ import {
   pageSizeFor,
 } from '/lib/filter.js';
 import { readState, writeState } from '/lib/url-state.js';
+import { fieldIcon, fieldKey, fieldLabel, jobTags } from '/lib/job-badges.js';
 
 initShell();
 
@@ -92,12 +93,11 @@ function logo(company, big = false) {
 }
 
 function card(j) {
-  const c = companies.get(j.companyId);
   const current = state.job === j.slug ? 'true' : 'false';
-  return `<a class="jc" href="/viec-lam${esc(writeState({ ...state, job: j.slug }))}" data-job="${esc(j.slug)}" aria-current="${current}">
-<span class="jc__top"><span class="jc__co">${logo(c)}<span>${esc(j.company)}</span></span><span class="jc__ago">${timeAgo(j.postedAt, now)}</span></span>
+  return `<a class="jc fc--${fieldKey(j.field)}" href="/viec-lam${esc(writeState({ ...state, job: j.slug }))}" data-job="${esc(j.slug)}" aria-current="${current}">
+<span class="jc__top"><span class="jc__co"><span class="ftile" aria-hidden="true">${fieldIcon(j.field)}</span><span class="jc__who"><span class="flabel">${esc(fieldLabel(j.field))}</span><span>${esc(j.company)}</span></span></span><span class="jc__ago">${timeAgo(j.postedAt, now)}</span></span>
 <span class="jc__title">${esc(j.title)}</span>
-<span class="tags"><span>${esc(j.level)}</span><span>${esc(j.workMode)}</span><span>${esc(j.city)}</span></span>
+<span class="tags">${jobTags(j)}</span>
 <span class="jc__bottom"><span class="jc__skills">${j.skills.slice(0, 3).map(esc).join(' · ')}</span><b class="jc__salary">${formatSalary(j.salaryMin, j.salaryMax)} tr</b></span></a>`;
 }
 
@@ -232,7 +232,7 @@ function drawerHead(j, c) {
 <div class="drawer__co"><span>${logo(c, true)}<span><b>${esc(c.name)}</b><span class="drawer__industry">${esc(c.industry)}</span></span></span>
 <button type="button" class="drawer__close" data-close aria-label="Đóng ngăn chi tiết">✕</button></div>
 <h2 id="drawer-title">${esc(j.title)}</h2>
-<div class="tags"><span>${esc(j.level)}</span><span>${esc(j.workMode)}</span><span data-addr>${esc(j.city)}</span></div>
+<div class="tags">${jobTags(j)}</div>
 <b class="drawer__salary">${formatSalary(j.salaryMin, j.salaryMax)}<span>triệu / tháng · gross</span></b></div>`;
 }
 
@@ -259,7 +259,7 @@ function paintDetail() {
       ? `<div class="drawer__panel" data-detail-error>${current.error}</div>`
       : `<div class="drawer__sk" aria-hidden="true"><span class="sk" style="width:95%"></span><span class="sk" style="width:80%"></span><span class="sk" style="width:40%;height:16px;margin-top:8px"></span><span class="sk" style="width:90%"></span><span class="sk" style="width:85%"></span><span class="sk" style="width:70%"></span></div><div class="drawer__panel" style="position:absolute;opacity:0" aria-busy="true"></div>`;
   el.drawer.innerHTML = drawerHead(j, c) + tabsHtml() + body + footHtml(j.slug);
-  if (d) el.drawer.querySelector('[data-addr]').textContent = `${d.district}, ${d.city}`;
+  if (d) el.drawer.querySelector('.tg--city').lastChild.textContent = `${d.district}, ${d.city}`;
 }
 
 async function loadDetail() {

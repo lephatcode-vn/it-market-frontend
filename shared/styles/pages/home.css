@@ -24,6 +24,7 @@
   flex-direction: column;
   gap: 24px;
   min-width: 0;
+  container-type: inline-size;
 }
 
 .hero__badge {
@@ -44,6 +45,8 @@
     900 clamp(40px, 10.4vw, 108px) / 0.93 'Be Vietnam Pro',
     sans-serif;
   letter-spacing: -3px;
+  font-size: min(clamp(40px, 10.4vw, 108px), 12.8cqi);
+  white-space: nowrap;
 }
 
 @media (max-width: 760px) {
@@ -430,58 +433,188 @@ html[data-theme='light'] .kpi__big {
   gap: 18px;
 }
 
+.feat-grid {
+  --fc: var(--pr2);
+}
+
 .feat {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   text-decoration: none;
   color: var(--tx);
-  background: var(--s1);
-  border: 1px solid var(--line);
-  border-radius: 20px;
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--fc) 16%, var(--s1)) 0%,
+    var(--s1) 58%
+  );
+  border: 1px solid color-mix(in srgb, var(--fc) 32%, var(--line));
+  border-radius: 22px;
   padding: 22px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 14px;
   box-shadow: 0 6px 18px var(--sh);
   min-height: 182px;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    border-color 0.2s;
 }
 
-.feat__meta {
+.feat::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: var(--fc);
+}
+
+.feat:hover {
+  border-color: var(--fc);
+}
+
+.feat__mark {
+  position: absolute;
+  right: -22px;
+  bottom: -26px;
+  color: var(--fc);
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.feat__top {
   display: flex;
-  justify-content: space-between;
-  font-size: 13px;
-  color: var(--mu);
+  align-items: center;
+  gap: 12px;
 }
 
-.feat__title {
-  font:
-    700 21px 'Lexend',
-    sans-serif;
+.feat__who {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
 }
 
 .feat__co {
   color: var(--mu);
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.feat__foot {
-  display: flex;
-  justify-content: space-between;
+.feat__ago {
+  align-self: flex-start;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin-top: auto;
-}
-
-.feat__foot span {
-  font-size: 13px;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--mu);
+  white-space: nowrap;
   background: var(--s2);
   padding: 4px 10px;
   border-radius: 999px;
 }
 
-.feat__foot b {
+.feat__live {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 60%, transparent);
+  animation: feat-live 1.8s ease-out infinite;
+}
+
+@keyframes feat-live {
+  70% {
+    box-shadow: 0 0 0 7px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+.feat__title {
   font:
-    700 18px 'JetBrains Mono',
+    700 21px/1.3 'Lexend',
+    sans-serif;
+}
+
+.feat .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.feat__skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.feat__skills .skc {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--skc) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--skc) 30%, transparent);
+}
+
+.feat__skills .skico {
+  width: 14px;
+  height: 14px;
+  color: var(--skc);
+}
+
+.feat__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+}
+
+.feat__sal small {
+  display: block;
+  font-size: 12px;
+  color: var(--mu);
+}
+
+.feat__sal b {
+  font:
+    800 26px/1.1 'JetBrains Mono',
     monospace;
   color: var(--pr2);
   white-space: nowrap;
+}
+
+.feat__go {
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--pr);
+  color: var(--onpr);
+  font-size: 18px;
+  font-weight: 700;
+  box-shadow: 0 6px 16px var(--glow);
+  transition: transform 0.2s;
+}
+
+.feat:hover .feat__go {
+  transform: translateX(3px);
 }
 
 .news-card {
@@ -629,4 +762,8 @@ html[data-theme='light'] .kpi__big {
   background: color-mix(in srgb, var(--warn) 14%, transparent);
   color: var(--warn);
   font-weight: 700;
+}
+
+.feat__skills .skico-wrap {
+  display: contents;
 }

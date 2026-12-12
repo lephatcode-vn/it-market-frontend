@@ -3,6 +3,7 @@ import { computed, nextTick, onMounted, ref, watch } from 'vue';
 import FailState from './FailState.vue';
 import { toast } from '../composables/useToast.js';
 import { formatNumber, formatSalary } from '../shared/lib/format.js';
+import { jobTags } from '../shared/lib/job-badges.js';
 
 const props = defineProps({
   job: { type: Object, required: true },
@@ -146,10 +147,7 @@ onMounted(() => {
         </button>
       </div>
       <h2 id="drawer-title">{{ job.title }}</h2>
-      <div class="tags">
-        <span>{{ job.level }}</span><span>{{ job.workMode }}</span
-        ><span>{{ addr }}</span>
-      </div>
+      <div class="tags" v-html="jobTags(job, addr)"></div>
       <b class="drawer__salary"
         >{{ formatSalary(job.salaryMin, job.salaryMax) }}<span>triệu / tháng · gross</span></b
       >

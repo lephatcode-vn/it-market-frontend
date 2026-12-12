@@ -66,10 +66,20 @@
 }
 
 .jobs-sort select {
-  background: var(--s1);
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--s1)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23c9d8ef' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat right 14px center;
   border-radius: 12px;
-  padding: 10px 12px;
+  padding: 10px 34px;
   min-height: 44px;
+  text-align: center;
+  text-align-last: center;
+}
+
+html[data-theme='light'] .jobs-sort select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%232f4a68' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 
 .jobs-filter {
@@ -321,10 +331,17 @@
   font-size: 12px;
 }
 
-.tags span {
-  background: var(--s2);
-  padding: 4px 9px;
-  border-radius: 999px;
+.jc__who {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.jc__who > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .jc__bottom {
@@ -491,8 +508,8 @@
   font-size: 13px;
 }
 
-.drawer .tags span {
-  padding: 5px 10px;
+.drawer .tags .tg {
+  padding: 5px 11px 5px 9px;
 }
 
 .drawer__salary {
@@ -766,4 +783,31 @@
 
 .jobs-sort label[for='per'] {
   margin-left: 8px;
+}
+
+@media (max-width: 760px) {
+  .jobs-head {
+    align-items: stretch;
+  }
+  .jobs-head > div:first-child {
+    width: 100%;
+  }
+  .jobs-sort {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    grid-auto-flow: column;
+    gap: 6px 10px;
+  }
+  .jobs-sort label[for='per'] {
+    margin-left: 0;
+  }
+  .jobs-sort label {
+    font-size: 13px;
+    padding-left: 4px;
+  }
+  .jobs-sort select {
+    width: 100%;
+  }
 }
