@@ -4,7 +4,6 @@ dist/
 .env
 .env.*
 !.env.example
-Kế hoạch thực hiện/
 playwright-report/
 test-results/
 coverage/
